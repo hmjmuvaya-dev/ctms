@@ -24,6 +24,7 @@ import {
   Menu,
   Moon,
   Package,
+  Radar,
   RefreshCw,
   Search,
   Server,
@@ -189,9 +190,15 @@ const GlobalSearchModal = React.lazy(() =>
     default: m.GlobalSearchModal,
   }))
 );
+const FinancialControlTowerView = React.lazy(() =>
+  import('./features/control-tower/FinancialControlTowerView').then((m) => ({
+    default: m.FinancialControlTowerView,
+  }))
+);
 
 type NavTab =
   | VisualDashboardKey
+  | 'control-tower'
   | 'dashboard'
   | 'data-input'
   | 'enterprise-hub'
@@ -805,6 +812,7 @@ export default function App() {
       section: 'Eksekutif',
       items: [
         { id: 'executive', label: 'Executive Overview', module: 'analysis', icon: LayoutDashboard, isVisual: true },
+        { id: 'control-tower', label: 'Financial Control Tower', module: 'analysis', icon: Radar },
       ],
     },
     {
@@ -1405,6 +1413,19 @@ export default function App() {
                 onToggleFavorite={() => void toggleFavorite('executive')}
                 onSaveLayout={handleSaveExecutiveLayout}
                 onDeletePreset={handleDeletePreset}
+                onNavigate={handleNavigate}
+              />
+            )}
+
+            {activeTab === 'control-tower' && (
+              <FinancialControlTowerView
+                token={token}
+                tenantId={selectedTenantId}
+                companyId={selectedCompanyId}
+                companies={tenantCompanies}
+                currency={reportingCurrency}
+                isSuperAdmin={Boolean(user.isSuperAdmin)}
+                currentUserId={user.id}
                 onNavigate={handleNavigate}
               />
             )}

@@ -159,7 +159,7 @@ describe('CTMS Module Inventory & System Audit (8 Phases, 66 Modules, 998 Submod
     const dbAud = await api(`/api/module-audit/database-audit?tenantId=${tenantId}`, { token: adminToken });
     expect(dbAud.status).toBe(200);
     const supa = dbAud.json.supabase as { migrationCount: number; rlsCoveragePct: number; missingRlsTables: string[] };
-    expect(supa.migrationCount).toBe(41);
+    expect(supa.migrationCount).toBe(42);
     expect(supa.rlsCoveragePct).toBe(100);
     expect(supa.missingRlsTables).toEqual([]);
   });
