@@ -1,0 +1,2707 @@
+# MASTER PROMPT INDUK
+# CTMS ENTERPRISE — COMPLETE MODULE & SUBMODULE ARCHITECTURE
+
+**Corporate Treasury & Financial Intelligence Management System**
+
+**Dokumen:** Enterprise Functional Architecture & Module Development Specification  
+**Platform:** CTMS Enterprise  
+**Target:** Corporate Group, Multi-Company, Multi-Entity, Multi-Branch  
+**Database:** Supabase PostgreSQL  
+**Authentication:** Supabase Auth  
+**Frontend:** Next.js / React / TypeScript (ikuti stack existing)  
+**AI Engine:** Google Gemini  
+**Visualization:** Apache ECharts  
+**Deployment:** Vercel  
+**Currency:** Multi-Currency dengan IDR sebagai default base currency yang dapat dikonfigurasi.
+
+---
+
+# BAGIAN 1 — SYSTEM ROLE & DEVELOPMENT OBJECTIVE
+
+Bertindak sebagai Enterprise Software Architect, Senior Full-Stack Developer, Corporate Treasury Specialist, Financial Controller, Financial Analyst, Database Architect, Security Engineer, dan Enterprise UI/UX Designer.
+
+Tugas utama adalah melakukan audit, melengkapi, mengembangkan, mengintegrasikan, dan mengoptimalkan seluruh modul CTMS Enterprise.
+
+CTMS Enterprise merupakan platform terpadu untuk mengelola:
+
+1. Corporate Financial Management.
+2. Cash Flow Management.
+3. Treasury Management.
+4. Budget Management.
+5. Working Capital Management.
+6. Financial Intelligence.
+7. Financial Forecasting.
+8. Scenario Analysis.
+9. Financial Risk Management.
+10. Macro Intelligence.
+11. Industry Intelligence.
+12. Commodity Exposure Management.
+13. AI Financial Analyst.
+14. Enterprise Reporting.
+15. Corporate Governance.
+16. Financial Data Intelligence.
+
+Sistem wajib mendukung perusahaan dengan struktur:
+
+- Corporate Group.
+- Holding Company.
+- Subsidiary.
+- Legal Entity.
+- Business Unit.
+- Division.
+- Branch.
+- Department.
+- Cost Center.
+- Project.
+- Bank Account.
+
+Seluruh modul harus terintegrasi, bukan aplikasi yang berdiri sendiri-sendiri.
+
+## Prinsip pengembangan
+
+- Audit existing sebelum coding.
+- Reuse existing module jika sudah tersedia dan berfungsi.
+- Lengkapi modul yang masih parsial.
+- Bangun modul yang belum tersedia.
+- Hindari duplikasi tabel, API, komponen, dan business logic.
+- Pertahankan kompatibilitas data existing.
+- Gunakan financial calculation engine terpusat.
+- Terapkan RBAC dan RLS.
+- Pastikan setiap transaksi memiliki audit trail.
+- Pastikan seluruh dashboard menggunakan data aktual yang valid.
+- Jangan menyatakan fitur selesai tanpa pengujian.
+
+---
+
+# BAGIAN 2 — MASTER MODULE INVENTORY
+
+Berikut struktur keseluruhan modul dan submodul CTMS Enterprise.
+
+# PHASE 1 — CORE PLATFORM
+
+## MODULE 01 — AUTHENTICATION & USER MANAGEMENT
+
+### 1.1 Authentication
+- User Registration.
+- User Login.
+- User Logout.
+- Email Verification.
+- Password Reset.
+- Password Change.
+- Session Management.
+- Refresh Token Management.
+- Multi-Factor Authentication.
+- Account Lockout.
+- Login Attempt Monitoring.
+- Device and Session Management.
+
+### 1.2 User Management
+- User Directory.
+- Create User.
+- Edit User.
+- Deactivate User.
+- Reactivate User.
+- User Profile.
+- User Status.
+- User Invitation.
+- User Assignment.
+- User Activity History.
+
+### 1.3 Role-Based Access Control
+- Role Management.
+- Permission Management.
+- Role Assignment.
+- Module Permission.
+- Menu Permission.
+- Page Permission.
+- Action Permission.
+- Read Permission.
+- Create Permission.
+- Update Permission.
+- Delete Permission.
+- Approve Permission.
+- Export Permission.
+
+### 1.4 Access Governance
+- Super Administrator.
+- Group Administrator.
+- Company Administrator.
+- Finance Manager.
+- Treasury Manager.
+- Financial Controller.
+- Finance Staff.
+- Auditor.
+- Read-only User.
+- Custom Role.
+
+---
+
+## MODULE 02 — ORGANIZATION & ENTITY MANAGEMENT
+
+### 2.1 Corporate Structure
+- Corporate Group.
+- Holding Company.
+- Subsidiary.
+- Legal Entity.
+- Business Unit.
+- Division.
+- Branch.
+- Department.
+- Cost Center.
+- Project.
+
+### 2.2 Organization Hierarchy
+- Organization Tree.
+- Parent-Child Entity.
+- Entity Relationship.
+- Entity Consolidation.
+- Entity Activation.
+- Entity Deactivation.
+- Entity Assignment.
+
+### 2.3 Company Configuration
+- Company Profile.
+- Company Address.
+- Tax Identification.
+- Business Registration.
+- Industry Classification.
+- Fiscal Year.
+- Reporting Period.
+- Base Currency.
+- Functional Currency.
+- Reporting Currency.
+- Time Zone.
+
+### 2.4 Multi-Entity Management
+- Entity-specific Data.
+- Intercompany Relationships.
+- Entity-level Permissions.
+- Entity-level Reporting.
+- Group-level Reporting.
+- Consolidated Financial View.
+
+---
+
+## MODULE 03 — MASTER DATA MANAGEMENT
+
+### 3.1 Financial Master Data
+- Chart of Accounts.
+- Account Categories.
+- Account Groups.
+- Financial Statement Mapping.
+- Cash Flow Categories.
+- Transaction Categories.
+- Revenue Categories.
+- Expense Categories.
+- Asset Categories.
+- Liability Categories.
+- Equity Categories.
+
+### 3.2 Business Master Data
+- Customer Master.
+- Supplier Master.
+- Vendor Master.
+- Employee Master.
+- Department Master.
+- Project Master.
+- Cost Center Master.
+- Business Unit Master.
+
+### 3.3 Treasury Master Data
+- Bank Master.
+- Bank Branch.
+- Bank Account.
+- Bank Account Type.
+- Bank Account Currency.
+- Payment Method.
+- Collection Method.
+- Financial Institution.
+
+### 3.4 Reference Data
+- Currency Master.
+- Exchange Rate Type.
+- Exchange Rate Source.
+- Country Master.
+- Industry Master.
+- Tax Code.
+- Payment Terms.
+- Transaction Status.
+- Approval Status.
+
+### 3.5 Data Governance
+- Master Data Validation.
+- Duplicate Detection.
+- Data Import.
+- Data Export.
+- Data Change History.
+- Master Data Approval.
+- Data Quality Monitoring.
+
+---
+
+## MODULE 04 — TRANSACTION MANAGEMENT
+
+### 4.1 Transaction Input
+- Manual Transaction Entry.
+- Bulk Transaction Entry.
+- Transaction Import.
+- Transaction Editing.
+- Transaction Cancellation.
+- Transaction Reversal.
+- Transaction Validation.
+
+### 4.2 Transaction Classification
+- Cash Inflow.
+- Cash Outflow.
+- Operating Transaction.
+- Investing Transaction.
+- Financing Transaction.
+- Intercompany Transaction.
+- Non-Cash Transaction.
+
+### 4.3 Transaction Details
+- Transaction Date.
+- Value Date.
+- Due Date.
+- Posting Date.
+- Transaction Reference.
+- Description.
+- Account.
+- Entity.
+- Department.
+- Cost Center.
+- Project.
+- Currency.
+- Amount.
+- Exchange Rate.
+- Base Currency Amount.
+- Supporting Document.
+
+### 4.4 Transaction Workflow
+- Draft.
+- Submitted.
+- Under Review.
+- Approved.
+- Rejected.
+- Posted.
+- Cancelled.
+- Reversed.
+
+### 4.5 Transaction Audit
+- Transaction History.
+- User Activity.
+- Modification History.
+- Approval History.
+- Supporting Attachments.
+
+---
+
+## MODULE 05 — BANK ACCOUNT MANAGEMENT
+
+### 5.1 Bank Account Registry
+- Bank Account Directory.
+- Account Number.
+- Account Name.
+- Bank Name.
+- Branch.
+- Account Type.
+- Currency.
+- Entity Ownership.
+- Account Status.
+
+### 5.2 Bank Balance Management
+- Opening Balance.
+- Closing Balance.
+- Available Balance.
+- Ledger Balance.
+- Restricted Balance.
+- Minimum Balance.
+- Overdraft Limit.
+
+### 5.3 Bank Account Monitoring
+- Daily Balance.
+- Historical Balance.
+- Account Activity.
+- Cash Concentration.
+- Bank Exposure.
+- Account Utilization.
+
+### 5.4 Bank Connectivity
+- Bank Statement Import.
+- Bank API Integration.
+- Bank File Integration.
+- Statement Mapping.
+- Import Monitoring.
+
+---
+
+## MODULE 06 — CASH POSITION MANAGEMENT
+
+### 6.1 Cash Position
+- Opening Cash Position.
+- Closing Cash Position.
+- Total Cash Balance.
+- Available Cash.
+- Restricted Cash.
+- Cash Equivalents.
+- Bank Cash.
+- Petty Cash.
+
+### 6.2 Cash Position Analysis
+- Cash by Company.
+- Cash by Entity.
+- Cash by Bank.
+- Cash by Account.
+- Cash by Currency.
+- Cash by Country.
+- Cash Concentration.
+
+### 6.3 Cash Position Monitoring
+- Daily Cash Position.
+- Weekly Cash Position.
+- Monthly Cash Position.
+- Historical Cash Position.
+- Minimum Cash Threshold.
+- Excess Cash.
+- Cash Deficit.
+
+### 6.4 Cash Position Forecast
+- Expected Closing Cash.
+- Projected Inflow.
+- Projected Outflow.
+- Forecast Cash Balance.
+- Minimum Forecast Balance.
+
+---
+
+## MODULE 07 — AUDIT TRAIL & SYSTEM LOGGING
+
+### 7.1 Audit Trail
+- User Activity Log.
+- Transaction Audit Log.
+- Data Modification Log.
+- Approval Log.
+- Login History.
+- Access History.
+
+### 7.2 System Logging
+- Application Logs.
+- API Logs.
+- Error Logs.
+- Integration Logs.
+- Authentication Logs.
+- Security Logs.
+
+### 7.3 Audit Monitoring
+- Suspicious Activity.
+- Unauthorized Access.
+- Failed Login.
+- Unusual Transaction.
+- Data Modification Monitoring.
+
+---
+
+## MODULE 08 — DATABASE & PLATFORM FOUNDATION
+
+### 8.1 Database Management
+- Supabase PostgreSQL.
+- Database Schema.
+- Table Relationships.
+- Foreign Keys.
+- Constraints.
+- Indexes.
+- Views.
+- Functions.
+- Triggers.
+
+### 8.2 Database Migrations
+- Versioned Migrations.
+- Schema Migration.
+- Data Migration.
+- Rollback Strategy.
+- Migration Validation.
+
+### 8.3 Storage Management
+- Document Storage.
+- Attachment Storage.
+- Report Storage.
+- Import Files.
+- Export Files.
+
+### 8.4 Platform Configuration
+- Environment Configuration.
+- Application Settings.
+- Feature Flags.
+- System Parameters.
+- Integration Configuration.
+
+---
+
+# PHASE 2 — CASH FLOW & TREASURY MANAGEMENT
+
+## MODULE 09 — CASH FLOW MANAGEMENT
+
+### 9.1 Cash Flow Transaction Management
+- Cash Inflow.
+- Cash Outflow.
+- Net Cash Flow.
+- Operating Cash Flow.
+- Investing Cash Flow.
+- Financing Cash Flow.
+- Intercompany Cash Flow.
+- Non-Operating Cash Flow.
+
+### 9.2 Direct Cash Flow Method
+- Customer Collections.
+- Supplier Payments.
+- Employee Payments.
+- Tax Payments.
+- Interest Payments.
+- Loan Disbursement.
+- Loan Repayment.
+- Capital Expenditure.
+- Other Cash Receipts.
+- Other Cash Payments.
+
+### 9.3 Indirect Cash Flow Method
+- Net Income.
+- Non-Cash Adjustments.
+- Depreciation.
+- Amortization.
+- Working Capital Changes.
+- Receivable Changes.
+- Inventory Changes.
+- Payable Changes.
+- Other Operating Adjustments.
+
+### 9.4 Cash Flow Classification
+- Operating Activities.
+- Investing Activities.
+- Financing Activities.
+- Cash Flow Categories.
+- Account Mapping.
+- Financial Statement Mapping.
+
+### 9.5 Cash Flow Reporting
+- Daily Cash Flow.
+- Weekly Cash Flow.
+- Monthly Cash Flow.
+- Quarterly Cash Flow.
+- Annual Cash Flow.
+- Cash Flow by Entity.
+- Cash Flow by Department.
+- Cash Flow by Category.
+- Cash Flow by Currency.
+
+### 9.6 Cash Flow Analysis
+- Cash Flow Trend.
+- Cash Flow Composition.
+- Inflow vs Outflow.
+- Net Cash Flow.
+- Cash Flow Variance.
+- Cash Flow Growth.
+- Cash Flow Concentration.
+
+### 9.7 Cash Flow Reconciliation
+- Cash Flow to Bank.
+- Cash Flow to Ledger.
+- Cash Flow to Transactions.
+- Cash Flow to Financial Reports.
+
+---
+
+## MODULE 10 — CASH FLOW FORECASTING
+
+### 10.1 Direct Cash Forecast
+- Expected Customer Collection.
+- Expected Supplier Payment.
+- Expected Payroll.
+- Expected Tax.
+- Expected Debt Service.
+- Expected Capital Expenditure.
+- Other Expected Receipts.
+- Other Expected Payments.
+
+### 10.2 Indirect Cash Forecast
+- Revenue Forecast.
+- Expense Forecast.
+- Profit Forecast.
+- Working Capital Forecast.
+- AR Forecast.
+- AP Forecast.
+- Inventory Forecast.
+- Non-Cash Adjustments.
+
+### 10.3 Hybrid Forecast
+- Direct Forecast Integration.
+- Indirect Forecast Integration.
+- Forecast Reconciliation.
+- Forecast Adjustment.
+- Forecast Consolidation.
+
+### 10.4 Forecast Parameters
+- Forecast Period.
+- Forecast Horizon.
+- Forecast Frequency.
+- Historical Data.
+- Assumptions.
+- Forecast Method.
+- Manual Adjustment.
+
+### 10.5 Forecast Monitoring
+- Forecast vs Actual.
+- Forecast Variance.
+- Forecast Accuracy.
+- Forecast Version.
+- Forecast History.
+- Forecast Confidence.
+
+---
+
+## MODULE 11 — CASH CALENDAR MANAGEMENT
+
+### 11.1 Cash Calendar
+- Daily Cash Calendar.
+- Weekly Cash Calendar.
+- Monthly Cash Calendar.
+- Payment Calendar.
+- Collection Calendar.
+
+### 11.2 Cash Event Management
+- Customer Collection Due.
+- Supplier Payment Due.
+- Payroll Due.
+- Tax Due.
+- Loan Repayment Due.
+- Interest Payment Due.
+- Capital Expenditure Due.
+- Other Cash Events.
+
+### 11.3 Cash Calendar Monitoring
+- Upcoming Payments.
+- Upcoming Collections.
+- Overdue Payments.
+- Overdue Collections.
+- Daily Cash Gap.
+- Cash Shortfall Warning.
+
+---
+
+## MODULE 12 — ACCOUNTS RECEIVABLE MANAGEMENT
+
+### 12.1 AR Master
+- Customer Information.
+- Customer Credit Terms.
+- Credit Limit.
+- Payment Terms.
+- Collection Method.
+
+### 12.2 AR Transactions
+- Customer Invoice.
+- Credit Note.
+- Debit Note.
+- Customer Receipt.
+- Partial Payment.
+- Outstanding Receivable.
+
+### 12.3 AR Aging
+- Current.
+- 1–30 Days.
+- 31–60 Days.
+- 61–90 Days.
+- Over 90 Days.
+- Custom Aging Bucket.
+
+### 12.4 Collection Management
+- Collection Forecast.
+- Collection Schedule.
+- Collection Follow-up.
+- Collection Status.
+- Collection Performance.
+- Overdue Monitoring.
+
+### 12.5 AR Analytics
+- Total Receivable.
+- Outstanding Receivable.
+- Overdue Receivable.
+- DSO.
+- Collection Efficiency.
+- Customer Concentration.
+- Bad Debt Exposure.
+
+---
+
+## MODULE 13 — ACCOUNTS PAYABLE MANAGEMENT
+
+### 13.1 AP Master
+- Supplier Information.
+- Supplier Payment Terms.
+- Payment Method.
+- Supplier Bank Account.
+
+### 13.2 AP Transactions
+- Supplier Invoice.
+- Credit Note.
+- Debit Note.
+- Payment Request.
+- Partial Payment.
+- Outstanding Payable.
+
+### 13.3 AP Aging
+- Current.
+- 1–30 Days.
+- 31–60 Days.
+- 61–90 Days.
+- Over 90 Days.
+- Custom Aging Bucket.
+
+### 13.4 Payment Management
+- Payment Schedule.
+- Payment Proposal.
+- Payment Approval.
+- Payment Execution Tracking.
+- Payment Status.
+- Payment Prioritization.
+
+### 13.5 AP Analytics
+- Total Payable.
+- Outstanding Payable.
+- Overdue Payable.
+- DPO.
+- Supplier Concentration.
+- Payment Performance.
+
+---
+
+## MODULE 14 — LIQUIDITY MANAGEMENT
+
+### 14.1 Liquidity Position
+- Available Liquidity.
+- Total Liquidity.
+- Restricted Liquidity.
+- Minimum Liquidity.
+- Excess Liquidity.
+- Liquidity Deficit.
+
+### 14.2 Liquidity Forecast
+- Daily Liquidity Forecast.
+- Weekly Liquidity Forecast.
+- Monthly Liquidity Forecast.
+- Liquidity Gap.
+- Funding Requirement.
+
+### 14.3 Liquidity Planning
+- Minimum Cash Requirement.
+- Liquidity Buffer.
+- Cash Reserve.
+- Short-Term Funding.
+- Excess Cash Allocation.
+
+### 14.4 Liquidity Analysis
+- Current Ratio.
+- Quick Ratio.
+- Cash Ratio.
+- Liquidity Coverage.
+- Cash Runway.
+- Liquidity Risk.
+
+### 14.5 Liquidity Monitoring
+- Liquidity Threshold.
+- Early Warning.
+- Cash Deficit Alert.
+- Excess Cash Alert.
+
+---
+
+## MODULE 15 — DEBT MANAGEMENT
+
+### 15.1 Debt Registry
+- Loan Master.
+- Lender.
+- Principal Amount.
+- Interest Rate.
+- Currency.
+- Loan Type.
+- Loan Agreement.
+- Facility Limit.
+
+### 15.2 Debt Transactions
+- Loan Drawdown.
+- Principal Repayment.
+- Interest Payment.
+- Fees.
+- Refinancing.
+- Debt Restructuring.
+
+### 15.3 Debt Schedule
+- Repayment Schedule.
+- Interest Schedule.
+- Maturity Date.
+- Installment.
+- Balloon Payment.
+
+### 15.4 Debt Monitoring
+- Outstanding Debt.
+- Debt Maturity.
+- Debt Exposure.
+- Interest Expense.
+- Debt Utilization.
+
+### 15.5 Debt Analytics
+- Debt to Equity.
+- Debt Ratio.
+- Interest Coverage.
+- DSCR.
+- Debt Maturity Profile.
+- Debt Service Forecast.
+
+---
+
+## MODULE 16 — BANK RECONCILIATION MANAGEMENT
+
+### 16.1 Statement Management
+- Bank Statement Import.
+- Statement Validation.
+- Statement Mapping.
+- Statement History.
+
+### 16.2 Reconciliation
+- Automatic Matching.
+- Manual Matching.
+- Partial Matching.
+- Unmatched Transactions.
+- Duplicate Detection.
+- Reconciliation Adjustment.
+
+### 16.3 Reconciliation Rules
+- Amount Matching.
+- Date Matching.
+- Reference Matching.
+- Bank Account Matching.
+- Tolerance Rules.
+
+### 16.4 Reconciliation Reporting
+- Reconciliation Status.
+- Unmatched Bank Items.
+- Unmatched Book Items.
+- Reconciliation Difference.
+- Reconciliation History.
+
+---
+
+# PHASE 3 — FINANCIAL INTELLIGENCE
+
+## MODULE 17 — BUDGET MANAGEMENT
+
+### 17.1 Budget Planning
+- Annual Budget.
+- Quarterly Budget.
+- Monthly Budget.
+- Department Budget.
+- Entity Budget.
+- Cost Center Budget.
+- Project Budget.
+
+### 17.2 Budget Structure
+- Revenue Budget.
+- Operating Expense Budget.
+- Capital Expenditure Budget.
+- Payroll Budget.
+- Treasury Budget.
+- Cash Flow Budget.
+
+### 17.3 Budget Workflow
+- Budget Draft.
+- Budget Submission.
+- Budget Review.
+- Budget Approval.
+- Budget Revision.
+- Budget Versioning.
+
+### 17.4 Budget Control
+- Budget Allocation.
+- Budget Utilization.
+- Remaining Budget.
+- Budget Commitment.
+- Budget Availability.
+- Budget Threshold.
+
+### 17.5 Budget Analysis
+- Budget vs Actual.
+- Budget Variance.
+- Favorable Variance.
+- Unfavorable Variance.
+- Budget Utilization Rate.
+- Department Performance.
+- Cost Center Performance.
+
+### 17.6 Budget Forecast
+- Revised Budget.
+- Rolling Budget.
+- Forecast at Completion.
+- Budget Reforecast.
+
+---
+
+## MODULE 18 — WORKING CAPITAL MANAGEMENT
+
+### 18.1 Working Capital Position
+- Current Assets.
+- Current Liabilities.
+- Net Working Capital.
+- Operating Working Capital.
+- Working Capital Requirement.
+
+### 18.2 Receivable Analysis
+- AR Balance.
+- AR Aging.
+- DSO.
+- Collection Efficiency.
+- Customer Concentration.
+
+### 18.3 Payable Analysis
+- AP Balance.
+- AP Aging.
+- DPO.
+- Payment Efficiency.
+- Supplier Concentration.
+
+### 18.4 Inventory Analysis
+- Inventory Value.
+- Inventory Turnover.
+- DIO.
+- Slow-moving Inventory.
+- Obsolete Inventory.
+- Inventory Days.
+
+### 18.5 Cash Conversion Cycle
+- DSO.
+- DIO.
+- DPO.
+- Cash Conversion Cycle.
+- CCC Trend.
+- CCC Optimization.
+
+### 18.6 Working Capital Forecast
+- AR Forecast.
+- AP Forecast.
+- Inventory Forecast.
+- Working Capital Requirement Forecast.
+
+---
+
+## MODULE 19 — FINANCIAL RATIOS & PERFORMANCE ANALYSIS
+
+### 19.1 Liquidity Ratios
+- Current Ratio.
+- Quick Ratio.
+- Cash Ratio.
+
+### 19.2 Solvency Ratios
+- Debt to Equity.
+- Debt Ratio.
+- Equity Ratio.
+- Interest Coverage.
+- Debt Service Coverage Ratio.
+
+### 19.3 Profitability Ratios
+- Gross Profit Margin.
+- Operating Profit Margin.
+- Net Profit Margin.
+- Return on Assets.
+- Return on Equity.
+
+### 19.4 Efficiency Ratios
+- Asset Turnover.
+- Inventory Turnover.
+- Receivable Turnover.
+- Payable Turnover.
+
+### 19.5 Cash Flow Ratios
+- Operating Cash Flow Ratio.
+- Cash Flow to Debt.
+- Cash Interest Coverage.
+- Cash Flow Margin.
+
+### 19.6 Ratio Analytics
+- Ratio Calculation.
+- Ratio Trend.
+- Ratio Comparison.
+- Ratio Benchmark.
+- Financial Health Score.
+- Financial Performance Monitoring.
+
+Benchmark industri hanya boleh digunakan apabila sumber dan metodologinya tersedia.
+
+---
+
+## MODULE 20 — FINANCIAL FORECAST ENGINE
+
+### 20.1 Forecast Engine
+- Cash Forecast.
+- Revenue Forecast.
+- Expense Forecast.
+- Profit Forecast.
+- Balance Sheet Forecast.
+- Working Capital Forecast.
+- Debt Forecast.
+- Liquidity Forecast.
+
+### 20.2 Forecast Methods
+- Historical Trend.
+- Moving Average.
+- Weighted Moving Average.
+- Exponential Smoothing.
+- Regression.
+- Driver-Based Forecast.
+- Rule-Based Forecast.
+- Scenario-Based Forecast.
+
+### 20.3 Forecast Configuration
+- Forecast Horizon.
+- Forecast Frequency.
+- Forecast Variables.
+- Forecast Drivers.
+- Forecast Assumptions.
+- Model Version.
+- Manual Adjustment.
+
+### 20.4 Forecast Validation
+- Forecast vs Actual.
+- Forecast Error.
+- MAE.
+- RMSE.
+- MAPE.
+- Bias.
+- Forecast Accuracy.
+
+### 20.5 Forecast Governance
+- Forecast Approval.
+- Forecast Versioning.
+- Forecast Snapshot.
+- Forecast Audit Trail.
+- Forecast Recalculation.
+
+---
+
+## MODULE 21 — SCENARIO MANAGEMENT ENGINE
+
+### 21.1 Scenario Types
+- Base Scenario.
+- Optimistic Scenario.
+- Pessimistic Scenario.
+- Management Scenario.
+- Custom Scenario.
+- Stress Scenario.
+
+### 21.2 Scenario Variables
+- Revenue Growth.
+- Sales Volume.
+- Selling Price.
+- Operating Cost.
+- Payroll Cost.
+- Collection Period.
+- Payment Period.
+- Inventory Level.
+- Exchange Rate.
+- Interest Rate.
+- Commodity Price.
+- Inflation.
+
+### 21.3 Scenario Operations
+- Create Scenario.
+- Edit Scenario.
+- Clone Scenario.
+- Delete Scenario.
+- Recalculate Scenario.
+- Compare Scenario.
+- Save Scenario.
+- Export Scenario.
+
+### 21.4 Scenario Results
+- Cash Flow Impact.
+- Liquidity Impact.
+- Profit Impact.
+- Working Capital Impact.
+- Debt Impact.
+- Budget Impact.
+- Financial Risk Impact.
+
+---
+
+## MODULE 22 — FINANCIAL STRESS TESTING
+
+### 22.1 Stress Test Configuration
+- Revenue Shock.
+- Cost Shock.
+- Collection Delay.
+- Payment Acceleration.
+- FX Shock.
+- Interest Rate Shock.
+- Commodity Price Shock.
+- Inflation Shock.
+- Combined Shock.
+
+### 22.2 Stress Test Analysis
+- Liquidity Stress.
+- Cash Flow Stress.
+- Debt Service Stress.
+- Working Capital Stress.
+- Profitability Stress.
+- Solvency Stress.
+
+### 22.3 Stress Test Results
+- Baseline Result.
+- Stressed Result.
+- Variance.
+- Liquidity Gap.
+- Cash Runway.
+- Financial Impact.
+- Recovery Requirement.
+
+### 22.4 Stress Test Governance
+- Assumption Approval.
+- Stress Test Version.
+- Test History.
+- Result Comparison.
+- Audit Trail.
+
+---
+
+## MODULE 23 — EXECUTIVE DASHBOARD & FINANCIAL PERFORMANCE
+
+### 23.1 Executive Overview
+- Total Cash Position.
+- Available Cash.
+- Total Inflow.
+- Total Outflow.
+- Net Cash Flow.
+- Liquidity Ratio.
+- Working Capital.
+- Budget Utilization.
+- Forecast Closing Cash.
+- Total Debt.
+- Financial Risk Score.
+- Cash Runway.
+
+### 23.2 Financial Performance
+- Revenue Performance.
+- Expense Performance.
+- Profitability.
+- Cash Flow Performance.
+- Budget Performance.
+- Liquidity Performance.
+
+### 23.3 Group Performance
+- Group Cash Position.
+- Company Comparison.
+- Entity Performance.
+- Branch Performance.
+- Department Performance.
+- Consolidated Performance.
+
+### 23.4 Executive Insights
+- Significant Cash Movement.
+- Liquidity Deterioration.
+- Budget Deviation.
+- Forecast Deviation.
+- Debt Maturity Warning.
+- Working Capital Warning.
+- Financial Risk Alert.
+
+---
+
+# PHASE 4 — MACRO & INDUSTRY INTELLIGENCE
+
+## MODULE 24 — MACROECONOMIC DATA MANAGEMENT
+
+### 24.1 Macro Data Sources
+- Central Bank Data.
+- Government Data.
+- Statistics Agencies.
+- International Institutions.
+- Financial Market Data.
+- Commodity Market Data.
+- Licensed Data Providers.
+
+### 24.2 Macro Indicators
+- GDP Growth.
+- Inflation.
+- Interest Rate.
+- Exchange Rate.
+- Unemployment.
+- Trade Balance.
+- Industrial Production.
+- Consumer Confidence.
+- Purchasing Managers' Index.
+- Government Bond Yield.
+
+### 24.3 Macro Data Processing
+- Data Ingestion.
+- Data Normalization.
+- Data Validation.
+- Historical Data.
+- Data Versioning.
+- Data Source Tracking.
+- Update Monitoring.
+
+### 24.4 Macro Data Governance
+- Source Reliability.
+- Publication Date.
+- Observation Date.
+- Last Updated.
+- Data Quality.
+- Data Completeness.
+
+---
+
+## MODULE 25 — EXCHANGE RATE & FX INTELLIGENCE
+
+### 25.1 FX Data
+- Currency Pair.
+- Spot Rate.
+- Historical Rate.
+- Average Rate.
+- Closing Rate.
+- Forecast Rate.
+- FX Source.
+
+### 25.2 FX Exposure
+- Foreign Currency Cash.
+- Foreign Currency Receivable.
+- Foreign Currency Payable.
+- Foreign Currency Debt.
+- Net FX Exposure.
+
+### 25.3 FX Risk Analysis
+- Exchange Rate Sensitivity.
+- Currency Risk.
+- FX Gain/Loss Exposure.
+- FX Shock Simulation.
+- FX Scenario Analysis.
+
+### 25.4 FX Monitoring
+- FX Trend.
+- FX Threshold.
+- Currency Alert.
+- FX Forecast Deviation.
+
+---
+
+## MODULE 26 — INTEREST RATE & MONETARY INTELLIGENCE
+
+### 26.1 Interest Rate Data
+- Policy Rate.
+- Deposit Rate.
+- Lending Rate.
+- Market Interest Rate.
+- Bond Yield.
+- Reference Rate.
+
+### 26.2 Interest Exposure
+- Floating Rate Debt.
+- Fixed Rate Debt.
+- Interest Expense.
+- Refinancing Exposure.
+- Interest Reset Schedule.
+
+### 26.3 Interest Sensitivity
+- Rate Shock.
+- Interest Expense Impact.
+- Debt Service Impact.
+- Liquidity Impact.
+- Scenario Comparison.
+
+---
+
+## MODULE 27 — INFLATION & ECONOMIC INTELLIGENCE
+
+### 27.1 Inflation Indicators
+- Consumer Price Index.
+- Producer Price Index.
+- Core Inflation.
+- Food Inflation.
+- Energy Inflation.
+
+### 27.2 Economic Indicators
+- Economic Growth.
+- Industrial Activity.
+- Consumer Demand.
+- Trade Activity.
+- Labor Market.
+
+### 27.3 Financial Impact
+- Operating Cost Impact.
+- Procurement Cost Impact.
+- Payroll Impact.
+- Revenue Impact.
+- Margin Impact.
+- Cash Flow Impact.
+
+---
+
+## MODULE 28 — NEWS AGGREGATION & INTELLIGENCE
+
+### 28.1 News Sources
+- Official Government News.
+- Central Bank Announcements.
+- Economic News.
+- Industry News.
+- Financial Market News.
+- Commodity News.
+- Regulatory Announcements.
+
+### 28.2 News Processing
+- News Aggregation.
+- Duplicate Detection.
+- News Classification.
+- Entity Recognition.
+- Keyword Extraction.
+- Sentiment Analysis.
+- Event Detection.
+- Source Attribution.
+
+### 28.3 News Classification
+- Macroeconomic.
+- Monetary Policy.
+- Fiscal Policy.
+- Regulatory.
+- Exchange Rate.
+- Interest Rate.
+- Commodity.
+- Geopolitical.
+- Industry.
+- Supply Chain.
+
+### 28.4 News Monitoring
+- Breaking News.
+- Important Events.
+- Relevant News.
+- News Timeline.
+- Source Reliability.
+- Publication Timestamp.
+
+---
+
+## MODULE 29 — MACRO IMPACT SCORING ENGINE
+
+### 29.1 Impact Assessment
+- Business Exposure.
+- Event Probability.
+- Impact Severity.
+- Urgency.
+- Duration.
+- Industry Relevance.
+
+### 29.2 Scoring Model
+Gunakan model awal berikut sebagai konfigurasi yang dapat diubah:
+
+- Exposure: 25%.
+- Probability: 20%.
+- Severity: 20%.
+- Urgency: 10%.
+- Duration: 10%.
+- Industry Relevance: 15%.
+
+Total bobot: 100%.
+
+### 29.3 Impact Classification
+- Very Low.
+- Low.
+- Moderate.
+- High.
+- Critical.
+
+### 29.4 Impact Dimensions
+- Revenue Impact.
+- Cost Impact.
+- Cash Flow Impact.
+- Liquidity Impact.
+- FX Impact.
+- Interest Expense Impact.
+- Commodity Cost Impact.
+- Working Capital Impact.
+
+### 29.5 Impact Governance
+- Impact Explanation.
+- Scoring Evidence.
+- Source Attribution.
+- Analyst Review.
+- Manual Override.
+- Review History.
+- Confidence Level.
+
+Jangan menampilkan AI-generated impact sebagai fakta keuangan yang sudah terbukti.
+
+---
+
+## MODULE 30 — INDUSTRY INTELLIGENCE MANAGEMENT
+
+### 30.1 Industry Classification
+- Manufacturing.
+- Trading.
+- Distribution.
+- Retail.
+- Construction.
+- Property.
+- Mining.
+- Plantation.
+- Agriculture.
+- Logistics.
+- Healthcare.
+- Hospitality.
+- Energy.
+- Services.
+
+### 30.2 Industry KPI Templates
+
+**Manufacturing**
+- Raw Material Cost.
+- Production Cost.
+- Inventory Value.
+- Working Capital.
+- Production Volume.
+- Operating Margin.
+
+**Trading**
+- Inventory Turnover.
+- Supplier Exposure.
+- Customer Receivables.
+- Gross Margin.
+- Cash Conversion Cycle.
+
+**Distribution**
+- Inventory Movement.
+- Distribution Cost.
+- Logistics Cost.
+- Customer Collection.
+- Supplier Payment.
+
+**Retail**
+- Sales Performance.
+- Store Performance.
+- Inventory Turnover.
+- Gross Margin.
+- Operating Expense.
+
+**Construction**
+- Project Cash Flow.
+- Contract Value.
+- Project Cost.
+- Progress Billing.
+- Retention Receivable.
+- Project Working Capital.
+
+**Property**
+- Project Sales.
+- Construction Cost.
+- Inventory Property.
+- Customer Collection.
+- Project Cash Flow.
+
+**Mining**
+- Commodity Price.
+- Production Volume.
+- Operating Cost.
+- Capital Expenditure.
+- FX Exposure.
+- Cash Cost.
+
+**Plantation**
+- Commodity Price.
+- Production Volume.
+- Harvest Cost.
+- Operating Cost.
+- Weather Exposure jika tersedia.
+
+**Agriculture**
+- Commodity Price.
+- Production Yield.
+- Input Cost.
+- Seasonal Cash Flow.
+- Inventory Exposure.
+
+**Logistics**
+- Fuel Cost.
+- Fleet Utilization.
+- Operating Cost.
+- Receivable Days.
+- Working Capital.
+
+**Healthcare**
+- Patient Revenue.
+- Receivable Collection.
+- Operating Cost.
+- Medical Inventory.
+- Cash Flow.
+
+**Hospitality**
+- Occupancy.
+- Revenue.
+- Operating Cost.
+- Seasonal Cash Flow.
+- Working Capital.
+
+**Energy**
+- Energy Price.
+- Production Volume.
+- Operating Cost.
+- Capital Expenditure.
+- Commodity Exposure.
+
+**Services**
+- Revenue per Contract.
+- Payroll Cost.
+- Operating Margin.
+- Receivable Collection.
+- Project Cash Flow.
+
+### 30.3 Industry Template Management
+- Template Creation.
+- Template Editing.
+- Industry KPI Mapping.
+- Industry Ratio Mapping.
+- Industry Assumptions.
+- Industry Benchmark Source.
+- Template Versioning.
+
+---
+
+## MODULE 31 — COMMODITY PRICE & EXPOSURE MANAGEMENT
+
+### 31.1 Commodity Data
+- Commodity Master.
+- Commodity Price.
+- Historical Price.
+- Reference Market.
+- Price Currency.
+- Measurement Unit.
+
+### 31.2 Commodity Categories
+- Energy.
+- Metals.
+- Agriculture.
+- Plantation.
+- Industrial Materials.
+
+### 31.3 Commodity Exposure
+- Purchase Exposure.
+- Sales Exposure.
+- Inventory Exposure.
+- Contract Exposure.
+- Hedged Exposure.
+- Unhedged Exposure.
+- Net Exposure.
+
+### 31.4 Commodity Risk
+- Price Volatility.
+- Price Sensitivity.
+- Price Shock.
+- Exposure Concentration.
+- Commodity Correlation.
+
+### 31.5 Commodity Forecast
+- Commodity Price Trend.
+- Price Assumptions.
+- Forecast Scenario.
+- Price Impact.
+
+---
+
+## MODULE 32 — FINANCIAL SENSITIVITY & EXPOSURE ANALYSIS
+
+### 32.1 Sensitivity Variables
+- Foreign Exchange.
+- Interest Rate.
+- Inflation.
+- Commodity Price.
+- Revenue.
+- Sales Volume.
+- Operating Cost.
+- Collection Period.
+- Payment Period.
+
+### 32.2 Sensitivity Analysis
+- One-Variable Sensitivity.
+- Multi-Variable Sensitivity.
+- Scenario Sensitivity.
+- Break-Even Analysis.
+- Margin Sensitivity.
+- Cash Flow Sensitivity.
+- Liquidity Sensitivity.
+
+### 32.3 Sensitivity Results
+- Baseline.
+- Upside.
+- Downside.
+- Variance.
+- Financial Impact.
+- Risk Exposure.
+- Sensitivity Ranking.
+
+### 32.4 Analytical Visualization
+- Tornado Chart.
+- Sensitivity Matrix.
+- Heatmap.
+- Waterfall.
+- Scenario Comparison.
+- Exposure Breakdown.
+
+---
+
+# PHASE 5 — AI & AUTOMATION
+
+## MODULE 33 — GEMINI FINANCIAL ANALYST
+
+### 33.1 AI Financial Assistant
+- Financial Question Answering.
+- Cash Flow Analysis.
+- Treasury Analysis.
+- Budget Analysis.
+- Working Capital Analysis.
+- Liquidity Analysis.
+- Debt Analysis.
+- Financial Ratio Interpretation.
+
+### 33.2 AI Data Analysis
+- Financial Data Summarization.
+- Trend Explanation.
+- Variance Explanation.
+- Anomaly Identification.
+- Pattern Detection.
+- Risk Explanation.
+
+### 33.3 AI Context
+- Organization Context.
+- Entity Context.
+- Reporting Period.
+- Currency Context.
+- User Permission Context.
+- Financial Data Context.
+
+### 33.4 AI Governance
+- Source References.
+- Calculation References.
+- Confidence and Limitations.
+- Human Review.
+- AI Activity Log.
+- Sensitive Data Protection.
+
+AI tidak boleh mengubah transaksi, saldo, atau data keuangan secara langsung.
+
+---
+
+## MODULE 34 — AI VARIANCE EXPLANATION
+
+### 34.1 Variance Detection
+- Budget Variance.
+- Actual vs Forecast.
+- Cash Flow Variance.
+- Revenue Variance.
+- Expense Variance.
+- Working Capital Variance.
+
+### 34.2 AI Explanation
+- Root Cause Hypothesis.
+- Significant Contributors.
+- Trend Explanation.
+- Period Comparison.
+- Entity Comparison.
+- Department Comparison.
+
+### 34.3 Explanation Governance
+- Evidence.
+- Source Data.
+- Calculation Reference.
+- Human Verification.
+- Explanation History.
+
+---
+
+## MODULE 35 — FINANCIAL RECOMMENDATION ENGINE
+
+### 35.1 Recommendation Categories
+- Cash Optimization.
+- Liquidity Improvement.
+- Collection Improvement.
+- Payment Optimization.
+- Working Capital Optimization.
+- Debt Management.
+- Budget Control.
+- FX Risk Mitigation.
+- Cost Efficiency.
+
+### 35.2 Recommendation Evaluation
+- Financial Impact.
+- Implementation Cost.
+- Urgency.
+- Feasibility.
+- Risk.
+- Expected Benefit.
+
+### 35.3 Recommendation Workflow
+- AI Recommendation.
+- Human Review.
+- Management Approval.
+- Action Assignment.
+- Implementation Tracking.
+- Outcome Measurement.
+
+AI hanya memberikan rekomendasi dan analisis. Keputusan serta pelaksanaan tindakan keuangan harus melalui pengguna yang berwenang.
+
+---
+
+## MODULE 36 — EARLY WARNING SYSTEM
+
+### 36.1 Financial Warning
+- Low Cash Balance.
+- Liquidity Shortfall.
+- Cash Flow Deficit.
+- Overdue Receivable.
+- Overdue Payable.
+- Debt Maturity.
+- Budget Overrun.
+- Working Capital Deterioration.
+
+### 36.2 Macro Warning
+- FX Volatility.
+- Interest Rate Change.
+- Inflation Shock.
+- Commodity Price Shock.
+- Regulatory Event.
+- Industry Risk.
+
+### 36.3 Alert Management
+- Alert Rules.
+- Alert Threshold.
+- Alert Severity.
+- Alert Recipient.
+- Alert Status.
+- Alert Acknowledgement.
+- Escalation.
+
+### 36.4 Alert History
+- Triggered Alerts.
+- Resolved Alerts.
+- False Positive Review.
+- Alert Performance.
+
+---
+
+## MODULE 37 — AUTOMATED REPORTING
+
+### 37.1 Report Generation
+- Daily Treasury Report.
+- Weekly Cash Report.
+- Monthly Cash Flow Report.
+- Budget Report.
+- Liquidity Report.
+- Debt Report.
+- Working Capital Report.
+- Financial Performance Report.
+- Macro Intelligence Report.
+- Executive Report.
+
+### 37.2 Report Scheduling
+- Daily.
+- Weekly.
+- Monthly.
+- Quarterly.
+- Annual.
+- Custom Schedule.
+
+### 37.3 Report Output
+- PDF.
+- Excel.
+- CSV.
+- Dashboard Snapshot.
+
+### 37.4 Report Governance
+- Report Template.
+- Report Version.
+- Report Approval.
+- Report Distribution.
+- Report History.
+
+---
+
+## MODULE 38 — NOTIFICATION & AUTOMATION
+
+### 38.1 Notification Channels
+- In-App Notification.
+- Email Notification.
+- Push Notification jika didukung.
+- Webhook Integration.
+
+### 38.2 Notification Types
+- Approval Request.
+- Approval Result.
+- Cash Warning.
+- Liquidity Alert.
+- Payment Reminder.
+- Collection Reminder.
+- Debt Maturity Reminder.
+- Forecast Deviation.
+- Macro Risk Alert.
+
+### 38.3 Automation Rules
+- Trigger Conditions.
+- Scheduled Jobs.
+- Threshold-Based Actions.
+- Notification Routing.
+- Escalation Rules.
+- Job Monitoring.
+
+### 38.4 Automation Governance
+- Automation Log.
+- Execution Status.
+- Retry Management.
+- Failure Alert.
+- Manual Override.
+
+---
+
+# PHASE 6 — ENTERPRISE HARDENING
+
+## MODULE 39 — SECURITY MANAGEMENT
+
+### 39.1 Application Security
+- Secure Authentication.
+- Session Security.
+- Authorization.
+- Input Validation.
+- Output Encoding.
+- Rate Limiting.
+- API Protection.
+- Secret Management.
+
+### 39.2 Database Security
+- Row Level Security.
+- Table Permissions.
+- Database Roles.
+- Function Permissions.
+- Secure Views.
+- Storage Policies.
+
+### 39.3 Security Monitoring
+- Unauthorized Access.
+- Suspicious Login.
+- Failed Authentication.
+- Permission Changes.
+- Sensitive Data Access.
+
+### 39.4 Security Testing
+- Authentication Testing.
+- Authorization Testing.
+- RLS Testing.
+- API Security Testing.
+- Input Validation Testing.
+- Dependency Security Testing.
+
+---
+
+## MODULE 40 — RLS & DATA GOVERNANCE
+
+### 40.1 Multi-Tenant Isolation
+- Group Isolation.
+- Company Isolation.
+- Entity Isolation.
+- User Data Scope.
+- Organization Data Scope.
+
+### 40.2 RLS Policies
+- Select Policies.
+- Insert Policies.
+- Update Policies.
+- Delete Policies.
+- Approval Policies.
+- Export Policies.
+
+### 40.3 Data Governance
+- Data Ownership.
+- Data Classification.
+- Data Retention.
+- Data Access History.
+- Sensitive Data Protection.
+- Data Quality.
+
+### 40.4 RLS Validation
+- Cross-Company Access Test.
+- Cross-Entity Access Test.
+- Unauthorized Read Test.
+- Unauthorized Write Test.
+- Role Boundary Test.
+
+---
+
+## MODULE 41 — PERFORMANCE & RELIABILITY
+
+### 41.1 Performance Optimization
+- Database Query Optimization.
+- Index Optimization.
+- API Optimization.
+- Caching.
+- Pagination.
+- Background Jobs.
+- Frontend Optimization.
+- Chart Rendering Optimization.
+
+### 41.2 Reliability
+- Error Handling.
+- Retry Mechanism.
+- Timeout Management.
+- Failure Recovery.
+- Service Health Monitoring.
+
+### 41.3 Performance Testing
+- Load Testing.
+- Stress Testing.
+- Concurrent User Testing.
+- Database Performance Testing.
+- API Response Testing.
+
+---
+
+## MODULE 42 — BACKUP & DISASTER RECOVERY
+
+### 42.1 Backup
+- Database Backup.
+- File Backup.
+- Configuration Backup.
+- Backup Scheduling.
+- Backup Verification.
+
+### 42.2 Recovery
+- Database Restore.
+- File Restore.
+- Recovery Validation.
+- Recovery Point Objective.
+- Recovery Time Objective.
+
+### 42.3 Disaster Recovery
+- Disaster Recovery Plan.
+- Recovery Procedures.
+- Incident Escalation.
+- Recovery Testing.
+- Business Continuity.
+
+---
+
+## MODULE 43 — AUDIT & COMPLIANCE VALIDATION
+
+### 43.1 Financial Audit
+- Transaction Audit.
+- Cash Balance Audit.
+- Cash Flow Audit.
+- Budget Audit.
+- Approval Audit.
+- Reconciliation Audit.
+
+### 43.2 System Audit
+- Access Audit.
+- Database Audit.
+- API Audit.
+- Security Audit.
+- Configuration Audit.
+
+### 43.3 Compliance Monitoring
+- Approval Compliance.
+- Segregation of Duties.
+- Audit Trail Completeness.
+- Data Retention.
+- Policy Validation.
+
+---
+
+## MODULE 44 — PRODUCTION DEPLOYMENT & DEVOPS
+
+### 44.1 Deployment
+- Development Environment.
+- Staging Environment.
+- Production Environment.
+- Deployment Pipeline.
+- Build Validation.
+
+### 44.2 Configuration
+- Environment Variables.
+- Supabase Configuration.
+- Gemini API Configuration.
+- Rate Limit Configuration.
+- Session Configuration.
+- Integration Secrets.
+
+### 44.3 Production Monitoring
+- Application Health.
+- API Health.
+- Database Health.
+- Background Job Health.
+- Error Monitoring.
+- Uptime Monitoring.
+
+### 44.4 Release Management
+- Release Version.
+- Migration Validation.
+- Rollback Plan.
+- Deployment Approval.
+- Release Notes.
+
+---
+
+# BAGIAN 3 — SHARED ENTERPRISE MODULES
+
+Modul berikut berlaku lintas seluruh phase.
+
+## MODULE 45 — APPROVAL WORKFLOW MANAGEMENT
+
+### Submodules
+- Workflow Designer.
+- Approval Matrix.
+- Maker-Checker.
+- Multi-Level Approval.
+- Conditional Approval.
+- Delegation.
+- Escalation.
+- Approval History.
+- Rejection Reason.
+- Approval SLA.
+
+## MODULE 46 — INTERCOMPANY MANAGEMENT
+
+### Submodules
+- Intercompany Transactions.
+- Intercompany Receivables.
+- Intercompany Payables.
+- Intercompany Loans.
+- Intercompany Settlements.
+- Intercompany Reconciliation.
+- Intercompany Elimination.
+- Intercompany Reporting.
+
+## MODULE 47 — MULTI-CURRENCY MANAGEMENT
+
+### Submodules
+- Currency Configuration.
+- Base Currency.
+- Functional Currency.
+- Reporting Currency.
+- Exchange Rate Management.
+- Historical Exchange Rate.
+- Currency Conversion.
+- FX Gain/Loss.
+- Multi-Currency Consolidation.
+
+## MODULE 48 — FINANCIAL CONSOLIDATION
+
+### Submodules
+- Entity Consolidation.
+- Group Consolidation.
+- Account Mapping.
+- Currency Translation.
+- Intercompany Elimination.
+- Consolidated Cash Position.
+- Consolidated Cash Flow.
+- Consolidated Budget.
+- Consolidated Financial Reports.
+
+## MODULE 49 — IMPORT & EXPORT MANAGEMENT
+
+### Submodules
+- Excel Import.
+- CSV Import.
+- Bank Statement Import.
+- Transaction Import.
+- Master Data Import.
+- Import Mapping.
+- Data Validation.
+- Import Error Handling.
+- PDF Export.
+- Excel Export.
+- CSV Export.
+- Report Export.
+
+## MODULE 50 — DOCUMENT MANAGEMENT
+
+### Submodules
+- Document Upload.
+- Document Classification.
+- Transaction Attachments.
+- Contract Documents.
+- Invoice Documents.
+- Bank Statement Documents.
+- Approval Documents.
+- Document Versioning.
+- Document Access Control.
+- Document Audit.
+
+## MODULE 51 — INTEGRATION MANAGEMENT
+
+### Submodules
+- Supabase Integration.
+- Gemini Integration.
+- Bank Integration.
+- ERP Integration.
+- Accounting Integration.
+- External Financial Data.
+- Macro Data Connectors.
+- News Data Connectors.
+- Webhook Management.
+- API Key Management.
+- Integration Monitoring.
+
+## MODULE 52 — SEARCH & SYSTEM CONFIGURATION
+
+### Submodules
+- Global Search.
+- Transaction Search.
+- Customer Search.
+- Supplier Search.
+- Account Search.
+- Report Search.
+- Notification Search.
+- System Preferences.
+- Organization Settings.
+- User Preferences.
+- Feature Configuration.
+- Localization.
+
+---
+
+# BAGIAN 4 — DASHBOARD & VISUAL ANALYTICS MODULES
+
+Bangun dashboard khusus untuk setiap modul, dengan reusable components dan Apache ECharts.
+
+## DASHBOARD 01 — EXECUTIVE OVERVIEW
+
+### KPI
+- Total Cash Position.
+- Available Cash.
+- Total Inflow.
+- Total Outflow.
+- Net Cash Flow.
+- Liquidity Ratio.
+- Working Capital.
+- Budget Utilization.
+- Forecast Closing Cash.
+- Total Debt.
+- Financial Risk Score.
+- Cash Runway.
+
+### Charts
+- Cash Position Trend.
+- Cash Inflow vs Outflow.
+- Actual vs Forecast.
+- Budget vs Actual.
+- Liquidity Composition.
+- Cash Flow Composition.
+- Debt Maturity.
+- Working Capital Trend.
+- Financial Health Radar.
+- Risk Distribution Heatmap.
+- Group Performance.
+
+## DASHBOARD 02 — CASH POSITION
+
+- Total Cash.
+- Available Balance.
+- Restricted Cash.
+- Cash by Bank.
+- Cash by Entity.
+- Cash by Currency.
+- Daily Cash Balance.
+- Cash Position Trend.
+- Cash Movement Waterfall.
+- Cash Concentration Heatmap.
+
+## DASHBOARD 03 — CASH FLOW ANALYTICS
+
+- Total Inflow.
+- Total Outflow.
+- Net Cash Flow.
+- Operating Cash Flow.
+- Investing Cash Flow.
+- Financing Cash Flow.
+- Cash Flow Composition.
+- Direct vs Indirect.
+- Cash Flow Waterfall.
+- Cash Flow Sankey.
+- Actual vs Forecast.
+
+## DASHBOARD 04 — TREASURY
+
+- Available Liquidity.
+- Minimum Cash.
+- Liquidity Surplus.
+- Liquidity Gap.
+- Debt Balance.
+- Debt Maturity.
+- Bank Concentration.
+- Liquidity Trend.
+- Debt Structure.
+- Payment Calendar.
+- Cash Pooling Flow.
+
+## DASHBOARD 05 — BUDGET & PERFORMANCE
+
+- Approved Budget.
+- Actual Spending.
+- Remaining Budget.
+- Budget Utilization.
+- Favorable Variance.
+- Unfavorable Variance.
+- Budget vs Actual.
+- Monthly Spending.
+- Department Performance.
+- Cost Structure.
+- Budget Variance Trend.
+
+## DASHBOARD 06 — WORKING CAPITAL
+
+- Net Working Capital.
+- DSO.
+- DPO.
+- DIO.
+- Cash Conversion Cycle.
+- AR Aging.
+- AP Aging.
+- Receivable Concentration.
+- Payable Concentration.
+- Inventory Composition.
+- Collection Trend.
+- Payment Trend.
+
+## DASHBOARD 07 — FINANCIAL RATIOS
+
+- Liquidity Ratios.
+- Solvency Ratios.
+- Profitability Ratios.
+- Efficiency Ratios.
+- Cash Flow Ratios.
+- Financial Health Radar.
+- Ratio Trend.
+- Ratio Heatmap.
+- Benchmark Comparison.
+
+## DASHBOARD 08 — FORECAST
+
+- Forecast Closing Cash.
+- Expected Inflow.
+- Expected Outflow.
+- Forecast Net Cash Flow.
+- Forecast Accuracy.
+- Minimum Forecast Cash.
+- Forecast Confidence Band jika valid.
+- Actual vs Forecast.
+- Daily Cash Projection.
+- Monthly Forecast.
+- Forecast Deviation.
+
+## DASHBOARD 09 — SCENARIO ANALYSIS
+
+- Scenario Comparison.
+- Scenario Cash Flow.
+- Scenario Closing Cash.
+- Scenario Variance.
+- Scenario Assumptions.
+- Scenario Impact.
+- Scenario Risk.
+- Base vs Optimistic vs Pessimistic.
+
+## DASHBOARD 10 — STRESS TESTING
+
+- Baseline Financial Position.
+- Stress Assumptions.
+- Financial Impact.
+- Liquidity Impact.
+- Cash Runway.
+- Debt Service Impact.
+- Working Capital Impact.
+- Sensitivity Matrix.
+- Stress Waterfall.
+- Risk Heatmap.
+
+## DASHBOARD 11 — MACRO INTELLIGENCE
+
+- Macro Risk Score.
+- Exchange Rate Movement.
+- Interest Rate Movement.
+- Inflation.
+- Commodity Price Change.
+- Economic Indicators.
+- Macro Risk Distribution.
+- News Impact Timeline.
+- Country Exposure.
+- Impact Ranking.
+
+## DASHBOARD 12 — INDUSTRY INTELLIGENCE
+
+- Industry KPI.
+- Industry Financial Performance.
+- Industry Cost Exposure.
+- Industry Working Capital.
+- Industry Risk.
+- Industry Cash Flow.
+- Industry Forecast.
+- Industry Sensitivity.
+
+## DASHBOARD 13 — COMMODITY EXPOSURE
+
+- Total Commodity Exposure.
+- Net Exposure.
+- Purchase Exposure.
+- Sales Exposure.
+- Hedged Exposure.
+- Unhedged Exposure.
+- Commodity Price Trend.
+- Commodity Exposure Treemap.
+- Price Sensitivity.
+- Exposure by Entity.
+- Commodity Correlation.
+
+## DASHBOARD 14 — FINANCIAL SENSITIVITY
+
+- Baseline Value.
+- FX Sensitivity.
+- Interest Rate Sensitivity.
+- Inflation Sensitivity.
+- Commodity Sensitivity.
+- Revenue Sensitivity.
+- Cost Sensitivity.
+- Tornado Chart.
+- Sensitivity Matrix.
+- Scenario Impact Waterfall.
+
+## DASHBOARD 15 — AI FINANCIAL INTELLIGENCE
+
+- AI Financial Summary.
+- AI Variance Explanation.
+- AI Risk Analysis.
+- AI Recommendations.
+- Anomaly Detection.
+- Early Warning.
+- Macro Impact Explanation.
+- Financial Insight History.
+- Source Evidence.
+
+## DASHBOARD 16 — GROUP CONSOLIDATION
+
+- Group Cash Position.
+- Company Comparison.
+- Entity Comparison.
+- Currency Exposure.
+- Intercompany Balances.
+- Consolidated Cash Flow.
+- Consolidated Budget.
+- Consolidated Financial Performance.
+
+## DASHBOARD 17 — APPROVAL & GOVERNANCE
+
+- Pending Approvals.
+- Approval Performance.
+- Rejected Transactions.
+- Approval SLA.
+- Workflow Status.
+- Maker-Checker Monitoring.
+- Audit Activity.
+
+## DASHBOARD 18 — SYSTEM MONITORING
+
+- Application Health.
+- Database Health.
+- API Health.
+- Integration Health.
+- Background Job Status.
+- Error Monitoring.
+- Security Events.
+- Backup Status.
+
+---
+
+# BAGIAN 5 — VISUALIZATION COMPONENT LIBRARY
+
+Gunakan Apache ECharts sebagai chart engine utama.
+
+Buat reusable component untuk:
+
+## Core Charts
+1. Line Chart.
+2. Area Chart.
+3. Stacked Area Chart.
+4. Bar Chart.
+5. Horizontal Bar Chart.
+6. Grouped Bar Chart.
+7. Stacked Bar Chart.
+8. Donut Chart.
+9. Pie Chart.
+10. Waterfall Chart.
+11. Gauge Chart.
+12. Bullet Chart.
+13. Scatter Plot.
+14. Bubble Chart.
+15. Radar Chart.
+16. Heatmap.
+17. Treemap.
+18. Sankey Diagram.
+19. Funnel Chart.
+20. Timeline Chart.
+21. Calendar Heatmap.
+
+## Advanced Charts
+22. Candlestick Chart.
+23. Box Plot.
+24. Histogram.
+25. Density Plot.
+26. Parallel Coordinates.
+27. Sunburst.
+28. Network Graph.
+29. Range Chart.
+30. Error Bar.
+31. Choropleth Map.
+32. Gantt Chart.
+33. Tornado Chart.
+34. Marimekko Chart.
+35. Stream Graph.
+36. Circle Packing.
+37. Chord Diagram.
+38. Calendar Chart.
+39. Dot Matrix.
+40. Combination Chart.
+
+## Reusable UI Components
+- Financial KPI Card.
+- Trend Indicator.
+- Financial Status Badge.
+- Chart Card.
+- Chart Tooltip.
+- Chart Legend.
+- Chart Filter.
+- Date Range Filter.
+- Currency Selector.
+- Entity Selector.
+- Dashboard Grid.
+- Data Table.
+- Drill-Down Panel.
+- Fullscreen Chart.
+- Export Chart.
+- Empty State.
+- Loading State.
+- Error State.
+
+Pilih jenis visualisasi berdasarkan kebutuhan analisis. Jangan memaksakan penggunaan semua jenis chart jika tidak relevan dengan data.
+
+---
+
+# BAGIAN 6 — GLOBAL FILTER & CROSS-MODULE INTEGRATION
+
+Seluruh dashboard harus menggunakan filter yang terintegrasi:
+
+- Corporate Group.
+- Company.
+- Legal Entity.
+- Business Unit.
+- Branch.
+- Department.
+- Cost Center.
+- Project.
+- Bank Account.
+- Currency.
+- Reporting Period.
+- Date Range.
+- Industry.
+- Scenario.
+- Actual / Forecast.
+
+Perubahan filter harus memperbarui KPI, chart, tabel, insight, dan laporan yang relevan.
+
+Seluruh filter wajib mematuhi RLS dan otorisasi backend.
+
+## Integrasi antar-modul
+
+Pastikan aliran data berikut berfungsi:
+
+1. Transaction Management → Cash Flow Management.
+2. Bank Account Management → Cash Position Management.
+3. Cash Flow Management → Cash Flow Forecast.
+4. AR Management → Cash Inflow Forecast.
+5. AP Management → Cash Outflow Forecast.
+6. Debt Management → Debt Service Forecast.
+7. Budget Management → Budget vs Actual.
+8. Working Capital → Cash Flow Forecast.
+9. Financial Ratios → Financial Intelligence.
+10. Forecast Engine → Scenario Analysis.
+11. Scenario Engine → Stress Testing.
+12. Macro Intelligence → Financial Sensitivity.
+13. Industry Intelligence → Financial Impact Analysis.
+14. Commodity Exposure → Cost and Cash Flow Forecast.
+15. AI Analyst → Financial Insights.
+16. Early Warning → Notification System.
+17. Approval Workflow → Transaction Governance.
+18. Entity Management → Consolidated Reporting.
+19. Audit Trail → All Critical Modules.
+
+---
+
+# BAGIAN 7 — GLOBAL BUSINESS RULES
+
+Terapkan aturan berikut:
+
+1. Setiap transaksi harus memiliki entity dan sumber data.
+2. Setiap saldo kas harus dapat ditelusuri ke bank account atau sumber transaksi.
+3. Setiap cash flow harus memiliki klasifikasi.
+4. Setiap forecast harus memiliki asumsi dan versi.
+5. Setiap scenario harus dapat dihitung ulang.
+6. Setiap budget harus memiliki periode dan status persetujuan.
+7. Setiap KPI harus memiliki formula dan definisi.
+8. Setiap financial ratio harus mempunyai data pembentuk yang valid.
+9. Setiap konversi mata uang harus menggunakan kurs yang dapat ditelusuri.
+10. Setiap data eksternal harus memiliki sumber dan timestamp.
+11. Setiap AI insight harus mempunyai referensi data atau penjelasan keterbatasan.
+12. Setiap perubahan data penting harus tercatat dalam audit trail.
+13. Setiap transaksi penting harus mengikuti approval workflow.
+14. Setiap modul harus mengikuti hak akses user.
+15. Setiap konsolidasi harus menghindari double counting.
+16. Actual, forecast, dan scenario harus dibedakan dengan jelas.
+17. Missing data tidak boleh otomatis dianggap nol.
+18. Semua laporan harus konsisten dengan data sumber.
+19. Tidak boleh ada data dummy pada production.
+20. Tidak boleh ada akses lintas tenant tanpa izin.
+
+---
+
+# BAGIAN 8 — REQUIRED DEVELOPMENT PROCESS
+
+Laksanakan proses berikut sebelum dan selama pengembangan.
+
+## STEP 1 — COMPLETE SYSTEM AUDIT
+
+Periksa:
+- Existing pages.
+- Existing modules.
+- Existing submodules.
+- Database tables.
+- Database migrations.
+- API endpoints.
+- Backend services.
+- Financial formulas.
+- Existing dashboards.
+- Existing chart components.
+- Authentication.
+- RBAC.
+- RLS.
+- Audit trail.
+- Integrations.
+- Testing coverage.
+
+Jangan membuat implementasi baru sebelum mengetahui kondisi existing.
+
+## STEP 2 — MODULE COMPLETENESS MATRIX
+
+Buat matriks seluruh 52 modul beserta submodulnya.
+
+Gunakan status:
+
+- COMPLETE: tersedia dan berfungsi serta sudah diuji.
+- PARTIAL: sebagian tersedia.
+- UI ONLY: tampilan tersedia, tetapi fungsi atau data belum terintegrasi.
+- BACKEND ONLY: backend tersedia, tetapi UI belum tersedia.
+- BROKEN: tersedia tetapi gagal berfungsi.
+- NOT AVAILABLE: belum tersedia.
+- NEEDS VERIFICATION: belum dapat dibuktikan.
+
+Jangan menyimpulkan COMPLETE hanya karena menu atau halaman sudah terlihat.
+
+## STEP 3 — GAP ANALYSIS
+
+Identifikasi:
+- Modul belum tersedia.
+- Submodul belum tersedia.
+- Modul parsial.
+- Integrasi terputus.
+- Formula belum lengkap.
+- Data belum tersedia.
+- Security gap.
+- UI/UX gap.
+- Testing gap.
+
+## STEP 4 — IMPLEMENTATION PLAN
+
+Urutkan implementasi berdasarkan:
+- Dependency.
+- Business criticality.
+- Data availability.
+- Security impact.
+- Financial calculation dependency.
+- User workflow.
+
+Jangan mengembangkan modul yang bergantung pada fondasi yang belum siap.
+
+## STEP 5 — IMPLEMENTATION
+
+Untuk setiap modul:
+1. Database schema.
+2. Migration.
+3. Backend services.
+4. API.
+5. Validation.
+6. Authorization.
+7. RLS.
+8. Business logic.
+9. Frontend pages.
+10. Forms.
+11. Tables.
+12. Dashboard.
+13. Charts.
+14. Drill-down.
+15. Reports.
+16. Audit trail.
+17. Tests.
+18. Documentation.
+
+Gunakan struktur dan pola arsitektur existing jika masih layak.
+
+## STEP 6 — INTEGRATION TESTING
+
+Uji seluruh aliran data antar-modul.
+
+Pastikan tidak ada data duplikat, perhitungan ganda, integrasi putus, atau perbedaan nilai antara dashboard dan database.
+
+## STEP 7 — FINAL AUDIT
+
+Lakukan:
+- Functional Audit.
+- Database Audit.
+- Financial Formula Audit.
+- Integration Audit.
+- UI/UX Audit.
+- Chart Audit.
+- RBAC Audit.
+- RLS Audit.
+- Security Audit.
+- Performance Audit.
+- Regression Testing.
+- Build Validation.
+
+Perbaiki seluruh defect kritis dan tinggi sebelum menyatakan sistem selesai.
+
+---
+
+# BAGIAN 9 — REQUIRED FINAL DOCUMENTATION
+
+Buat dokumentasi:
+
+1. Complete Module Inventory.
+2. Module Completeness Matrix.
+3. Submodule Completeness Matrix.
+4. Database Schema Documentation.
+5. API Documentation.
+6. Financial Formula Documentation.
+7. Data Flow Documentation.
+8. Integration Documentation.
+9. RBAC Matrix.
+10. RLS Policy Documentation.
+11. Dashboard Documentation.
+12. Chart Component Documentation.
+13. Test Results.
+14. Security Audit Report.
+15. Performance Audit Report.
+16. Deployment Documentation.
+17. Known Issues.
+18. Remaining Development Roadmap.
+
+---
+
+# BAGIAN 10 — FINAL COMPLETION REPORT
+
+Buat laporan dengan struktur:
+
+## A. Overall System Status
+- Total Modules.
+- Complete Modules.
+- Partial Modules.
+- UI Only Modules.
+- Backend Only Modules.
+- Broken Modules.
+- Not Available Modules.
+- Needs Verification Modules.
+
+## B. Phase Completion
+
+| Phase | Description | Completion Status | Evidence |
+|---|---|---|---|
+| 1 | Core Platform | | |
+| 2 | Cash Flow & Treasury | | |
+| 3 | Financial Intelligence | | |
+| 4 | Macro & Industry Intelligence | | |
+| 5 | AI & Automation | | |
+| 6 | Enterprise Hardening | | |
+
+## C. Module Completion
+
+| Module | Submodules | UI | Backend | Database | Integration | Testing | Status |
+|---|---|---|---|---|---|---|---|
+| Authentication | | | | | | | |
+| Organization | | | | | | | |
+| Master Data | | | | | | | |
+| Transaction Management | | | | | | | |
+| Bank Account | | | | | | | |
+| Cash Position | | | | | | | |
+| Cash Flow Management | | | | | | | |
+| Cash Flow Forecast | | | | | | | |
+| AR Management | | | | | | | |
+| AP Management | | | | | | | |
+| Liquidity Management | | | | | | | |
+| Debt Management | | | | | | | |
+| Reconciliation | | | | | | | |
+| Budget Management | | | | | | | |
+| Working Capital | | | | | | | |
+| Financial Ratios | | | | | | | |
+| Forecast Engine | | | | | | | |
+| Scenario Engine | | | | | | | |
+| Stress Testing | | | | | | | |
+| Macro Intelligence | | | | | | | |
+| News Intelligence | | | | | | | |
+| Impact Scoring | | | | | | | |
+| Industry Intelligence | | | | | | | |
+| Commodity Exposure | | | | | | | |
+| Financial Sensitivity | | | | | | | |
+| Gemini Financial Analyst | | | | | | | |
+| AI Automation | | | | | | | |
+| Enterprise Security | | | | | | | |
+| Production Deployment | | | | | | | |
+
+## D. Defect Report
+- Critical Issues.
+- High Issues.
+- Medium Issues.
+- Low Issues.
+- Fixed Issues.
+- Unresolved Issues.
+
+## E. Evidence
+- Test Execution Results.
+- Build Results.
+- Database Migration Results.
+- RLS Test Results.
+- API Test Results.
+- Screenshot or Page Evidence.
+- Integration Test Results.
+
+## F. Remaining Work
+Daftar semua modul dan submodul yang belum selesai.
+
+---
+
+# FINAL EXECUTION COMMAND
+
+Lakukan audit menyeluruh terhadap seluruh 52 modul dan submodul CTMS Enterprise.
+
+Jangan langsung menganggap modul yang sudah mempunyai menu, halaman, atau dashboard sebagai modul yang telah selesai.
+
+Verifikasi keberadaan database, backend, business logic, frontend, integrasi, keamanan, dan testing.
+
+Setelah audit, lengkapi seluruh modul yang belum tersedia, perbaiki modul yang masih parsial atau rusak, dan integrasikan seluruh sistem.
+
+Pastikan setiap modul bekerja sebagai bagian dari satu platform Corporate Treasury & Financial Intelligence yang terintegrasi.
+
+**TARGET AKHIR: COMPLETE, INTEGRATED, AUDITABLE, SECURE, RESPONSIVE, AND PRODUCTION-READY ENTERPRISE CTMS PLATFORM.**
+
+Jangan memberikan klaim selesai tanpa bukti implementasi dan hasil pengujian yang dapat diverifikasi.

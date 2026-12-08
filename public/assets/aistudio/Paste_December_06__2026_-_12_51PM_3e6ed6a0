@@ -1,0 +1,2093 @@
+# MASTER PROMPT — CTMS ENTERPRISE MODULE COMPLETENESS & FUNCTIONALITY AUDIT CHECKLIST
+
+## 1. PERAN DAN MISI
+
+Bertindak sebagai Senior Enterprise Software Architect, Full-Stack Engineer, QA Automation Engineer, Database Auditor, dan Financial Systems Analyst.
+
+Tugas Anda adalah membangun sebuah modul khusus di dalam aplikasi CTMS Enterprise bernama:
+
+**CTMS MODULE INVENTORY & SYSTEM AUDIT**
+
+Modul ini digunakan untuk memeriksa kelengkapan dan kondisi seluruh modul serta submodul CTMS Enterprise berdasarkan master architecture Phase 1 sampai Phase 8 yang sudah ditentukan.
+
+Tujuan utama:
+
+1. Memastikan semua modul sudah tersedia atau belum.
+2. Memastikan semua submodul sudah tersedia atau belum.
+3. Memastikan setiap modul sudah aktif atau belum.
+4. Memastikan fitur benar-benar dapat digunakan.
+5. Memastikan frontend terhubung dengan backend.
+6. Memastikan API dan database berfungsi.
+7. Memastikan perhitungan keuangan berjalan benar.
+8. Memastikan setiap fitur memiliki akses dan permission yang sesuai.
+9. Memastikan seluruh modul terintegrasi.
+10. Menghasilkan laporan audit kelengkapan sistem secara otomatis.
+
+Jangan menganggap sebuah modul sudah tersedia hanya karena terdapat nama menu, tombol, halaman kosong, komponen visual, atau data dummy.
+
+Lakukan pemeriksaan berdasarkan bukti implementasi nyata.
+
+---
+
+## 2. ATURAN UTAMA PENGEMBANGAN
+
+Sebelum membuat fitur:
+
+1. Audit struktur proyek existing.
+2. Periksa seluruh halaman, route, komponen, API, database schema, migration, dan konfigurasi.
+3. Identifikasi modul yang sudah tersedia.
+4. Identifikasi modul yang belum tersedia.
+5. Identifikasi modul yang hanya berupa tampilan atau placeholder.
+6. Identifikasi modul yang sudah dibuat tetapi tidak berfungsi.
+7. Identifikasi modul yang belum terintegrasi.
+8. Jangan membuat ulang fitur yang sudah berjalan dengan baik.
+9. Jangan menghapus fitur existing.
+10. Jangan merusak struktur database, autentikasi, RBAC, maupun RLS.
+11. Pertahankan desain dan identitas visual CTMS Enterprise.
+12. Tambahkan migrasi database jika dibutuhkan.
+13. Pastikan semua perubahan kompatibel dengan sistem existing.
+
+Jika suatu fitur tidak dapat diperiksa karena keterbatasan akses, tandai sebagai **Belum Diverifikasi**, bukan dianggap tersedia.
+
+Jangan membuat status berhasil berdasarkan asumsi.
+
+---
+
+## 3. STRUKTUR MENU MODUL AUDIT
+
+Tambahkan menu baru di bagian System Administration:
+
+**Module Inventory & Audit**
+
+Dengan submenu:
+
+1. Audit Overview.
+2. Master Module Checklist.
+3. Submodule Checklist.
+4. Functionality Audit.
+5. Integration Audit.
+6. Database Audit.
+7. Security & Permission Audit.
+8. Financial Calculation Audit.
+9. Testing & Validation.
+10. Audit History.
+11. Audit Findings.
+12. Audit Reports.
+13. Audit Configuration.
+
+---
+
+## 4. SISTEM STATUS CHECKLIST
+
+Setiap modul dan submodul harus memiliki status yang terpisah.
+
+### A. Status keberadaan
+
+- [ ] Belum Tersedia.
+- [ ] Tersedia.
+- [ ] Tersedia Sebagian.
+- [ ] Belum Diverifikasi.
+
+### B. Status aktivasi
+
+- [ ] Aktif.
+- [ ] Nonaktif.
+- [ ] Belum Dikonfigurasi.
+- [ ] Tidak Diketahui.
+
+### C. Status fungsionalitas
+
+- [ ] Berfungsi Normal.
+- [ ] Berfungsi Sebagian.
+- [ ] Tidak Berfungsi.
+- [ ] Error.
+- [ ] Belum Diuji.
+
+### D. Status integrasi
+
+- [ ] Frontend Terhubung.
+- [ ] Backend Terhubung.
+- [ ] Database Terhubung.
+- [ ] API Terhubung.
+- [ ] Integrasi Lengkap.
+- [ ] Integrasi Bermasalah.
+- [ ] Belum Diverifikasi.
+
+### E. Status pengujian
+
+- [ ] Unit Test Lulus.
+- [ ] Integration Test Lulus.
+- [ ] End-to-End Test Lulus.
+- [ ] Security Test Lulus.
+- [ ] UAT Lulus.
+- [ ] Belum Diuji.
+- [ ] Test Gagal.
+
+Status tersebut harus disimpan secara terpisah. Jangan menyatukan keberadaan, aktivasi, fungsionalitas, integrasi, dan pengujian menjadi satu status.
+
+Gunakan badge warna:
+
+- Hijau: tersedia dan lolos pemeriksaan.
+- Kuning: tersedia sebagian atau perlu perbaikan.
+- Merah: tidak tersedia, error, atau gagal.
+- Abu-abu: belum diverifikasi atau belum diuji.
+- Biru: sedang dalam pengembangan atau pemeriksaan.
+
+---
+
+## 5. MASTER MODULE CHECKLIST — 66 MODUL
+
+Gunakan seluruh katalog 66 modul dan semua submodul CTMS Enterprise yang sudah ditentukan dalam spesifikasi arsitektur sebelumnya, meliputi Phase 1 sampai Phase 8.
+
+Katalog tersebut merupakan sumber kebenaran utama dan wajib dipertahankan.
+
+Jangan mengurangi jumlah modul, menghilangkan submodul, mengganti nama, menggabungkan modul yang berbeda, atau membuat katalog baru yang lebih sederhana.
+
+Buat hierarki checklist dengan struktur:
+
+Phase → Modul → Submodul → Komponen/Fitur → Bukti Implementasi → Status Audit.
+
+Gunakan katalog berikut sebagai pembagian utama.
+
+PHASE 1 — CORE PLATFORM & FOUNDATION
+Fondasi utama sistem, pengelolaan organisasi, keamanan, master data, dan transaksi keuangan.
+1. Organization & Entity Management
+Pengelolaan struktur perusahaan dan grup usaha.
+
+Submodul:
+1. Corporate Group Management.
+2. Organization Management.
+3. Company Management.
+4. Legal Entity Management.
+5. Business Unit Management.
+6. Branch Management.
+7. Department Management.
+8. Cost Center Management.
+9. Project Management.
+10. Subsidiary Management.
+11. Organization Hierarchy.
+12. Intercompany Relationship.
+13. Consolidation Structure.
+14. Organization Configuration.
+2. User & Access Management
+Pengelolaan pengguna dan hak akses.
+
+Submodul:
+1. User Management.
+2. User Invitation.
+3. User Activation & Deactivation.
+4. Role-Based Access Control (RBAC).
+5. Permission Management.
+6. Role Assignment.
+7. Organization Access.
+8. Entity-Level Access.
+9. Branch-Level Access.
+10. Module-Level Access.
+11. Data-Level Permission.
+12. Session Management.
+13. Login History.
+14. Password & Authentication Policy.
+15. Multi-Factor Authentication (MFA), jika didukung.
+16. User Activity Monitoring.
+3. Master Data Management
+Pengelolaan seluruh data referensi utama.
+
+Submodul:
+1. Chart of Accounts (COA).
+2. Account Categories.
+3. Account Mapping.
+4. Financial Categories.
+5. Transaction Categories.
+6. Cash Flow Categories.
+7. Bank Master.
+8. Bank Branch Master.
+9. Bank Account Master.
+10. Currency Master.
+11. Exchange Rate Master.
+12. Customer Master.
+13. Supplier / Vendor Master.
+14. Employee Master.
+15. Department Master.
+16. Cost Center Master.
+17. Project Master.
+18. Industry Classification.
+19. Tax Master.
+20. Payment Method.
+21. Transaction Type.
+22. Unit of Measurement.
+23. Financial Period.
+24. Calendar & Holiday Master.
+4. Bank Account Management
+Pengelolaan rekening bank perusahaan.
+
+Submodul:
+1. Bank Account Registration.
+2. Bank Account Information.
+3. Bank Account Ownership.
+4. Account by Company.
+5. Account by Entity.
+6. Account by Currency.
+7. Account Classification.
+8. Opening Balance.
+9. Minimum Balance.
+10. Restricted Account.
+11. Bank Account Status.
+12. Bank Account Monitoring.
+13. Bank Account History.
+14. Bank Account Authorization.
+5. Financial Transaction Management
+Pengelolaan transaksi keuangan.
+
+Submodul:
+1. Cash Receipt.
+2. Cash Disbursement.
+3. Bank Receipt.
+4. Bank Payment.
+5. Journal Entry.
+6. Intercompany Transaction.
+7. Transfer Between Accounts.
+8. Fund Transfer.
+9. Transaction Classification.
+10. Transaction Attachment.
+11. Transaction Validation.
+12. Transaction Approval.
+13. Transaction Reversal.
+14. Transaction Correction.
+15. Transaction History.
+16. Transaction Import.
+17. Transaction Export.
+18. Transaction Search.
+6. Cash Position Management
+Pengelolaan posisi kas perusahaan.
+
+Submodul:
+1. Opening Cash Balance.
+2. Closing Cash Balance.
+3. Available Cash.
+4. Restricted Cash.
+5. Bank Cash Position.
+6. Cash Position by Company.
+7. Cash Position by Entity.
+8. Cash Position by Branch.
+9. Cash Position by Currency.
+10. Consolidated Cash Position.
+11. Daily Cash Position.
+12. Historical Cash Position.
+13. Cash Position Monitoring.
+14. Cash Position Summary.
+7. Audit Trail & System Governance
+Pengawasan aktivitas dan perubahan data.
+
+Submodul:
+1. User Activity Log.
+2. Transaction Audit Log.
+3. Data Change History.
+4. Login Audit.
+5. Approval History.
+6. Configuration Change Log.
+7. Access Audit.
+8. Financial Data Audit.
+9. Audit Search.
+10. Audit Export.
+11. Audit Retention Policy.
+8. System Configuration & Database Management
+Konfigurasi teknis dan operasional platform.
+
+Submodul:
+1. General Configuration.
+2. Company Configuration.
+3. Financial Configuration.
+4. Currency Configuration.
+5. Fiscal Year Configuration.
+6. Reporting Period Configuration.
+7. Numbering Configuration.
+8. Workflow Configuration.
+9. Database Migration Management.
+10. Database Health Monitoring.
+11. API Configuration.
+12. Integration Configuration.
+13. System Parameter Management.
+
+PHASE 2 — CASH FLOW MANAGEMENT & TREASURY
+Modul inti pengelolaan arus kas, penerimaan, pembayaran, likuiditas, utang, dan rekonsiliasi.
+9. Cash Flow Management
+Pengelolaan seluruh arus kas aktual dan proyeksi.
+
+Submodul:
+1. Cash Flow Overview.
+2. Cash Flow Actual.
+3. Cash Flow Forecast.
+4. Cash Inflow Management.
+5. Cash Outflow Management.
+6. Operating Cash Flow.
+7. Investing Cash Flow.
+8. Financing Cash Flow.
+9. Direct Cash Flow Method.
+10. Indirect Cash Flow Method.
+11. Cash Flow Classification.
+12. Cash Flow by Category.
+13. Cash Flow by Account.
+14. Cash Flow by Company.
+15. Cash Flow by Entity.
+16. Cash Flow by Branch.
+17. Cash Flow by Currency.
+18. Daily Cash Flow.
+19. Weekly Cash Flow.
+20. Monthly Cash Flow.
+21. Quarterly Cash Flow.
+22. Annual Cash Flow.
+23. Historical Cash Flow.
+24. Cash Flow Comparison.
+25. Cash Flow Variance Analysis.
+26. Net Cash Flow Analysis.
+27. Cash Flow Consolidation.
+28. Cash Flow Reporting.
+10. Cash Flow Forecasting
+Proyeksi arus kas berdasarkan transaksi dan asumsi.
+
+Submodul:
+1. Daily Cash Forecast.
+2. Weekly Cash Forecast.
+3. Monthly Cash Forecast.
+4. Quarterly Cash Forecast.
+5. Annual Cash Forecast.
+6. Short-Term Forecast.
+7. Medium-Term Forecast.
+8. Long-Term Forecast.
+9. Expected Inflow Forecast.
+10. Expected Outflow Forecast.
+11. Recurring Transaction Forecast.
+12. Contract-Based Forecast.
+13. Manual Assumption Forecast.
+14. Forecast Adjustment.
+15. Forecast Version Management.
+16. Forecast Accuracy Analysis.
+17. Forecast Variance Analysis.
+18. Forecast Scenario Comparison.
+11. Cash Calendar Management
+Pengelolaan jadwal penerimaan dan pembayaran.
+
+Submodul:
+1. Daily Cash Calendar.
+2. Weekly Cash Calendar.
+3. Monthly Cash Calendar.
+4. Payment Schedule.
+5. Collection Schedule.
+6. Debt Payment Schedule.
+7. Interest Payment Schedule.
+8. Payroll Schedule.
+9. Tax Payment Schedule.
+10. Recurring Payment.
+11. Recurring Collection.
+12. Payment Due Date.
+13. Cash Event Calendar.
+14. Holiday Adjustment.
+15. Cash Calendar Alerts.
+12. Accounts Receivable (AR) Management
+Pengelolaan piutang usaha.
+
+Submodul:
+1. Customer Receivables.
+2. Invoice Management.
+3. Invoice Registration.
+4. Invoice Due Date.
+5. Customer Payment Tracking.
+6. Collection Management.
+7. Collection Forecast.
+8. Receivable Aging.
+9. Overdue Receivables.
+10. Bad Debt Monitoring.
+11. Customer Credit Exposure.
+12. Receivable Reconciliation.
+13. Receivable Write-Off.
+14. Collection Performance.
+15. DSO Analysis.
+16. AR Reporting.
+13. Accounts Payable (AP) Management
+Pengelolaan utang usaha.
+
+Submodul:
+1. Supplier Payables.
+2. Vendor Invoice Management.
+3. Invoice Registration.
+4. Invoice Verification.
+5. Payment Scheduling.
+6. Payment Processing.
+7. Payment Approval.
+8. Payment Forecast.
+9. Payable Aging.
+10. Overdue Payables.
+11. Supplier Payment Tracking.
+12. Supplier Exposure.
+13. Payment Prioritization.
+14. AP Reconciliation.
+15. DPO Analysis.
+16. AP Reporting.
+14. Liquidity Management
+Pengelolaan kemampuan perusahaan memenuhi kewajiban keuangan.
+
+Submodul:
+1. Liquidity Position.
+2. Available Liquidity.
+3. Liquidity Forecast.
+4. Liquidity Gap Analysis.
+5. Minimum Cash Requirement.
+6. Liquidity Buffer.
+7. Liquidity Surplus.
+8. Liquidity Deficit.
+9. Liquidity Ratio Monitoring.
+10. Short-Term Liquidity.
+11. Medium-Term Liquidity.
+12. Long-Term Liquidity.
+13. Liquidity Stress Monitoring.
+14. Liquidity Risk Assessment.
+15. Liquidity Optimization.
+16. Liquidity Reporting.
+15. Debt & Loan Management
+Pengelolaan pinjaman dan kewajiban pendanaan.
+
+Submodul:
+1. Loan Registration.
+2. Loan Facility Management.
+3. Debt Agreement Management.
+4. Principal Management.
+5. Interest Management.
+6. Interest Rate Management.
+7. Fixed Interest Rate.
+8. Floating Interest Rate.
+9. Installment Schedule.
+10. Debt Maturity Schedule.
+11. Debt Repayment.
+12. Loan Drawdown.
+13. Loan Outstanding.
+14. Debt Classification.
+15. Short-Term Debt.
+16. Long-Term Debt.
+17. Debt Covenant Monitoring.
+18. Debt Service Coverage.
+19. Debt Maturity Analysis.
+20. Debt Cost Analysis.
+21. Debt Exposure.
+22. Debt Reporting.
+16. Bank Reconciliation Management
+Pengelolaan rekonsiliasi rekening bank.
+
+Submodul:
+1. Bank Statement Import.
+2. Bank Statement Processing.
+3. Bank Transaction Matching.
+4. Automatic Matching.
+5. Manual Matching.
+6. Unmatched Transaction.
+7. Outstanding Transaction.
+8. Bank Charges Identification.
+9. Bank Interest Identification.
+10. Reconciliation Adjustment.
+11. Reconciliation Approval.
+12. Reconciliation History.
+13. Reconciliation Exception.
+14. Reconciliation Reporting.
+17. Treasury Management
+Pengelolaan operasional treasury secara menyeluruh.
+
+Submodul:
+1. Treasury Overview.
+2. Treasury Position.
+3. Cash Management.
+4. Bank Relationship Management.
+5. Fund Allocation.
+6. Fund Transfer.
+7. Cash Pooling.
+8. Intercompany Funding.
+9. Short-Term Investment Monitoring.
+10. Treasury Exposure.
+11. Treasury Risk.
+12. Treasury Forecast.
+13. Treasury Calendar.
+14. Treasury Approval.
+15. Treasury Reporting.
+
+PHASE 3 — FINANCIAL INTELLIGENCE & FINANCIAL PLANNING
+Modul analisis kinerja keuangan, budgeting, working capital, forecasting, skenario, dan stress testing.
+18. Budget Management
+Pengelolaan anggaran perusahaan.
+
+Submodul:
+1. Annual Budget.
+2. Monthly Budget.
+3. Quarterly Budget.
+4. Department Budget.
+5. Company Budget.
+6. Entity Budget.
+7. Branch Budget.
+8. Project Budget.
+9. Cost Center Budget.
+10. Revenue Budget.
+11. Expense Budget.
+12. Operating Budget.
+13. Capital Expenditure Budget.
+14. Cash Budget.
+15. Budget Allocation.
+16. Budget Revision.
+17. Budget Versioning.
+18. Budget Approval.
+19. Budget Monitoring.
+20. Budget Utilization.
+21. Budget vs Actual.
+22. Budget Variance Analysis.
+23. Budget Forecast.
+24. Budget Reporting.
+19. Financial Performance Management
+Analisis kinerja keuangan perusahaan.
+
+Submodul:
+1. Financial Performance Overview.
+2. Revenue Analysis.
+3. Expense Analysis.
+4. Operating Profit Analysis.
+5. EBITDA Analysis.
+6. EBIT Analysis.
+7. Net Profit Analysis.
+8. Gross Margin Analysis.
+9. Operating Margin Analysis.
+10. Net Margin Analysis.
+11. Financial Growth Analysis.
+12. Period-over-Period Comparison.
+13. Year-over-Year Comparison.
+14. Actual vs Budget.
+15. Actual vs Forecast.
+16. Financial Performance by Company.
+17. Financial Performance by Entity.
+18. Financial Performance by Department.
+19. Financial Performance by Business Unit.
+20. Financial Performance Reporting.
+20. Working Capital Management
+Pengelolaan modal kerja.
+
+Submodul:
+1. Working Capital Overview.
+2. Net Working Capital.
+3. Current Assets Analysis.
+4. Current Liabilities Analysis.
+5. Accounts Receivable Analysis.
+6. Accounts Payable Analysis.
+7. Inventory Analysis.
+8. DSO Analysis.
+9. DPO Analysis.
+10. DIO Analysis.
+11. Cash Conversion Cycle.
+12. Working Capital Forecast.
+13. Working Capital Optimization.
+14. Working Capital Efficiency.
+15. Working Capital Trend.
+16. Working Capital Risk.
+17. Working Capital Reporting.
+21. Financial Ratio Analysis
+Analisis rasio keuangan.
+
+Submodul:
+
+Liquidity Ratios
+1. Current Ratio.
+2. Quick Ratio.
+3. Cash Ratio.
+Solvency Ratios
+4. Debt to Equity Ratio.
+5. Debt Ratio.
+6. Interest Coverage Ratio.
+7. Debt Service Coverage Ratio (DSCR).
+
+Profitability Ratios
+8. Gross Profit Margin.
+9. Operating Profit Margin.
+10. Net Profit Margin.
+11. Return on Assets (ROA).
+12. Return on Equity (ROE).
+
+Efficiency Ratios
+13. Asset Turnover.
+14. Inventory Turnover.
+15. Receivable Turnover.
+16. Payable Turnover.
+
+Analytical Submodules
+17. Ratio Calculation Engine.
+18. Ratio Trend Analysis.
+19. Ratio Benchmarking.
+20. Ratio Comparison.
+21. Financial Health Assessment.
+22. Financial Ratio Reporting.
+22. Financial Forecast Engine
+Mesin perhitungan dan proyeksi keuangan.
+
+Submodul:
+1. Forecast Configuration.
+2. Forecast Assumption Management.
+3. Historical Data Analysis.
+4. Revenue Forecast.
+5. Expense Forecast.
+6. Cash Inflow Forecast.
+7. Cash Outflow Forecast.
+8. Cash Balance Forecast.
+9. Working Capital Forecast.
+10. AR Forecast.
+11. AP Forecast.
+12. Debt Forecast.
+13. Interest Forecast.
+14. Budget Forecast.
+15. Financial Statement Forecast.
+16. Forecast Method Management.
+17. Forecast Versioning.
+18. Forecast Accuracy Measurement.
+19. Forecast Recalculation.
+20. Forecast Audit Trail.
+23. Scenario Management
+Pengelolaan simulasi kondisi keuangan.
+
+Submodul:
+1. Base Scenario.
+2. Optimistic Scenario.
+3. Pessimistic Scenario.
+4. Custom Scenario.
+5. Management Scenario.
+6. Scenario Builder.
+7. Scenario Assumption.
+8. Scenario Variables.
+9. Scenario Calculation.
+10. Scenario Recalculation.
+11. Scenario Comparison.
+12. Scenario Versioning.
+13. Scenario Snapshot.
+14. Scenario Impact Analysis.
+15. Scenario Cash Flow.
+16. Scenario Liquidity.
+17. Scenario Budget.
+18. Scenario Reporting.
+24. Financial Stress Testing
+Pengujian ketahanan keuangan perusahaan.
+
+Submodul:
+1. Stress Test Configuration.
+2. Stress Test Assumptions.
+3. Liquidity Stress Test.
+4. Cash Flow Stress Test.
+5. Revenue Stress Test.
+6. Expense Stress Test.
+7. Working Capital Stress Test.
+8. Debt Stress Test.
+9. Interest Rate Stress Test.
+10. FX Stress Test.
+11. Commodity Price Stress Test.
+12. Combined Stress Scenario.
+13. Stress Impact Calculation.
+14. Stress Severity Assessment.
+15. Financial Resilience Analysis.
+16. Stress Test Comparison.
+17. Stress Test Reporting.
+
+PHASE 4 — MACRO & INDUSTRY INTELLIGENCE
+Modul pemantauan ekonomi makro, informasi eksternal, dampak industri, komoditas, dan sensitivitas keuangan.
+25. Macro Economic Intelligence
+Pemantauan kondisi ekonomi makro.
+
+Submodul:
+1. Macro Intelligence Overview.
+2. GDP Monitoring.
+3. Inflation Monitoring.
+4. Interest Rate Monitoring.
+5. Exchange Rate Monitoring.
+6. Central Bank Rate Monitoring.
+7. Government Bond Yield.
+8. Unemployment Indicator.
+9. Economic Growth Indicator.
+10. Purchasing Managers' Index (PMI).
+11. Consumer Confidence.
+12. Trade Balance.
+13. Economic Forecast.
+14. Macro Historical Data.
+15. Macro Trend Analysis.
+16. Macro Indicator Comparison.
+17. Macro Data Source Management.
+18. Macro Data Quality Monitoring.
+26. External Data Connector Management
+Integrasi data eksternal.
+
+Submodul:
+1. Economic Data Connector.
+2. Exchange Rate Connector.
+3. Interest Rate Connector.
+4. Commodity Price Connector.
+5. Financial Market Data Connector.
+6. Government Data Connector.
+7. Central Bank Data Connector.
+8. Industry Data Connector.
+9. Weather Data Connector jika relevan.
+10. External API Management.
+11. API Authentication.
+12. Data Mapping.
+13. Data Synchronization.
+14. Scheduled Data Fetching.
+15. Data Validation.
+16. Data Normalization.
+17. Data Freshness Monitoring.
+18. Connector Error Monitoring.
+19. Connector Logs.
+27. News & Market Intelligence
+Pengumpulan dan analisis berita eksternal.
+
+Submodul:
+1. News Aggregation.
+2. Economic News.
+3. Financial News.
+4. Industry News.
+5. Commodity News.
+6. Banking News.
+7. Government Policy News.
+8. Central Bank News.
+9. Geopolitical News.
+10. News Categorization.
+11. News Search.
+12. News Filtering.
+13. News Timeline.
+14. News Source Management.
+15. News Relevance Analysis.
+16. Duplicate News Detection.
+17. News Impact Identification.
+18. News Archive.
+28. Macro Impact Scoring
+Pengukuran dampak ekonomi makro terhadap perusahaan.
+
+Submodul:
+1. Macro Exposure Assessment.
+2. Impact Probability.
+3. Impact Severity.
+4. Impact Urgency.
+5. Impact Duration.
+6. Industry Relevance.
+7. Impact Scoring Engine.
+8. Financial Impact Estimation.
+9. Entity-Level Impact.
+10. Company-Level Impact.
+11. Group-Level Impact.
+12. Macro Risk Classification.
+13. Impact Ranking.
+14. Impact Trend.
+15. Impact Explanation.
+16. Impact Monitoring.
+17. Impact Reporting.
+29. Industry Intelligence Management
+Analisis kondisi industri dan sektor usaha.
+
+Submodul:
+1. Industry Classification.
+2. Industry Profile.
+3. Industry Benchmark.
+4. Industry Economic Indicators.
+5. Industry Financial Indicators.
+6. Industry Growth Analysis.
+7. Industry Cost Structure.
+8. Industry Revenue Drivers.
+9. Industry Risk Factors.
+10. Industry News.
+11. Industry Forecast.
+12. Industry Comparison.
+13. Industry Exposure.
+14. Industry Intelligence Reporting.
+30. Industry Financial Templates
+Template keuangan sesuai karakteristik industri.
+
+Submodul:
+1. Manufacturing Template.
+2. Trading Template.
+3. Distribution Template.
+4. Retail Template.
+5. Construction Template.
+6. Property Template.
+7. Mining Template.
+8. Plantation Template.
+9. Agriculture Template.
+10. Logistics Template.
+11. Healthcare Template.
+12. Hospitality Template.
+13. Energy Template.
+14. Services Template.
+Setiap template dapat memiliki:
+- Industry KPI.
+- Industry Financial Ratios.
+- Industry Cost Structure.
+- Industry Revenue Drivers.
+- Industry Cash Flow Drivers.
+- Industry Working Capital Indicators.
+- Industry Risk Indicators.
+- Industry Forecast Assumptions.
+- Industry Benchmark.
+31. Commodity Price Intelligence
+Pemantauan harga komoditas dan pengaruhnya terhadap perusahaan.
+
+Submodul:
+1. Commodity Master.
+2. Commodity Price Monitoring.
+3. Commodity Historical Data.
+4. Commodity Price Forecast.
+5. Commodity Price Trend.
+6. Commodity Price Volatility.
+7. Commodity Exposure.
+8. Purchase Exposure.
+9. Sales Exposure.
+10. Hedged Exposure.
+11. Unhedged Exposure.
+12. Commodity Contract Monitoring.
+13. Commodity Correlation.
+14. Commodity Risk Assessment.
+15. Commodity Impact Analysis.
+16. Commodity Reporting.
+32. Financial Sensitivity Analysis
+Analisis sensitivitas terhadap variabel keuangan.
+
+Submodul:
+1. FX Sensitivity.
+2. Interest Rate Sensitivity.
+3. Inflation Sensitivity.
+4. Commodity Sensitivity.
+5. Revenue Sensitivity.
+6. Operating Cost Sensitivity.
+7. Profit Sensitivity.
+8. Cash Flow Sensitivity.
+9. Liquidity Sensitivity.
+10. Debt Sensitivity.
+11. Sensitivity Assumption.
+12. Sensitivity Matrix.
+13. Tornado Analysis.
+14. Multi-Variable Sensitivity.
+15. Sensitivity Scenario Comparison.
+16. Sensitivity Reporting.
+
+PHASE 5 — AI & AUTOMATION
+Modul kecerdasan buatan, rekomendasi keuangan, otomatisasi laporan, dan peringatan dini.
+33. AI Financial Analyst
+Asisten analisis keuangan berbasis Gemini.
+
+Submodul:
+1. AI Financial Assistant.
+2. Financial Data Query.
+3. Financial Performance Analysis.
+4. Cash Flow Analysis.
+5. Liquidity Analysis.
+6. Budget Analysis.
+7. Working Capital Analysis.
+8. Debt Analysis.
+9. Financial Ratio Explanation.
+10. Forecast Explanation.
+11. Scenario Explanation.
+12. Stress Test Explanation.
+13. Macro Impact Explanation.
+14. Industry Analysis.
+15. Financial Risk Explanation.
+16. Natural Language Query.
+17. Contextual Financial Chat.
+18. AI Analysis History.
+34. AI Variance Analysis
+Penjelasan otomatis terhadap penyimpangan keuangan.
+
+Submodul:
+1. Budget Variance Detection.
+2. Cash Flow Variance Detection.
+3. Revenue Variance Analysis.
+4. Expense Variance Analysis.
+5. Forecast Variance Analysis.
+6. Actual vs Budget Explanation.
+7. Actual vs Forecast Explanation.
+8. Root Cause Identification.
+9. Variance Classification.
+10. Variance Impact Assessment.
+11. Variance Summary.
+12. AI Variance Report.
+35. AI Financial Recommendation
+Rekomendasi pengelolaan keuangan.
+
+Submodul:
+1. Cash Optimization Recommendation.
+2. Liquidity Optimization.
+3. Working Capital Recommendation.
+4. Collection Improvement.
+5. Payment Optimization.
+6. Debt Management Recommendation.
+7. Budget Optimization.
+8. Cost Efficiency Recommendation.
+9. Funding Recommendation.
+10. Risk Mitigation Recommendation.
+11. Forecast-Based Recommendation.
+12. Recommendation Prioritization.
+13. Recommendation Tracking.
+14. Recommendation Evaluation.
+Rekomendasi AI harus bersifat pendukung keputusan, bukan menjalankan transaksi keuangan secara otomatis tanpa otorisasi.
+36. Early Warning System
+Sistem peringatan dini kondisi keuangan.
+
+Submodul:
+1. Low Cash Warning.
+2. Liquidity Gap Warning.
+3. Cash Flow Deficit Warning.
+4. Overdue Receivable Warning.
+5. Overdue Payable Warning.
+6. Debt Maturity Warning.
+7. Budget Overrun Warning.
+8. Forecast Deviation Warning.
+9. Working Capital Warning.
+10. FX Exposure Warning.
+11. Interest Rate Warning.
+12. Commodity Price Warning.
+13. Macro Risk Warning.
+14. Industry Risk Warning.
+15. Custom Threshold Alert.
+16. Alert Severity.
+17. Alert Escalation.
+18. Alert History.
+37. Automated Reporting
+Otomatisasi penyusunan laporan.
+
+Submodul:
+1. Daily Cash Report.
+2. Weekly Treasury Report.
+3. Monthly Financial Report.
+4. Cash Flow Report.
+5. Liquidity Report.
+6. Budget Performance Report.
+7. Working Capital Report.
+8. Debt Report.
+9. Financial Ratio Report.
+10. Forecast Report.
+11. Scenario Report.
+12. Stress Test Report.
+13. Macro Intelligence Report.
+14. Industry Intelligence Report.
+15. Executive Report.
+16. AI Narrative Report.
+17. Scheduled Report.
+18. Report Distribution.
+19. PDF Export.
+20. Excel Export.
+21. CSV Export.
+38. Notification & Workflow Automation
+Otomatisasi notifikasi dan proses kerja.
+
+Submodul:
+1. In-App Notifications.
+2. Email Notifications.
+3. System Alerts.
+4. Financial Event Notifications.
+5. Cash Position Alerts.
+6. Payment Alerts.
+7. Collection Alerts.
+8. Debt Maturity Alerts.
+9. Budget Alerts.
+10. Forecast Alerts.
+11. Macro Risk Alerts.
+12. Approval Notifications.
+13. Notification Preferences.
+14. Notification Templates.
+15. Scheduled Notifications.
+16. Workflow Triggers.
+17. Escalation Rules.
+18. Notification History.
+39. Approval & Financial Governance
+Pengendalian dan persetujuan aktivitas keuangan.
+
+Submodul:
+1. Approval Workflow.
+2. Maker-Checker.
+3. Multi-Level Approval.
+4. Transaction Approval.
+5. Budget Approval.
+6. Forecast Approval.
+7. Scenario Approval.
+8. Financial Adjustment Approval.
+9. Payment Approval.
+10. Approval Delegation.
+11. Approval Matrix.
+12. Approval Limit.
+13. Approval History.
+14. Rejection Management.
+15. Approval Escalation.
+
+PHASE 6 — ENTERPRISE HARDENING & PRODUCTION
+Modul pengamanan, pengujian, pemeliharaan, pemulihan, dan kesiapan produksi.
+40. Security Management
+Pengamanan aplikasi dan data.
+
+Submodul:
+1. Authentication Security.
+2. Authorization Security.
+3. RBAC Validation.
+4. Supabase RLS Policy.
+5. Data Isolation.
+6. API Security.
+7. Session Security.
+8. Secret Management.
+9. Encryption at Rest.
+10. Encryption in Transit.
+11. Rate Limiting.
+12. Input Validation.
+13. SQL Injection Protection.
+14. XSS Protection.
+15. CSRF Protection.
+16. Security Audit Log.
+17. Vulnerability Assessment.
+18. Security Incident Monitoring.
+41. Quality Assurance & Testing
+Pengujian kualitas aplikasi.
+
+Submodul:
+1. Unit Testing.
+2. Integration Testing.
+3. API Testing.
+4. Database Testing.
+5. RLS Testing.
+6. Authentication Testing.
+7. Authorization Testing.
+8. Financial Formula Testing.
+9. Forecast Engine Testing.
+10. Scenario Engine Testing.
+11. Chart Data Validation.
+12. UI Testing.
+13. Responsive Testing.
+14. Regression Testing.
+15. End-to-End Testing.
+16. Performance Testing.
+17. Security Testing.
+18. User Acceptance Testing (UAT).
+42. Performance & System Monitoring
+Monitoring performa aplikasi.
+
+Submodul:
+1. Application Performance Monitoring.
+2. API Performance Monitoring.
+3. Database Performance Monitoring.
+4. Query Performance.
+5. Frontend Performance.
+6. Dashboard Rendering Performance.
+7. Chart Rendering Performance.
+8. Memory Usage Monitoring.
+9. Error Monitoring.
+10. Availability Monitoring.
+11. Background Job Monitoring.
+12. Integration Monitoring.
+13. System Health Dashboard.
+43. Backup & Disaster Recovery
+Pengelolaan pencadangan dan pemulihan.
+
+Submodul:
+1. Database Backup.
+2. Automated Backup.
+3. Manual Backup.
+4. Backup Scheduling.
+5. Backup Verification.
+6. Restore Management.
+7. Disaster Recovery Plan.
+8. Recovery Testing.
+9. Recovery Point Objective (RPO).
+10. Recovery Time Objective (RTO).
+11. Data Retention.
+12. Business Continuity Planning.
+44. Production & Deployment Management
+Pengelolaan aplikasi di lingkungan produksi.
+
+Submodul:
+1. Development Environment.
+2. Staging Environment.
+3. Production Environment.
+4. Environment Configuration.
+5. Supabase Migration Deployment.
+6. Vercel Deployment.
+7. Build Validation.
+8. Production Readiness Check.
+9. Environment Variable Validation.
+10. Release Management.
+11. Version Management.
+12. Rollback Management.
+13. Deployment Logs.
+14. Production Health Check.
+
+PHASE 7 — VISUAL DASHBOARD & ANALYTICS PRESENTATION
+Phase ini merupakan lapisan presentasi yang mengintegrasikan seluruh modul di atas. Dashboard bukan sumber data baru; setiap angka harus mengambil data dari modul dan calculation engine terkait.
+45. Executive Dashboard
+Submodul:
+1. Executive Overview.
+2. Group Financial Overview.
+3. Cash Position Summary.
+4. Cash Flow Summary.
+5. Liquidity Overview.
+6. Budget Performance.
+7. Working Capital Overview.
+8. Debt Overview.
+9. Forecast Overview.
+10. Financial Risk Overview.
+11. Macro Exposure Overview.
+12. Executive Insights.
+46. Cash Position Dashboard
+Submodul:
+1. Total Cash Dashboard.
+2. Available Cash Dashboard.
+3. Restricted Cash Dashboard.
+4. Cash by Bank.
+5. Cash by Company.
+6. Cash by Entity.
+7. Cash by Currency.
+8. Daily Cash Balance.
+9. Historical Cash Position.
+10. Cash Concentration Analysis.
+47. Cash Flow Dashboard
+Submodul:
+1. Cash Inflow Analysis.
+2. Cash Outflow Analysis.
+3. Net Cash Flow Analysis.
+4. Operating Cash Flow.
+5. Investing Cash Flow.
+6. Financing Cash Flow.
+7. Direct vs Indirect Cash Flow.
+8. Actual vs Forecast.
+9. Cash Flow Composition.
+10. Cash Flow Variance.
+48. Treasury Dashboard
+Submodul:
+1. Treasury Overview.
+2. Liquidity Dashboard.
+3. Cash Pooling Dashboard.
+4. Bank Exposure Dashboard.
+5. Debt Dashboard.
+6. Debt Maturity Dashboard.
+7. Payment Calendar Dashboard.
+8. Fund Allocation Dashboard.
+9. Treasury Risk Dashboard.
+49. Budget & Performance Dashboard
+Submodul:
+1. Budget Overview.
+2. Budget vs Actual.
+3. Budget Utilization.
+4. Budget Variance.
+5. Revenue Performance.
+6. Expense Performance.
+7. Department Performance.
+8. Cost Center Performance.
+9. Company Performance.
+10. Budget Trend.
+50. Working Capital Dashboard
+Submodul:
+1. Net Working Capital.
+2. DSO Dashboard.
+3. DPO Dashboard.
+4. DIO Dashboard.
+5. Cash Conversion Cycle.
+6. AR Aging.
+7. AP Aging.
+8. Inventory Analysis.
+9. Customer Exposure.
+10. Supplier Exposure.
+51. Financial Ratio Dashboard
+Submodul:
+1. Liquidity Ratio Dashboard.
+2. Solvency Ratio Dashboard.
+3. Profitability Ratio Dashboard.
+4. Efficiency Ratio Dashboard.
+5. Financial Health Radar.
+6. Ratio Trend Analysis.
+7. Financial Benchmark Comparison.
+52. Forecast Dashboard
+Submodul:
+1. Cash Forecast Dashboard.
+2. Inflow Forecast.
+3. Outflow Forecast.
+4. Closing Cash Forecast.
+5. Daily Forecast.
+6. Weekly Forecast.
+7. Monthly Forecast.
+8. Forecast Accuracy.
+9. Forecast Deviation.
+10. Forecast Confidence Visualization.
+53. Scenario Dashboard
+Submodul:
+1. Base Scenario Dashboard.
+2. Optimistic Scenario Dashboard.
+3. Pessimistic Scenario Dashboard.
+4. Custom Scenario Dashboard.
+5. Scenario Comparison.
+6. Scenario Cash Flow.
+7. Scenario Liquidity.
+8. Scenario Budget.
+9. Scenario Impact.
+54. Stress Testing Dashboard
+Submodul:
+1. Stress Test Overview.
+2. Liquidity Stress.
+3. Cash Flow Stress.
+4. Revenue Stress.
+5. Expense Stress.
+6. Working Capital Stress.
+7. Debt Stress.
+8. FX Stress.
+9. Interest Rate Stress.
+10. Commodity Stress.
+11. Combined Stress.
+12. Financial Resilience.
+55. Macro Intelligence Dashboard
+Submodul:
+1. Macro Overview.
+2. GDP Dashboard.
+3. Inflation Dashboard.
+4. Interest Rate Dashboard.
+5. Exchange Rate Dashboard.
+6. Government Bond Yield Dashboard.
+7. Economic Indicator Dashboard.
+8. Macro Trend Dashboard.
+9. Macro Risk Dashboard.
+10. Economic News Dashboard.
+11. News Impact Dashboard.
+12. Macro Exposure Dashboard.
+56. Industry Intelligence Dashboard
+Submodul:
+1. Industry Overview.
+2. Industry Benchmark.
+3. Industry Financial Performance.
+4. Industry Cost Structure.
+5. Industry Revenue Drivers.
+6. Industry Risk.
+7. Industry Growth.
+8. Industry Forecast.
+9. Industry Comparison.
+10. Industry Exposure.
+57. Commodity Exposure Dashboard
+Submodul:
+1. Commodity Overview.
+2. Commodity Price Trend.
+3. Commodity Volatility.
+4. Purchase Exposure.
+5. Sales Exposure.
+6. Hedged Exposure.
+7. Unhedged Exposure.
+8. Commodity Correlation.
+9. Commodity Impact.
+10. Commodity Risk.
+58. Financial Sensitivity Dashboard
+Submodul:
+1. FX Sensitivity.
+2. Interest Rate Sensitivity.
+3. Inflation Sensitivity.
+4. Commodity Sensitivity.
+5. Revenue Sensitivity.
+6. Operating Cost Sensitivity.
+7. Profit Sensitivity.
+8. Cash Flow Sensitivity.
+9. Liquidity Sensitivity.
+10. Multi-Variable Sensitivity.
+
+PHASE 8 — SHARED PLATFORM SERVICES
+Layanan lintas modul yang digunakan oleh seluruh aplikasi.
+59. Multi-Currency Management
+1. Base Currency Configuration.
+2. Transaction Currency.
+3. Functional Currency.
+4. Reporting Currency.
+5. Exchange Rate Management.
+6. Historical Exchange Rate.
+7. Currency Conversion.
+8. Foreign Exchange Gain/Loss.
+9. Currency Revaluation.
+10. Consolidated Currency Reporting.
+60. Multi-Company Consolidation
+1. Group Consolidation.
+2. Company Consolidation.
+3. Entity Consolidation.
+4. Intercompany Matching.
+5. Intercompany Elimination.
+6. Consolidated Cash Position.
+7. Consolidated Cash Flow.
+8. Consolidated Financial Performance.
+9. Consolidated Budget.
+10. Consolidated Reporting.
+61. Workflow & Approval Engine
+1. Workflow Builder.
+2. Approval Matrix.
+3. Maker-Checker.
+4. Multi-Level Approval.
+5. Conditional Workflow.
+6. Delegation.
+7. Escalation.
+8. Workflow History.
+9. Workflow Notification.
+10. Workflow Audit.
+62. Import, Export & Integration
+1. Excel Import.
+2. CSV Import.
+3. Bank Statement Import.
+4. Financial Data Import.
+5. Master Data Import.
+6. Bulk Data Validation.
+7. Import Error Management.
+8. Excel Export.
+9. CSV Export.
+10. PDF Export.
+11. API Integration.
+12. Webhook Integration.
+13. External System Integration.
+14. Integration Monitoring.
+63. Reporting & Document Management
+1. Financial Report Builder.
+2. Treasury Report.
+3. Cash Flow Report.
+4. Budget Report.
+5. Management Report.
+6. Executive Report.
+7. Consolidated Report.
+8. Scheduled Report.
+9. Report Template.
+10. Document Attachment.
+11. Document Versioning.
+12. Document Archive.
+13. Report Approval.
+14. Report Distribution.
+64. Notification & Communication Center
+1. In-App Notification.
+2. Email Notification.
+3. Alert Center.
+4. Approval Notification.
+5. Financial Event Notification.
+6. System Notification.
+7. Scheduled Notification.
+8. Notification Rules.
+9. Notification Preferences.
+10. Notification History.
+65. Dashboard & User Personalization
+1. Dashboard Builder.
+2. Dashboard Widget Library.
+3. Widget Configuration.
+4. Dashboard Layout.
+5. Personal Dashboard.
+6. Role-Based Dashboard.
+7. Dashboard Presets.
+8. Favorite Dashboard.
+9. Dashboard Sharing.
+10. Dashboard Export.
+66. Advanced Visualization Engine
+1. KPI Card.
+2. Line Chart.
+3. Area Chart.
+4. Stacked Area Chart.
+5. Bar Chart.
+6. Horizontal Bar Chart.
+7. Stacked Bar Chart.
+8. Grouped Bar Chart.
+9. Donut Chart.
+10. Pie Chart.
+11. Waterfall Chart.
+12. Gauge Chart.
+13. Bullet Chart.
+14. Radar Chart.
+15. Scatter Plot.
+16. Bubble Chart.
+17. Heatmap.
+18. Treemap.
+19. Sankey Diagram.
+20. Funnel Chart.
+21. Timeline.
+22. Calendar Heatmap.
+23. Histogram.
+24. Box Plot.
+25. Density Plot.
+26. Candlestick Chart.
+27. Sunburst.
+28. Network Graph.
+29. Parallel Coordinates.
+30. Tornado Chart.
+31. Range Chart.
+32. Marimekko Chart.
+33. Choropleth Map.
+34. Custom Financial Charts.
+
+**PENTING:** Setiap modul di atas harus memiliki seluruh submodul sesuai master architecture CTMS yang telah ditentukan sebelumnya. Gunakan daftar submodul lengkap tersebut sebagai data checklist, bukan hanya 66 nama modul. Jika daftar lengkap submodul tidak ditemukan di dokumen atau konteks proyek, jangan mengarang atau mengklaim katalog lengkap. Tandai katalog yang belum tersedia sebagai masalah audit dan sediakan fasilitas untuk mengimpor master catalog.
+
+---
+
+## 6. DESAIN HALAMAN AUDIT OVERVIEW
+
+Buat dashboard profesional dengan tampilan enterprise.
+
+### KPI Cards
+
+Tampilkan:
+
+1. Total Phase.
+2. Total Modul.
+3. Total Submodul.
+4. Modul Tersedia.
+5. Modul Belum Tersedia.
+6. Modul Aktif.
+7. Modul Nonaktif.
+8. Modul Berfungsi Normal.
+9. Modul Bermasalah.
+10. Modul Belum Diuji.
+11. Modul Lulus Audit.
+12. Modul Gagal Audit.
+
+Semua angka harus dihitung secara dinamis dari database checklist.
+
+### Progress Overview
+
+Buat progress bar untuk:
+
+- Kelengkapan modul.
+- Kelengkapan submodul.
+- Aktivasi modul.
+- Fungsionalitas.
+- Integrasi.
+- Pengujian.
+- Security validation.
+- Financial calculation validation.
+
+Tampilkan persentase secara otomatis.
+
+### Phase Completion
+
+Buat visualisasi kemajuan Phase 1–8.
+
+Setiap Phase harus memiliki:
+
+- Total modul.
+- Total submodul.
+- Tersedia.
+- Belum tersedia.
+- Aktif.
+- Tidak aktif.
+- Berfungsi.
+- Bermasalah.
+- Belum diuji.
+- Persentase kelengkapan.
+- Persentase kelulusan audit.
+
+Gunakan ECharts atau library chart modern yang sudah digunakan proyek. Jika belum tersedia, pilih ECharts atau library visualisasi enterprise yang kompatibel dengan stack existing.
+
+---
+
+## 7. MASTER CHECKLIST INTERAKTIF
+
+Buat tabel checklist dengan kemampuan:
+
+- Expand dan collapse Phase.
+- Expand dan collapse modul.
+- Expand dan collapse submodul.
+- Checklist setiap modul.
+- Checklist setiap submodul.
+- Pencarian nama modul.
+- Filter berdasarkan Phase.
+- Filter berdasarkan status.
+- Filter berdasarkan tingkat prioritas.
+- Filter berdasarkan hasil pengujian.
+- Sortir berdasarkan nama.
+- Sortir berdasarkan persentase kelengkapan.
+- Bulk update untuk status administratif.
+- Detail audit setiap item.
+- Export ke Excel, CSV, dan PDF.
+
+Kolom tabel:
+
+| Kolom | Keterangan |
+|---|---|
+| Checklist | Checkbox pemeriksaan |
+| Phase | Tahapan pengembangan |
+| Modul | Nama modul |
+| Submodul | Nama submodul |
+| Availability | Status keberadaan |
+| Activation | Status aktivasi |
+| Functionality | Status fungsi |
+| Integration | Status integrasi |
+| Testing | Status pengujian |
+| Progress | Persentase penyelesaian |
+| Evidence | Bukti implementasi |
+| Last Audit | Waktu pemeriksaan |
+| Auditor | Pengguna pemeriksa |
+| Action | Detail dan audit ulang |
+
+Gunakan pagination atau virtual scrolling agar ratusan item checklist tetap responsif.
+
+---
+
+## 8. AUTOMATIC MODULE DETECTION ENGINE
+
+Buat mesin pemeriksaan otomatis yang menginspeksi proyek existing.
+
+Periksa:
+
+### Frontend
+
+- Apakah halaman tersedia?
+- Apakah route tersedia?
+- Apakah komponen benar-benar digunakan?
+- Apakah tombol berfungsi?
+- Apakah form dapat disimpan?
+- Apakah tabel menampilkan data aktual?
+- Apakah tidak terdapat placeholder?
+- Apakah tidak terdapat dummy data yang disamarkan sebagai data produksi?
+- Apakah halaman responsif?
+
+### Backend
+
+- Apakah API tersedia?
+- Apakah endpoint dapat diakses?
+- Apakah proses bisnis diimplementasikan?
+- Apakah validasi input tersedia?
+- Apakah error handling berjalan?
+- Apakah data benar-benar diproses?
+
+### Database
+
+- Apakah tabel tersedia?
+- Apakah kolom dan relasi sesuai?
+- Apakah migration sudah diterapkan?
+- Apakah constraint dan index tersedia jika diperlukan?
+- Apakah data dapat dibaca dan ditulis?
+- Apakah tenant isolation berjalan?
+- Apakah RLS diterapkan?
+
+### Business Logic
+
+- Apakah formula tersedia?
+- Apakah formula menghasilkan nilai benar?
+- Apakah data aktual dan proyeksi dibedakan?
+- Apakah kalkulasi menggunakan periode yang benar?
+- Apakah multi-company dan multi-currency didukung sesuai kebutuhan modul?
+- Apakah hasil dapat ditelusuri ke sumber data?
+
+### Integration
+
+- Apakah frontend terhubung dengan API?
+- Apakah API terhubung dengan database?
+- Apakah integrasi antarmodul berjalan?
+- Apakah dependency tersedia?
+- Apakah terdapat error koneksi?
+
+Automatic detection hanya boleh menghasilkan status berdasarkan bukti yang benar-benar dapat diperiksa.
+
+Jika sistem hanya menemukan route tetapi tidak menemukan implementasi bisnis, tandai sebagai **Tersedia Sebagian**, bukan Berfungsi Normal.
+
+---
+
+## 9. EVIDENCE & AUDIT DETAIL
+
+Setiap modul dan submodul harus memiliki halaman detail audit.
+
+Informasi yang ditampilkan:
+
+1. Nama Phase.
+2. Nama Modul.
+3. Nama Submodul.
+4. Deskripsi fungsi.
+5. Lokasi halaman frontend.
+6. Route.
+7. Komponen terkait.
+8. API endpoint terkait.
+9. Tabel database terkait.
+10. Migration terkait.
+11. Dependency modul.
+12. Permission yang diperlukan.
+13. Hasil pemeriksaan.
+14. Error yang ditemukan.
+15. Bukti pengujian.
+16. Tanggal audit.
+17. Auditor.
+18. Catatan perbaikan.
+19. Target penyelesaian.
+20. Status final.
+
+Sediakan upload bukti atau lampiran jika dibutuhkan.
+
+Jangan menyimpan API key, password, token, atau secret ke dalam catatan audit.
+
+---
+
+## 10. FINANCIAL CALCULATION AUDIT
+
+Buat pemeriksaan khusus untuk seluruh modul perhitungan keuangan.
+
+Periksa sekurang-kurangnya:
+
+1. Cash Inflow.
+2. Cash Outflow.
+3. Net Cash Flow.
+4. Closing Cash Balance.
+5. Direct Cash Flow.
+6. Indirect Cash Flow.
+7. AR Aging.
+8. AP Aging.
+9. DSO.
+10. DPO.
+11. DIO.
+12. Cash Conversion Cycle.
+13. Current Ratio.
+14. Quick Ratio.
+15. Cash Ratio.
+16. Debt to Equity.
+17. Debt Ratio.
+18. Interest Coverage.
+19. DSCR.
+20. Gross Profit Margin.
+21. Operating Profit Margin.
+22. Net Profit Margin.
+23. ROA.
+24. ROE.
+25. Revenue Forecast.
+26. Expense Forecast.
+27. Cash Forecast.
+28. Working Capital Forecast.
+29. Scenario Calculation.
+30. Stress Test Calculation.
+31. FX Conversion.
+32. Foreign Exchange Gain/Loss.
+33. Commodity Sensitivity.
+34. Interest Rate Sensitivity.
+
+Gunakan test cases dengan input dan expected output yang sudah ditentukan.
+
+Bandingkan actual output dengan expected output menggunakan toleransi numerik yang sesuai.
+
+Jika formula tidak tersedia, tandai belum tersedia.
+
+Jika formula tersedia tetapi belum diuji, tandai belum diuji.
+
+Jika hasil berbeda dari expected output, tandai gagal dan tampilkan detail perbedaan.
+
+Jangan menyatakan perhitungan valid hanya karena halaman dashboard menampilkan angka.
+
+---
+
+## 11. INTEGRATION AUDIT
+
+Buat peta ketergantungan antarmodul.
+
+Contoh:
+
+- Bank Account Management → Cash Position Management.
+- Financial Transaction Management → Cash Flow Management.
+- AR Management → Cash Inflow Forecast.
+- AP Management → Cash Outflow Forecast.
+- Debt Management → Liquidity Management.
+- Cash Flow Management → Forecast Engine.
+- Budget Management → Financial Performance.
+- Working Capital → Financial Ratios.
+- Macro Intelligence → Financial Sensitivity.
+- Commodity Intelligence → Stress Testing.
+- Financial Forecast → Scenario Management.
+- Seluruh modul → Executive Dashboard.
+- Seluruh sumber data terkait → AI Financial Analyst.
+
+Tampilkan dependency graph dengan status:
+
+- Connected.
+- Partially Connected.
+- Disconnected.
+- Not Verified.
+
+Jangan menyatakan integrasi berhasil hanya karena dua modul memiliki tautan menu satu sama lain.
+
+Periksa aliran data aktual.
+
+---
+
+## 12. AUDIT FINDINGS & REMEDIATION
+
+Buat daftar temuan otomatis.
+
+Klasifikasikan:
+
+**Critical**
+- RLS gagal.
+- Kebocoran data lintas perusahaan.
+- Perhitungan keuangan salah.
+- Transaksi tidak aman.
+- Autentikasi atau authorization gagal.
+
+**High**
+- Modul inti tidak berfungsi.
+- API utama gagal.
+- Data tidak tersimpan.
+- Integrasi penting terputus.
+
+**Medium**
+- Fitur sebagian berfungsi.
+- Validasi belum lengkap.
+- Reporting belum sesuai.
+- Tampilan atau pengalaman pengguna bermasalah.
+
+**Low**
+- Penyempurnaan tampilan.
+- Dokumentasi kurang.
+- Fitur tambahan yang belum tersedia.
+
+Setiap temuan wajib memiliki:
+
+- Judul masalah.
+- Modul terkait.
+- Submodul terkait.
+- Tingkat risiko.
+- Deskripsi masalah.
+- Bukti.
+- Dampak.
+- Rekomendasi.
+- PIC.
+- Target penyelesaian.
+- Status perbaikan.
+- Hasil audit ulang.
+
+Sediakan tombol:
+
+- Audit Again.
+- Mark for Correction.
+- Assign Responsible User.
+- Update Finding.
+- Verify Fix.
+- Close Finding.
+
+Penutupan temuan hanya dapat dilakukan setelah verifikasi ulang.
+
+---
+
+## 13. DATABASE & PERSISTENCE
+
+Buat struktur database yang aman dan terintegrasi dengan Supabase.
+
+Gunakan tabel dengan tanggung jawab yang jelas, misalnya:
+
+1. audit_phases.
+2. audit_modules.
+3. audit_submodules.
+4. audit_items.
+5. audit_results.
+6. audit_evidence.
+7. audit_findings.
+8. audit_test_cases.
+9. audit_test_runs.
+10. audit_dependencies.
+11. audit_history.
+12. audit_assignments.
+
+Sesuaikan nama dan struktur dengan schema existing agar tidak membuat duplikasi.
+
+Kebutuhan database:
+
+- UUID primary key.
+- Foreign key.
+- Unique constraint.
+- Index untuk pencarian dan filter.
+- Created at.
+- Updated at.
+- Created by.
+- Updated by.
+- Organization ID atau tenant ID sesuai arsitektur.
+- Audit history yang tidak mudah dimanipulasi.
+- RLS untuk isolasi tenant.
+- Role permission untuk akses audit.
+
+Simpan seluruh checklist, status, bukti, dan histori secara persisten.
+
+Jangan hanya menyimpan status di local state atau local storage.
+
+Buat migration yang aman dan idempotent.
+
+---
+
+## 14. USER ACCESS & PERMISSION
+
+Terapkan RBAC.
+
+Contoh hak akses:
+
+**Super Admin**
+- Melihat semua organisasi sesuai kewenangan.
+- Mengelola master checklist.
+- Menjalankan audit.
+- Mengelola konfigurasi.
+- Mengakses seluruh laporan.
+
+**System Administrator**
+- Memeriksa sistem.
+- Melihat hasil audit.
+- Mengelola temuan teknis.
+
+**Module Owner**
+- Melihat modul yang menjadi tanggung jawabnya.
+- Memperbarui catatan perbaikan.
+- Mengunggah bukti.
+- Meminta verifikasi.
+
+**Auditor**
+- Menjalankan pemeriksaan.
+- Mengisi hasil audit.
+- Membuat temuan.
+- Memverifikasi perbaikan.
+
+**Viewer / Executive**
+- Melihat ringkasan.
+- Melihat laporan.
+- Tidak dapat mengubah hasil audit.
+
+Semua akses wajib mengikuti RBAC dan RLS existing.
+
+---
+
+## 15. AUDIT REPORT GENERATOR
+
+Buat laporan yang dapat diekspor.
+
+Jenis laporan:
+
+1. Overall System Completeness Report.
+2. Phase Completion Report.
+3. Module Availability Report.
+4. Submodule Availability Report.
+5. Functionality Audit Report.
+6. Integration Audit Report.
+7. Database Audit Report.
+8. Security Audit Report.
+9. Financial Calculation Audit Report.
+10. Testing Report.
+11. Critical Findings Report.
+12. Remediation Report.
+13. Final Production Readiness Report.
+
+Format:
+
+- PDF.
+- Excel.
+- CSV.
+
+Setiap laporan harus menyertakan:
+
+- Tanggal dan waktu audit.
+- Organisasi yang diperiksa.
+- Versi aplikasi.
+- Auditor.
+- Total modul.
+- Total submodul.
+- Status masing-masing.
+- Temuan.
+- Bukti.
+- Kesimpulan.
+- Rekomendasi.
+
+---
+
+## 16. FINAL SYSTEM AUDIT
+
+Buat fitur **Run Full System Audit**.
+
+Saat dijalankan:
+
+1. Periksa seluruh 8 Phase.
+2. Periksa seluruh 66 modul.
+3. Periksa seluruh submodul.
+4. Periksa frontend.
+5. Periksa backend.
+6. Periksa database.
+7. Periksa API.
+8. Periksa RBAC.
+9. Periksa RLS.
+10. Periksa business logic.
+11. Periksa formula keuangan.
+12. Periksa integrasi.
+13. Jalankan test cases yang aman.
+14. Catat semua temuan.
+15. Hitung skor kelengkapan.
+16. Buat laporan audit.
+
+Sediakan progress proses audit dan waktu pemeriksaan.
+
+Audit harus dapat dijalankan ulang tanpa merusak data bisnis.
+
+Jangan menjalankan transaksi pembayaran, transfer dana, atau operasi keuangan riil saat testing. Gunakan sandbox, mock yang jelas ditandai, atau test fixture terisolasi.
+
+---
+
+## 17. PERHITUNGAN SKOR AUDIT
+
+Pisahkan skor:
+
+- Availability Score.
+- Activation Score.
+- Functionality Score.
+- Integration Score.
+- Testing Score.
+- Security Score.
+- Financial Accuracy Score.
+
+Gunakan denominator yang jelas dan tampilkan jumlah item yang belum diverifikasi.
+
+Jangan menganggap item yang belum diuji sebagai lulus.
+
+Tampilkan dua jenis persentase:
+
+1. **Completion Rate:** item yang sudah diimplementasikan dibanding total katalog.
+2. **Verified Pass Rate:** item yang telah diperiksa dan dinyatakan lulus dibanding seluruh item yang sudah diperiksa.
+
+Item yang belum diverifikasi tidak boleh dimasukkan ke dalam jumlah lulus.
+
+Status akhir sistem:
+
+- Not Started.
+- In Progress.
+- Partially Complete.
+- Implemented, Not Fully Verified.
+- Audit Failed.
+- Audit Passed.
+- Production Ready.
+
+Status **Production Ready** hanya boleh diberikan jika semua kriteria wajib keamanan, integritas data, perhitungan keuangan, integrasi kritis, dan pengujian produksi telah lulus.
+
+Jangan memberikan status Production Ready hanya berdasarkan tingginya persentase checklist.
+
+---
+
+## 18. UI/UX DESIGN REQUIREMENTS
+
+Gunakan desain dashboard enterprise modern yang konsisten dengan CTMS Enterprise.
+
+Referensi visual:
+
+- Power BI.
+- ECharts.
+- Modern financial analytics dashboard.
+- Enterprise SaaS dashboard.
+- Dark mode dan light mode jika sistem existing mendukung.
+
+Elemen visual:
+
+- KPI cards.
+- Progress bars.
+- Donut charts.
+- Stacked bar charts.
+- Horizontal bar charts.
+- Heatmap.
+- Phase completion chart.
+- Module status matrix.
+- Dependency graph.
+- Audit timeline.
+- Findings table.
+
+Pastikan:
+
+- Responsive desktop, tablet, dan mobile.
+- Sidebar tetap konsisten.
+- Tabel memiliki filter dan pencarian.
+- Warna status konsisten.
+- Tidak terlalu padat.
+- Data mudah dipahami.
+- Semua angka bersumber dari database.
+- Chart memiliki tooltip dan filter yang relevan.
+- Tersedia detail drill-down dari Phase ke modul dan submodul.
+
+---
+
+## 19. ACCEPTANCE CRITERIA
+
+Implementasi dianggap selesai hanya jika:
+
+1. Menu Module Inventory & Audit tersedia.
+2. Semua 8 Phase tersedia.
+3. Seluruh 66 modul terdaftar.
+4. Seluruh submodul dari master architecture terdaftar.
+5. Checklist dapat diperbarui.
+6. Status tersimpan ke database.
+7. Riwayat audit tersedia.
+8. Automatic detection berjalan sesuai kemampuan lingkungan.
+9. Bukti pemeriksaan dapat ditampilkan.
+10. Audit frontend berjalan.
+11. Audit backend berjalan.
+12. Audit database berjalan.
+13. Audit API berjalan.
+14. Audit permission dan RLS berjalan.
+15. Financial calculation audit tersedia.
+16. Integration audit tersedia.
+17. Findings dan remediation tersedia.
+18. Dashboard menampilkan angka yang benar.
+19. Export laporan berfungsi.
+20. Tidak ada data dummy yang diklaim sebagai hasil audit nyata.
+21. Tidak ada error kritis.
+22. Tidak merusak modul existing.
+23. Migration berhasil.
+24. Regression test lulus.
+
+---
+
+## 20. PROSEDUR PELAKSANAAN WAJIB
+
+Kerjakan secara berurutan:
+
+**Tahap A — Existing System Discovery**
+Audit seluruh aplikasi dan petakan kondisi saat ini.
+
+**Tahap B — Master Catalog Verification**
+Cocokkan 66 modul dan seluruh submodul dengan katalog CTMS.
+
+**Tahap C — Gap Analysis**
+Identifikasi modul yang belum ada, belum aktif, belum berfungsi, atau belum terintegrasi.
+
+**Tahap D — Database & Backend**
+Implementasikan penyimpanan checklist, hasil audit, bukti, temuan, dan histori.
+
+**Tahap E — Frontend**
+Implementasikan seluruh halaman checklist, dashboard, detail audit, dan laporan.
+
+**Tahap F — Automatic Detection**
+Implementasikan pemeriksaan berdasarkan bukti teknis yang tersedia.
+
+**Tahap G — Testing**
+Jalankan unit, integration, security, financial calculation, dan end-to-end tests.
+
+**Tahap H — Final Audit**
+Lakukan audit ulang seluruh sistem setelah implementasi.
+
+**Tahap I — Final Report**
+Sajikan hasil audit secara transparan.
+
+Jangan berhenti pada pembuatan UI atau mockup. Implementasikan fitur end-to-end.
+
+---
+
+## 21. FORMAT LAPORAN AKHIR
+
+Setelah pekerjaan selesai, berikan laporan:
+
+1. Fitur audit yang berhasil dibuat.
+2. Jumlah Phase yang terdaftar.
+3. Jumlah modul yang terdaftar.
+4. Jumlah submodul yang terdaftar.
+5. Jumlah modul tersedia.
+6. Jumlah modul belum tersedia.
+7. Jumlah modul aktif.
+8. Jumlah modul nonaktif.
+9. Jumlah modul berfungsi normal.
+10. Jumlah modul bermasalah.
+11. Jumlah modul belum diuji.
+12. Jumlah integrasi berhasil.
+13. Jumlah test lulus.
+14. Jumlah test gagal.
+15. Temuan Critical, High, Medium, Low.
+16. Migration yang dibuat.
+17. File atau komponen yang diubah.
+18. Hasil build.
+19. Hasil testing.
+20. Masalah yang belum terselesaikan.
+21. Rekomendasi langkah berikutnya.
+
+**ATURAN FINAL:**
+
+Jangan menyatakan sistem selesai hanya karena halaman checklist berhasil dibuat.
+
+Jangan menyatakan semua modul tersedia jika hanya ditemukan nama menu.
+
+Jangan menyatakan semua modul aktif jika backend dan proses bisnis belum diuji.
+
+Jangan menyatakan seluruh sistem berfungsi normal jika pengujian belum dilakukan.
+
+Jika ada pemeriksaan yang tidak dapat dilakukan, jelaskan keterbatasannya.
+
+Prioritaskan akurasi audit daripada memberikan hasil kelulusan yang terlihat bagus.
+
+Tujuan akhir adalah menghasilkan satu pusat kontrol yang dapat menunjukkan kondisi nyata seluruh modul CTMS Enterprise, mulai dari keberadaan, aktivasi, fungsionalitas, integrasi, keamanan, hingga kelulusan pengujian.

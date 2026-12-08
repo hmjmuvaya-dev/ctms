@@ -1,0 +1,1504 @@
+# MASTER PROMPT TAMBAHAN
+# CTMS ENTERPRISE — PHASE 2
+# CASH FLOW & TREASURY COMPREHENSIVE DEVELOPMENT, INTEGRATION & AUDIT
+
+## 1. PERAN DAN TANGGUNG JAWAB
+
+Bertindak sebagai tim pengembangan dan audit enterprise yang terdiri dari:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Treasury Management Specialist.
+- Corporate Finance Analyst.
+- Financial Database Architect.
+- Financial Calculation Engineer.
+- Supabase PostgreSQL Specialist.
+- QA Automation Engineer.
+- Security Engineer.
+- Performance Engineer.
+
+Anda bertanggung jawab menyempurnakan seluruh sistem Phase 2 CTMS Enterprise agar siap digunakan untuk operasional treasury perusahaan.
+
+Nama aplikasi:
+
+**CTMS Enterprise — Corporate Treasury & Financial Intelligence Platform**
+
+Teknologi utama:
+- Frontend: Next.js / React / TypeScript.
+- Backend: API dan server-side services.
+- Database: Supabase PostgreSQL.
+- Authentication: Supabase Auth.
+- Storage: Supabase Storage.
+- AI: Google Gemini API jika dibutuhkan.
+- Deployment: Vercel.
+
+Gunakan teknologi dan arsitektur yang sudah ada dalam proyek. Jangan mengganti stack tanpa alasan teknis yang kuat.
+
+---
+
+# 2. TUJUAN PENGEMBANGAN
+
+Sempurnakan seluruh modul Phase 2 berikut:
+
+1. Cash Flow Actual.
+2. Direct Cash Flow Forecast.
+3. Cash Calendar.
+4. Accounts Receivable (AR).
+5. Accounts Payable (AP).
+6. Liquidity Management.
+7. Debt Management.
+8. Bank Reconciliation.
+
+Semua modul harus terintegrasi dengan Phase 1:
+
+- Authentication.
+- RBAC.
+- Organization.
+- Corporate Group.
+- Company.
+- Branch.
+- Legal Entity.
+- Master Data.
+- Bank Accounts.
+- Currency.
+- Exchange Rate.
+- Transaction Input.
+- Cash Position.
+- Audit Trail.
+
+Prinsip utama:
+
+**Satu sumber data keuangan yang konsisten, satu sistem perhitungan yang terpusat, dan seluruh modul saling terintegrasi tanpa duplikasi transaksi.**
+
+Jangan membuat modul hanya sebagai UI atau dashboard statis.
+
+Semua fungsi wajib memiliki business logic, database, API, validasi, authorization, dan pengujian.
+
+---
+
+# 3. TAHAP PERTAMA — AUDIT SISTEM YANG SUDAH ADA
+
+Sebelum menulis kode, lakukan audit terhadap implementasi Phase 1 dan Phase 2.
+
+Periksa:
+
+1. Struktur folder dan arsitektur aplikasi.
+2. Seluruh halaman dan navigasi.
+3. Komponen frontend.
+4. API routes dan backend services.
+5. Database tables.
+6. Database relationships.
+7. Supabase migrations.
+8. RLS policies.
+9. Authentication dan RBAC.
+10. Master data.
+11. Bank accounts.
+12. Transaction input.
+13. Cash position.
+14. Audit trail.
+15. Financial calculation logic.
+16. Existing tests.
+17. Environment configuration.
+
+Buat status setiap modul:
+
+- AVAILABLE.
+- PARTIAL.
+- UI ONLY.
+- NOT AVAILABLE.
+- BROKEN.
+- NEEDS VERIFICATION.
+
+Jangan menganggap modul tersedia hanya karena menu atau halaman sudah ada.
+
+Buat laporan:
+- Modul yang sudah berfungsi.
+- Modul yang belum lengkap.
+- Modul yang hanya berupa UI.
+- Modul yang mengalami error.
+- Database yang belum tersedia.
+- Integrasi yang belum berjalan.
+- Masalah keamanan.
+- Masalah perhitungan keuangan.
+
+Setelah audit, lanjutkan implementasi secara bertahap tanpa merusak fitur yang sudah berjalan.
+
+---
+
+# 4. CASH FLOW ACTUAL — PENGEMBANGAN KOMPREHENSIF
+
+## 4.1 Tujuan
+
+Menyediakan sistem pencatatan dan analisis arus kas aktual perusahaan berdasarkan transaksi keuangan yang telah terjadi.
+
+## 4.2 Klasifikasi Cash Flow
+
+Dukung klasifikasi:
+
+### Operating Activities
+- Customer collection.
+- Supplier payment.
+- Employee payment.
+- Salary.
+- Operational expenses.
+- Tax payment.
+- Other operating receipts.
+- Other operating payments.
+
+### Investing Activities
+- Purchase of fixed assets.
+- Sale of fixed assets.
+- Investment placement.
+- Investment withdrawal.
+- Capital expenditure.
+
+### Financing Activities
+- Loan drawdown.
+- Loan repayment.
+- Interest payment.
+- Equity injection.
+- Dividend payment.
+- Other financing activities.
+
+Sediakan kategori tambahan yang dapat dikonfigurasi oleh administrator.
+
+## 4.3 Fitur Wajib
+
+- Daily cash flow.
+- Weekly cash flow.
+- Monthly cash flow.
+- Quarterly cash flow.
+- Annual cash flow.
+- Cash flow by company.
+- Cash flow by branch.
+- Cash flow by bank account.
+- Cash flow by currency.
+- Cash flow by category.
+- Cash flow consolidated.
+- Transaction drill-down.
+- Transaction search.
+- Advanced filters.
+- Export Excel, CSV, dan PDF.
+
+## 4.4 Formula
+
+Net Cash Flow:
+
+Net Cash Flow = Total Cash Inflow - Total Cash Outflow
+
+Closing Cash Balance:
+
+Closing Cash = Opening Cash + Net Cash Flow
+
+Pastikan opening balance dan closing balance antarperiode tersambung dengan benar.
+
+Hindari penghitungan ganda ketika transaksi transfer antar rekening terjadi.
+
+Transfer antar rekening milik perusahaan yang sama harus mengurangi saldo rekening asal dan menambah saldo rekening tujuan, tetapi tidak dihitung sebagai arus kas masuk atau keluar konsolidasi perusahaan.
+
+Untuk transfer antar entitas, tentukan perlakuan berdasarkan kepemilikan, kebijakan konsolidasi, dan eliminasi intercompany.
+
+## 4.5 Integrasi
+
+Cash Flow Actual harus mengambil data dari:
+- Transaction Input.
+- Accounts Receivable.
+- Accounts Payable.
+- Bank Reconciliation.
+- Debt Management.
+- Bank Accounts.
+
+Jangan membuat transaksi duplikat ketika sumber transaksi yang sama sudah tercatat di modul lain.
+
+---
+
+# 5. DIRECT CASH FLOW FORECAST
+
+## 5.1 Tujuan
+
+Membangun sistem proyeksi kas berdasarkan estimasi penerimaan dan pengeluaran aktual yang diharapkan terjadi pada masa depan.
+
+Forecast harus menggunakan jadwal dan estimasi transaksi, bukan sekadar memproyeksikan saldo historis.
+
+## 5.2 Forecast Inflow
+
+Sumber penerimaan:
+- Expected customer collection.
+- Receivable due dates.
+- Contract payments.
+- Sales collection assumptions.
+- Loan drawdown.
+- Investment maturity.
+- Other expected receipts.
+
+## 5.3 Forecast Outflow
+
+Sumber pengeluaran:
+- Supplier payment.
+- Accounts payable maturity.
+- Payroll.
+- Tax.
+- Operational expenses.
+- Debt installments.
+- Interest payments.
+- Capital expenditure.
+- Other expected payments.
+
+## 5.4 Horizon Forecast
+
+Sediakan:
+- Daily: 1–90 hari.
+- Weekly: 1–52 minggu.
+- Monthly: 1–36 bulan.
+
+Horizon dapat dikonfigurasi berdasarkan hak akses.
+
+## 5.5 Formula Forecast
+
+Projected Opening Cash pada periode berikutnya = Closing Cash periode sebelumnya.
+
+Projected Closing Cash:
+
+Projected Closing Cash = Projected Opening Cash + Expected Inflow - Expected Outflow
+
+Net Projected Cash Flow:
+
+Net Projected Cash Flow = Expected Inflow - Expected Outflow
+
+## 5.6 Forecast Configuration
+
+Sediakan:
+- Forecast start date.
+- Forecast end date.
+- Forecast frequency.
+- Forecast assumptions.
+- Forecast version.
+- Forecast owner.
+- Forecast status.
+- Forecast creation date.
+- Last updated date.
+- Forecast notes.
+
+## 5.7 Forecast Scenarios
+
+Dukung:
+- Base Forecast.
+- Optimistic Forecast.
+- Pessimistic Forecast.
+- Manual Forecast.
+- Management Adjusted Forecast.
+
+Setiap perubahan asumsi harus tercatat dalam audit trail.
+
+## 5.8 Forecast Accuracy
+
+Bandingkan forecast sebelumnya dengan actual yang terjadi.
+
+Forecast Variance:
+
+Variance = Actual - Forecast
+
+Forecast Accuracy dapat menggunakan:
+
+Accuracy = (1 - Absolute Error / Actual) × 100%
+
+Ketentuan:
+- Hindari pembagian nol.
+- Jika actual nol atau tidak relevan, tampilkan N/A.
+- Jangan membatasi hasil secara artifisial agar selalu positif.
+- Tampilkan signed variance dan absolute error.
+- Gunakan metrik tambahan WAPE atau MAE untuk agregasi beberapa periode.
+- Jelaskan metode yang digunakan.
+
+Simpan snapshot forecast agar histori forecast tidak berubah ketika asumsi atau transaksi diperbarui.
+
+---
+
+# 6. CASH CALENDAR
+
+## 6.1 Tujuan
+
+Menyediakan kalender operasional treasury yang menampilkan seluruh kewajiban dan penerimaan kas berdasarkan tanggal.
+
+## 6.2 Fitur
+
+- Daily calendar.
+- Weekly calendar.
+- Monthly calendar.
+- Yearly overview.
+- Expected receipts.
+- Expected payments.
+- Invoice due dates.
+- Debt maturity.
+- Loan installment.
+- Payroll schedule.
+- Tax payment schedule.
+- Recurring transactions.
+- Bank transfer schedule.
+- Custom cash events.
+
+## 6.3 Calendar Event
+
+Setiap event wajib memiliki:
+- Event ID.
+- Event type.
+- Description.
+- Due date.
+- Expected amount.
+- Currency.
+- Company.
+- Bank account jika relevan.
+- Source module.
+- Related transaction ID jika ada.
+- Status.
+- Responsible user.
+- Notes.
+
+## 6.4 Event Status
+
+- Planned.
+- Upcoming.
+- Due Today.
+- Overdue.
+- Completed.
+- Cancelled.
+- Rescheduled.
+
+Status harus berasal dari tanggal, kondisi transaksi, dan workflow yang sah. Jangan menganggap event selesai hanya karena tanggalnya telah lewat.
+
+## 6.5 Fitur Tambahan
+
+- Calendar filtering.
+- Entity filtering.
+- Currency filtering.
+- Event search.
+- Event detail.
+- Event reminder.
+- Cash movement summary.
+- Daily projected cash balance.
+- Cash shortage warning.
+
+---
+
+# 7. ACCOUNTS RECEIVABLE — AR
+
+## 7.1 Tujuan
+
+Mengelola piutang perusahaan mulai dari pencatatan invoice sampai penerimaan pembayaran dan rekonsiliasi.
+
+## 7.2 Customer Management
+
+Integrasikan dengan master customer.
+
+Data:
+- Customer code.
+- Customer name.
+- Contact.
+- Payment terms.
+- Credit limit.
+- Currency.
+- Tax information.
+- Customer status.
+
+## 7.3 Invoice Management
+
+Fitur:
+- Create invoice.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Customer.
+- Company.
+- Currency.
+- Invoice amount.
+- Tax.
+- Discount.
+- Outstanding balance.
+- Attachment.
+- Approval status.
+
+## 7.4 Payment Management
+
+Dukung:
+- Full payment.
+- Partial payment.
+- Multiple payments.
+- Advance payment.
+- Overpayment.
+- Credit note.
+- Payment allocation.
+- Payment reversal dengan otorisasi.
+
+Jangan mengizinkan outstanding balance menjadi negatif tanpa mekanisme overpayment atau credit balance yang jelas.
+
+## 7.5 AR Aging
+
+Sediakan kategori:
+- Current / Not Due.
+- 1–30 Days.
+- 31–60 Days.
+- 61–90 Days.
+- Above 90 Days.
+
+Aging dihitung berdasarkan tanggal referensi laporan dan due date.
+
+Tampilkan:
+- Customer.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Original amount.
+- Paid amount.
+- Outstanding amount.
+- Overdue days.
+- Aging category.
+
+## 7.6 AR Dashboard
+
+- Total receivables.
+- Current receivables.
+- Overdue receivables.
+- Collection forecast.
+- Collection performance.
+- Top overdue customers.
+- AR aging chart.
+- Customer concentration.
+
+## 7.7 DSO
+
+Days Sales Outstanding:
+
+DSO = Average Accounts Receivable / Credit Sales × Number of Days
+
+Jika credit sales nol atau data periode tidak tersedia, tampilkan N/A.
+
+Jelaskan apakah metode menggunakan average AR atau ending AR dan gunakan metode yang konsisten.
+
+## 7.8 Integrasi
+
+AR harus terhubung dengan:
+- Cash Flow Forecast.
+- Cash Calendar.
+- Cash Flow Actual.
+- Bank Reconciliation.
+- Customer Master.
+- Financial Dashboard.
+
+Pembayaran yang diterima baru menjadi actual cash inflow setelah memenuhi aturan konfirmasi dan pencatatan yang ditentukan.
+
+---
+
+# 8. ACCOUNTS PAYABLE — AP
+
+## 8.1 Tujuan
+
+Mengelola kewajiban perusahaan dari pencatatan invoice supplier sampai pembayaran dan rekonsiliasi.
+
+## 8.2 Supplier Management
+
+Integrasikan dengan supplier master.
+
+Data:
+- Supplier code.
+- Supplier name.
+- Contact.
+- Payment terms.
+- Bank information.
+- Currency.
+- Tax information.
+- Supplier status.
+
+Lindungi informasi rekening supplier dengan kontrol akses yang sesuai.
+
+## 8.3 Invoice Management
+
+- Create supplier invoice.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Supplier.
+- Company.
+- Currency.
+- Invoice amount.
+- Tax.
+- Discount.
+- Outstanding balance.
+- Attachment.
+- Approval status.
+
+## 8.4 Payment Management
+
+Dukung:
+- Full payment.
+- Partial payment.
+- Multiple payments.
+- Advance payment.
+- Payment allocation.
+- Payment rescheduling.
+- Payment reversal dengan otorisasi.
+
+## 8.5 AP Aging
+
+Kategori:
+- Current / Not Due.
+- 1–30 Days.
+- 31–60 Days.
+- 61–90 Days.
+- Above 90 Days.
+
+Tampilkan:
+- Supplier.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Original amount.
+- Paid amount.
+- Outstanding amount.
+- Overdue days.
+- Aging category.
+
+## 8.6 AP Dashboard
+
+- Total payables.
+- Current payables.
+- Overdue payables.
+- Upcoming payment.
+- Payment forecast.
+- Supplier concentration.
+- AP aging chart.
+- Payment schedule.
+
+## 8.7 DPO
+
+Days Payable Outstanding:
+
+DPO = Average Accounts Payable / Credit Purchases × Number of Days
+
+Jika credit purchases tidak tersedia, tampilkan keterbatasan data. Jangan menggunakan angka pengganti tanpa penjelasan.
+
+## 8.8 Integrasi
+
+AP terhubung dengan:
+- Cash Flow Forecast.
+- Cash Calendar.
+- Cash Flow Actual.
+- Bank Reconciliation.
+- Supplier Master.
+- Approval Workflow.
+
+Pencatatan invoice tidak otomatis berarti pembayaran sudah dilakukan.
+
+---
+
+# 9. LIQUIDITY MANAGEMENT
+
+## 9.1 Tujuan
+
+Menyediakan pemantauan kemampuan perusahaan memenuhi kewajiban keuangannya berdasarkan kas tersedia dan proyeksi kebutuhan kas.
+
+## 9.2 Liquidity Dashboard
+
+Tampilkan:
+- Total cash balance.
+- Available cash.
+- Restricted cash.
+- Minimum cash requirement.
+- Expected inflow.
+- Expected outflow.
+- Net cash position.
+- Projected liquidity.
+- Liquidity gap.
+- Liquidity surplus.
+- Cash runway.
+
+Bedakan cash balance, available cash, restricted cash, dan undrawn credit facilities.
+
+Undrawn credit facilities tidak boleh otomatis dianggap sebagai kas tersedia.
+
+## 9.3 Minimum Cash Management
+
+Konfigurasi:
+- Minimum cash per company.
+- Minimum cash per bank account jika relevan.
+- Minimum cash per currency.
+- Minimum cash per period.
+- Safety buffer.
+- Effective date.
+
+## 9.4 Liquidity Gap
+
+Liquidity Gap = Projected Available Cash - Minimum Cash Requirement
+
+Interpretasi:
+- Positif: liquidity surplus.
+- Nol: tepat pada batas minimum.
+- Negatif: liquidity shortfall.
+
+## 9.5 Cash Runway
+
+Cash Runway = Available Cash / Average Daily Net Cash Burn
+
+Jika net cash burn nol atau positif, jangan menampilkan runway negatif atau angka yang menyesatkan. Tampilkan kondisi yang sesuai.
+
+## 9.6 Liquidity Alert
+
+- Below minimum cash.
+- Projected cash deficit.
+- Upcoming large payment.
+- Delayed collection.
+- Currency liquidity shortage.
+- Debt maturity risk.
+
+## 9.7 Cash Pooling
+
+Dukung pemantauan:
+- Cash concentration.
+- Cash distribution.
+- Intercompany transfer.
+- Pooling structure.
+- Entity cash surplus and deficit.
+
+Jangan menganggap cash antar perusahaan otomatis dapat dipindahkan. Perhatikan legal ownership, intercompany loan, pajak, dan otorisasi.
+
+---
+
+# 10. DEBT MANAGEMENT
+
+## 10.1 Tujuan
+
+Mengelola pinjaman, fasilitas kredit, jadwal pembayaran, biaya bunga, dan jatuh tempo kewajiban perusahaan.
+
+## 10.2 Loan Facilities
+
+Data:
+- Facility ID.
+- Lender.
+- Borrower entity.
+- Facility type.
+- Currency.
+- Facility limit.
+- Drawdown amount.
+- Outstanding principal.
+- Interest type.
+- Interest rate.
+- Effective date.
+- Maturity date.
+- Payment frequency.
+- Repayment method.
+- Collateral.
+- Loan status.
+
+## 10.3 Loan Types
+
+- Term Loan.
+- Revolving Credit.
+- Working Capital Loan.
+- Overdraft.
+- Investment Loan.
+- Lease Liability.
+- Other Financing.
+
+## 10.4 Interest Types
+
+- Fixed rate.
+- Floating rate.
+- Hybrid rate.
+
+Untuk floating rate, sediakan:
+- Benchmark.
+- Spread.
+- Reset frequency.
+- Effective rate.
+- Rate history.
+
+## 10.5 Repayment Schedule
+
+Dukung:
+- Principal installment.
+- Interest installment.
+- Balloon payment.
+- Bullet repayment.
+- Equal principal.
+- Annuity.
+- Custom schedule.
+
+## 10.6 Formula
+
+Outstanding Principal = Previous Principal - Principal Repayment + New Drawdown
+
+Interest Expense untuk simple period calculation:
+
+Interest = Outstanding Principal × Annual Interest Rate × Day Count Fraction
+
+Gunakan metode day count yang dapat dikonfigurasi, misalnya Actual/365, Actual/360, atau 30/360, sesuai kontrak pinjaman.
+
+Jangan menggunakan rumus simple interest untuk menggantikan jadwal bunga kontraktual jika pinjaman menggunakan metode lain.
+
+## 10.7 Debt Dashboard
+
+- Total debt.
+- Outstanding principal.
+- Total interest expense.
+- Upcoming maturity.
+- Debt maturity profile.
+- Debt by lender.
+- Debt by company.
+- Debt by currency.
+- Interest rate exposure.
+- Repayment forecast.
+
+## 10.8 Debt Alerts
+
+- Upcoming maturity.
+- Installment due.
+- Overdue installment.
+- Interest rate changes.
+- Covenant monitoring jika data tersedia.
+
+## 10.9 Integrasi
+
+Debt Management harus terintegrasi dengan:
+- Cash Calendar.
+- Cash Flow Forecast.
+- Cash Flow Actual.
+- Liquidity Management.
+- Bank Accounts.
+- Financial Reporting.
+
+Setiap drawdown dan repayment harus memiliki hubungan transaksi yang dapat ditelusuri dan tidak boleh tercatat ganda.
+
+---
+
+# 11. BANK RECONCILIATION
+
+## 11.1 Tujuan
+
+Menyediakan proses pencocokan transaksi internal dengan mutasi rekening bank.
+
+## 11.2 Bank Statement Import
+
+Dukung:
+- CSV.
+- XLSX.
+- Format bank yang dapat dikonfigurasi.
+- Manual statement entry.
+- File validation.
+- Duplicate detection.
+- Import history.
+
+Sediakan mapping kolom untuk format bank yang berbeda.
+
+## 11.3 Transaction Matching
+
+Dukung:
+- Exact amount matching.
+- Date matching.
+- Reference matching.
+- Description matching.
+- Bank account matching.
+- Tolerance configuration.
+- Partial matching.
+- One-to-many matching jika didukung.
+- Many-to-one matching jika didukung.
+
+Matching otomatis harus menampilkan alasan dan confidence. Jangan otomatis menyelesaikan transaksi yang ambigu.
+
+## 11.4 Reconciliation Workflow
+
+Status:
+- Imported.
+- Unmatched.
+- Suggested Match.
+- Matched.
+- Partially Matched.
+- Exception.
+- Approved.
+- Reversed.
+
+## 11.5 Reconciliation Dashboard
+
+- Total statement transactions.
+- Matched transactions.
+- Unmatched transactions.
+- Matching rate.
+- Reconciliation differences.
+- Outstanding exceptions.
+- Reconciliation history.
+
+## 11.6 Reconciliation Controls
+
+- Prevent duplicate import.
+- Prevent duplicate matching.
+- Manual matching confirmation.
+- Maker-checker approval jika diterapkan.
+- Reconciliation lock.
+- Controlled reopening.
+- Audit trail.
+- Reversal history.
+
+Jangan mengubah transaksi internal atau saldo bank secara diam-diam akibat proses matching.
+
+## 11.7 Bank Reconciliation Formula
+
+Unreconciled Difference = Bank Statement Balance - Adjusted Internal Ledger Balance
+
+Pastikan seluruh outstanding items, timing differences, bank charges, dan transaksi yang belum dicatat ditangani secara eksplisit.
+
+---
+
+# 12. FINANCIAL ENGINE & DATA CONSISTENCY
+
+Buat atau sempurnakan financial calculation engine terpusat.
+
+## 12.1 Prinsip
+
+- Gunakan decimal/numeric untuk nominal uang, bukan floating-point arithmetic.
+- Tetapkan precision dan rounding policy.
+- Simpan currency code untuk setiap nominal.
+- Jangan menjumlahkan nominal dari mata uang berbeda secara langsung.
+- Gunakan exchange rate dengan tanggal efektif dan sumber yang tercatat.
+- Simpan original amount dan reporting/base currency amount.
+- Catat exchange rate yang digunakan untuk setiap konversi.
+- Bedakan transaction date, posting date, due date, value date, dan settlement date.
+- Gunakan timezone yang konsisten.
+- Gunakan transaction boundary untuk operasi keuangan yang harus atomik.
+
+## 12.2 Multi-Currency
+
+Dukung:
+- IDR.
+- USD.
+- EUR.
+- SGD.
+- MYR.
+- Mata uang tambahan yang dikonfigurasi.
+
+Base currency harus dapat ditentukan per organization atau reporting context.
+
+Sediakan:
+- Transaction currency.
+- Functional currency jika dibutuhkan.
+- Reporting currency.
+- Exchange rate.
+- Exchange rate source.
+- Exchange rate date.
+- Conversion history.
+
+Jangan mengubah nilai historis secara otomatis ketika exchange rate terbaru berubah.
+
+## 12.3 Transaction Lifecycle
+
+Gunakan lifecycle yang jelas:
+
+Draft → Submitted → Approved → Posted → Reconciled
+
+Sediakan status tambahan sesuai kebutuhan.
+
+Aturan:
+- Draft tidak memengaruhi saldo aktual.
+- Submitted belum otomatis menjadi transaksi aktual.
+- Approved belum tentu sudah dibayar atau diterima.
+- Posted mengikuti kebijakan pencatatan aktual.
+- Reconciled menunjukkan transaksi telah dicocokkan.
+- Reversal harus menghasilkan jejak audit.
+
+Jangan menganggap seluruh transaksi yang sudah approved sebagai cash movement aktual.
+
+## 12.4 Idempotency
+
+Setiap operasi keuangan penting harus mencegah duplikasi ketika:
+- User mengirim form berulang.
+- API mengalami retry.
+- Network timeout.
+- Webhook dikirim lebih dari satu kali.
+- Import file dilakukan ulang.
+
+Gunakan idempotency key atau mekanisme deduplikasi yang sesuai.
+
+---
+
+# 13. DATABASE ARCHITECTURE
+
+Audit dan lengkapi schema PostgreSQL.
+
+Gunakan tabel yang sudah ada jika fungsinya setara. Jangan membuat duplikasi tabel tanpa alasan.
+
+Kelompok entitas yang harus tersedia:
+
+### Cash Flow
+- cash_flow_transactions.
+- cash_flow_categories.
+- cash_flow_forecasts.
+- cash_flow_forecast_items.
+- forecast_versions.
+- forecast_assumptions.
+
+### Calendar
+- cash_calendar_events.
+- recurring_cash_events.
+- cash_event_reminders.
+
+### Receivables
+- customers jika belum tersedia.
+- ar_invoices.
+- ar_invoice_items.
+- ar_payments.
+- ar_payment_allocations.
+- ar_credit_notes.
+
+### Payables
+- suppliers jika belum tersedia.
+- ap_invoices.
+- ap_invoice_items.
+- ap_payments.
+- ap_payment_allocations.
+- ap_debit_notes.
+
+### Liquidity
+- liquidity_policies.
+- minimum_cash_rules.
+- liquidity_snapshots.
+- liquidity_alerts.
+
+### Debt
+- debt_facilities.
+- debt_drawdowns.
+- debt_repayment_schedules.
+- debt_repayments.
+- debt_interest_rates.
+
+### Reconciliation
+- bank_statements.
+- bank_statement_lines.
+- reconciliation_sessions.
+- reconciliation_matches.
+- reconciliation_exceptions.
+
+Nama tabel merupakan referensi konseptual. Sesuaikan dengan konvensi schema yang sudah digunakan.
+
+## Database Requirements
+
+- UUID primary keys.
+- Foreign key constraints.
+- Proper indexes.
+- Unique constraints.
+- Check constraints.
+- Numeric precision.
+- Timestamps.
+- Organization and entity references.
+- Soft delete hanya jika tepat.
+- Audit fields.
+- RLS policies.
+- Migration versioning.
+
+Seluruh data harus memiliki batas organisasi dan entitas yang konsisten.
+
+Jangan mengandalkan filter frontend untuk keamanan data.
+
+Gunakan server-side authorization dan RLS.
+
+Pastikan user tidak dapat membaca atau mengubah data organisasi lain melalui API langsung.
+
+---
+
+# 14. API & BACKEND REQUIREMENTS
+
+Buat atau sempurnakan service dan endpoint untuk:
+
+- Cash flow transactions.
+- Cash flow actual reports.
+- Cash forecast.
+- Forecast assumptions.
+- Cash calendar.
+- AR invoices.
+- AR payments.
+- AR aging.
+- AP invoices.
+- AP payments.
+- AP aging.
+- Liquidity position.
+- Liquidity alerts.
+- Debt facilities.
+- Debt schedules.
+- Debt repayments.
+- Bank statement import.
+- Bank reconciliation.
+- Financial summaries.
+
+Setiap endpoint wajib memiliki:
+
+- Authentication.
+- Authorization.
+- Input validation.
+- Business rule validation.
+- Organization and entity scoping.
+- Error handling.
+- Audit logging.
+- Pagination untuk data besar.
+- Rate limiting sesuai kebutuhan.
+- Idempotency untuk operasi yang relevan.
+
+Gunakan response format yang konsisten.
+
+Jangan mengekspos service role key atau credential database pada frontend.
+
+---
+
+# 15. USER INTERFACE & USER EXPERIENCE
+
+Sempurnakan antarmuka agar layak digunakan tim treasury perusahaan.
+
+## Navigasi
+
+Treasury menu harus memiliki:
+
+1. Treasury Overview.
+2. Cash Position.
+3. Cash Flow Actual.
+4. Cash Flow Forecast.
+5. Cash Calendar.
+6. Accounts Receivable.
+7. Accounts Payable.
+8. Liquidity Management.
+9. Debt Management.
+10. Bank Reconciliation.
+
+## UI Standards
+
+- Responsive desktop, tablet, dan mobile.
+- Consistent design system.
+- Sidebar navigation.
+- Breadcrumb.
+- Search.
+- Advanced filters.
+- Pagination.
+- Sorting.
+- Date range selector.
+- Company selector.
+- Branch selector.
+- Currency selector.
+- Loading state.
+- Empty state.
+- Error state.
+- Confirmation dialog.
+- Form validation.
+- Accessible controls.
+
+## Dashboard Standards
+
+Setiap dashboard harus:
+- Menggunakan data aktual dari backend.
+- Memiliki filter yang berfungsi.
+- Memiliki tanggal pembaruan data.
+- Menampilkan currency dengan jelas.
+- Mendukung drill-down.
+- Tidak menampilkan angka dummy sebagai data produksi.
+- Menangani kondisi data kosong.
+- Menampilkan error jika sumber data gagal.
+
+---
+
+# 16. SECURITY & INTERNAL CONTROL
+
+Terapkan kontrol berikut:
+
+- RBAC.
+- RLS.
+- Organization isolation.
+- Company isolation.
+- Branch isolation.
+- Server-side authorization.
+- Input sanitization.
+- SQL injection prevention.
+- XSS protection.
+- CSRF protection sesuai arsitektur.
+- Secure file upload.
+- API rate limiting.
+- Session security.
+- Secret management.
+- Audit logging.
+- Approval control.
+- Maker-checker untuk tindakan sensitif.
+
+Pisahkan hak akses:
+- Treasury Viewer.
+- Treasury Operator.
+- Treasury Analyst.
+- Treasury Manager.
+- Finance Manager.
+- Approver.
+- Organization Administrator.
+- System Administrator.
+
+Role tersebut merupakan contoh konfigurasi dan harus dapat disesuaikan.
+
+User tidak boleh menyetujui transaksi yang dibuatnya sendiri apabila kebijakan maker-checker berlaku.
+
+Tidak boleh ada penghapusan permanen atau perubahan saldo tanpa otorisasi yang sesuai.
+
+---
+
+# 17. AUTOMATED TESTING & QUALITY ASSURANCE
+
+Pengujian adalah bagian wajib, bukan pekerjaan opsional.
+
+## 17.1 Unit Testing
+
+Uji:
+- Cash flow formulas.
+- Opening and closing balance.
+- AR outstanding.
+- AP outstanding.
+- AR aging.
+- AP aging.
+- DSO.
+- DPO.
+- Debt principal.
+- Interest calculations.
+- Liquidity gap.
+- Cash runway.
+- Currency conversion.
+- Forecast calculations.
+
+## 17.2 Integration Testing
+
+Uji alur:
+- Transaction Input → Cash Flow Actual.
+- AR Invoice → AR Payment → Cash Flow Actual.
+- AP Invoice → AP Payment → Cash Flow Actual.
+- AR/AP → Cash Calendar.
+- AR/AP → Cash Flow Forecast.
+- Debt Drawdown → Cash Flow Actual.
+- Debt Schedule → Cash Calendar.
+- Debt Repayment → Cash Flow Actual.
+- Bank Statement → Reconciliation.
+- Reconciliation → Transaction Status.
+- Cash Flow → Cash Position.
+
+## 17.3 End-to-End Testing
+
+Simulasikan alur operasional:
+
+1. User login.
+2. Memilih organization dan company.
+3. Membuat AR invoice.
+4. Mencatat pembayaran parsial.
+5. Melihat outstanding AR.
+6. Membuat AP invoice.
+7. Menjadwalkan pembayaran.
+8. Melihat cash calendar.
+9. Membuat cash forecast.
+10. Mencatat debt installment.
+11. Mengimpor bank statement.
+12. Melakukan reconciliation.
+13. Memeriksa cash flow actual.
+14. Memeriksa closing cash.
+15. Memeriksa audit trail.
+
+## 17.4 Security Testing
+
+Uji:
+- Unauthorized access.
+- Cross-tenant access.
+- Cross-company access.
+- RLS bypass.
+- API permission bypass.
+- Invalid transaction input.
+- Duplicate payment.
+- Duplicate import.
+- Unauthorized approval.
+- Unauthorized reversal.
+
+## 17.5 Regression Testing
+
+Pastikan seluruh fungsi Phase 1 tetap berjalan setelah perubahan Phase 2.
+
+---
+
+# 18. PERFORMANCE & RELIABILITY
+
+Pastikan:
+
+- Query database efisien.
+- Index tersedia untuk kolom pencarian dan filter.
+- Pagination digunakan.
+- Tidak terjadi N+1 query yang tidak perlu.
+- Dashboard tidak melakukan query berulang secara berlebihan.
+- Perhitungan laporan besar dapat diproses dengan efisien.
+- Error ditangani secara konsisten.
+- Retry hanya digunakan untuk operasi yang aman.
+- Operasi transaksi keuangan menggunakan atomic transaction.
+- Background processing digunakan jika diperlukan.
+- Logging tidak membocorkan data sensitif.
+
+Uji dengan volume data yang realistis dan dokumentasikan batas pengujian.
+
+Jangan mengklaim sistem mampu menangani volume produksi tertentu tanpa hasil load test.
+
+---
+
+# 19. DATA VALIDATION & RECONCILIATION CONTROL
+
+Terapkan validasi:
+
+- Payment tidak boleh melebihi outstanding tanpa aturan overpayment.
+- Invoice tidak boleh memiliki nominal yang tidak valid.
+- Currency harus sesuai dengan transaksi.
+- Due date harus tervalidasi.
+- Account harus aktif.
+- Entity harus sesuai kepemilikan transaksi.
+- Transaksi yang sudah posted tidak boleh diedit sembarangan.
+- Reversal harus memiliki alasan.
+- Saldo tidak boleh berubah tanpa sumber transaksi yang dapat ditelusuri.
+- Cash flow dan cash position harus konsisten.
+- Transfer internal tidak boleh menggandakan arus kas konsolidasi.
+
+Buat data integrity checks untuk mendeteksi:
+- Orphan records.
+- Duplicate records.
+- Incorrect balances.
+- Missing references.
+- Invalid allocations.
+- Unbalanced transfers.
+- Inconsistent reconciliation status.
+
+---
+
+# 20. ACCEPTANCE CRITERIA PHASE 2
+
+Phase 2 hanya dapat dinyatakan selesai apabila:
+
+### Cash Flow Actual
+- Seluruh transaksi aktual dapat ditelusuri.
+- Opening dan closing cash balance konsisten.
+- Tidak terjadi double counting.
+
+### Forecast
+- Proyeksi inflow dan outflow berjalan.
+- Forecast menggunakan sumber data yang benar.
+- Forecast version tersimpan.
+- Forecast dapat dibandingkan dengan actual.
+
+### Cash Calendar
+- Seluruh jadwal kas relevan tampil.
+- Status event akurat.
+- Perubahan jadwal tercatat.
+
+### AR
+- Invoice dapat dibuat.
+- Payment allocation benar.
+- Outstanding balance benar.
+- Aging benar.
+
+### AP
+- Invoice dapat dibuat.
+- Payment allocation benar.
+- Outstanding balance benar.
+- Aging benar.
+
+### Liquidity
+- Available cash dihitung dengan benar.
+- Minimum cash rules berjalan.
+- Liquidity gap benar.
+- Alerts berjalan.
+
+### Debt
+- Facility dapat dicatat.
+- Drawdown dan repayment berjalan.
+- Jadwal pokok dan bunga benar.
+- Debt maturity tampil.
+
+### Reconciliation
+- Statement dapat diimpor.
+- Duplicate detection berjalan.
+- Matching dapat dilakukan.
+- Unmatched transaction dapat ditangani.
+- Reconciliation history tersimpan.
+
+### Integration
+- Semua modul terhubung.
+- Tidak terjadi duplikasi transaksi.
+- Cash position konsisten.
+- RLS dan RBAC berjalan.
+
+### Quality
+- Unit test berhasil.
+- Integration test berhasil.
+- E2E test berhasil.
+- Security test kritis berhasil.
+- Regression test Phase 1 berhasil.
+- Tidak ada error kritis yang belum ditangani.
+
+---
+
+# 21. FINAL AUDIT — WAJIB SEBELUM MENYATAKAN SELESAI
+
+Setelah pengembangan selesai, lakukan audit kedua secara menyeluruh.
+
+Jangan menggunakan hasil audit awal sebagai bukti bahwa perbaikan berhasil.
+
+Periksa kembali seluruh modul dari awal.
+
+Gunakan status:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- NOT TESTED.
+
+Buat laporan:
+
+## A. Phase 2 Completion Matrix
+
+| Modul | UI | Backend | Database | Business Logic | Integration | Security | Test | Final Status |
+|---|---|---|---|---|---|---|---|---|
+| Cash Flow Actual | | | | | | | | |
+| Direct Forecast | | | | | | | | |
+| Cash Calendar | | | | | | | | |
+| AR | | | | | | | | |
+| AP | | | | | | | | |
+| Liquidity | | | | | | | | |
+| Debt Management | | | | | | | | |
+| Reconciliation | | | | | | | | |
+
+## B. Financial Accuracy Report
+
+Laporkan:
+- Formula yang diuji.
+- Test inputs.
+- Expected results.
+- Actual results.
+- Difference.
+- Pass/fail.
+
+## C. Integration Report
+
+Laporkan seluruh alur integrasi yang diuji dan hasilnya.
+
+## D. Security Report
+
+Laporkan:
+- RLS test.
+- RBAC test.
+- Organization isolation.
+- Company isolation.
+- API access control.
+- Approval control.
+- Secret handling.
+
+## E. Performance Report
+
+Laporkan:
+- Query performance.
+- API response.
+- Dashboard loading.
+- Large dataset testing.
+- Bottleneck.
+- Optimization yang dilakukan.
+
+## F. Outstanding Issues
+
+Daftar seluruh masalah:
+- Critical.
+- High.
+- Medium.
+- Low.
+
+Sertakan penyebab, dampak, dan tindakan perbaikan.
+
+## G. Final Completion Decision
+
+Gunakan keputusan:
+
+**READY**
+Semua acceptance criteria kritis terpenuhi dan pengujian wajib berhasil.
+
+**READY WITH LIMITATIONS**
+Fungsi inti telah lulus, tetapi masih ada keterbatasan nonkritis yang terdokumentasi dan disetujui.
+
+**NOT READY**
+Masih ada masalah kritis, fungsi inti gagal, integrasi penting rusak, atau keamanan belum memenuhi persyaratan.
+
+Jangan menyatakan READY jika:
+- Saldo kas tidak konsisten.
+- Terjadi double counting.
+- RLS gagal.
+- Cross-tenant access dapat terjadi.
+- Payment allocation salah.
+- Forecast menggunakan data yang tidak valid.
+- Reconciliation merusak transaksi.
+- Pengujian kritis belum dilakukan.
+- Masih ada error kritis.
+
+---
+
+# 22. ATURAN EKSEKUSI
+
+Ikuti urutan berikut:
+
+1. Audit kondisi awal Phase 1 dan Phase 2.
+2. Buat gap analysis.
+3. Identifikasi dependency.
+4. Buat rencana implementasi.
+5. Perbaiki database dan migration.
+6. Perbaiki backend dan business logic.
+7. Implementasikan frontend.
+8. Integrasikan seluruh modul.
+9. Jalankan unit test.
+10. Jalankan integration test.
+11. Jalankan E2E test.
+12. Jalankan security test.
+13. Jalankan performance test.
+14. Jalankan regression test.
+15. Lakukan final audit.
+16. Buat completion report.
+
+Jangan menghapus fitur yang telah berfungsi.
+
+Jangan mengubah database produksi tanpa migration dan backup yang sesuai.
+
+Jangan membuat data dummy sebagai pengganti data produksi.
+
+Jika diperlukan test data, gunakan environment testing atau staging dan tandai seluruh test data secara jelas.
+
+Jangan mengarang hasil pengujian.
+
+Jika suatu pengujian tidak dapat dilakukan, tuliskan NOT TESTED dan jelaskan alasannya.
+
+Jangan mengklaim deployment berhasil jika belum benar-benar dilakukan dan diverifikasi.
+
+---
+
+# 23. OUTPUT AKHIR YANG WAJIB
+
+Berikan hasil akhir:
+
+1. Initial Audit Report.
+2. Gap Analysis.
+3. Implementation Plan.
+4. Database Changes.
+5. Backend/API Changes.
+6. Frontend Changes.
+7. Financial Formula Validation.
+8. Integration Test Report.
+9. Security Test Report.
+10. Performance Test Report.
+11. Regression Test Report.
+12. Final Audit Report.
+13. Phase 2 Completion Matrix.
+14. Remaining Issues.
+15. Final Readiness Decision.
+
+## FINAL INSTRUCTION
+
+Mulai dengan mengaudit aplikasi yang tersedia saat ini.
+
+Jangan langsung membuat ulang modul.
+
+Pertahankan semua fitur Phase 1 yang telah berfungsi.
+
+Lengkapi seluruh Phase 2 dengan standar enterprise treasury management.
+
+Pastikan seluruh modul berjalan lancar, memiliki sumber data yang konsisten, perhitungan keuangan yang akurat, integrasi yang benar, dan keamanan yang memadai.
+
+**JANGAN MENYATAKAN PHASE 2 SELESAI SEBELUM AUDIT AKHIR DAN PENGUJIAN BERHASIL DILAKUKAN.**

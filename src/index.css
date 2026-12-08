@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Layer 1: Primitive Tokens */
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --ctms-radius-sm: 0.25rem;
+    --ctms-radius-md: 0.5rem;
+    --ctms-radius-lg: 0.75rem;
+    --ctms-radius-xl: 1rem;
+    --ctms-motion-fast: 150ms;
+    --ctms-motion-base: 220ms;
+    --ctms-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Layer 2: Semantic Tokens — Light Mode (Print-Friendly Secondary) */
+    --ctms-bg-main: #f4f6f9;
+    --ctms-bg-secondary: #ffffff;
+    --ctms-bg-card: #ffffff;
+    --ctms-bg-elevated: #f8fafc;
+    --ctms-border: #dce3ec;
+    --ctms-border-subtle: #e8edf4;
+    --ctms-text-primary: #0f172a;
+    --ctms-text-secondary: #475569;
+    --ctms-text-muted: #526074;
+    --ctms-brand-navy: #0f4c81;
+    --ctms-brand-navy-hover: #0c3c66;
+
+    /* Analytical Accents */
+    --ctms-cyan: #0891b2;
+    --ctms-cyan-text: #0e7490;
+    --ctms-blue: #1d6fe8;
+    --ctms-teal: #0d9488;
+    --ctms-purple: #7c3aed;
+    --ctms-yellow: #ca8a04;
+    --ctms-orange: #ea580c;
+    --ctms-red: #dc2626;
+    --ctms-green: #16a34a;
+
+    /* Layer 3: Component Tokens */
+    --ctms-sidebar-w: 16rem;
+    --ctms-topbar-h: 3.5rem;
+    --ctms-container-max: 1600px;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    /* Layer 2: Semantic Tokens — Dark Mode Primary (Executive Treasury Palette) */
+    --ctms-bg-main: #0b0f14;
+    --ctms-bg-secondary: #111821;
+    --ctms-bg-card: #151d27;
+    --ctms-bg-elevated: #1b2633;
+    --ctms-border: #293544;
+    --ctms-border-subtle: #1e2a38;
+    --ctms-text-primary: #f4f7fb;
+    --ctms-text-secondary: #a6b1bf;
+    --ctms-text-muted: #8c9ab0;
+
+    --ctms-cyan: #28c7d9;
+    --ctms-cyan-text: #28c7d9;
+    --ctms-blue: #438dff;
+    --ctms-teal: #22c7a9;
+    --ctms-purple: #9874f5;
+    --ctms-yellow: #f4c95d;
+    --ctms-orange: #f2994a;
+    --ctms-red: #f06470;
+    --ctms-green: #35c78a;
+
+    background-color: #0b0f14;
+    color: #f4f7fb;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ctms-bg-main);
+    color: var(--ctms-text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle accessible scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 154, 176, 0.35) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ctms-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Dynamic viewport height & iOS safe-area support (Chrome/Safari mobile) */
+.ctms-app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.ctms-safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Accessible keyboard skip link (WCAG 2.4.1 Bypass Blocks) */
+.skip-to-content {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 60;
+  border-radius: var(--ctms-radius-md);
+  background-color: var(--ctms-brand-navy);
+  color: #ffffff;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: top var(--ctms-motion-fast) var(--ctms-ease-out);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .skip-to-content {
+  background-color: var(--ctms-cyan);
+  color: #0b0f14;
+}
+
+.skip-to-content:focus {
+  top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Recharts dark mode compatibility for legacy operational sub-charts */
+.dark .recharts-cartesian-grid line {
+  stroke: #293544;
+}
+
+.dark .recharts-cartesian-axis-line,
+.dark .recharts-cartesian-axis-tick-line {
+  stroke: #344356;
+}
+
+.dark .recharts-text,
+.dark .recharts-cartesian-axis-tick-value {
+  fill: #a6b1bf;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #111821;
+  border-color: #293544;
+  color: #f4f7fb;
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.65);
+}
+
+.dark .recharts-tooltip-label {
+  color: #f4f7fb;
+  font-weight: 600;
+}
+
+.dark .recharts-tooltip-item,
+.dark .recharts-legend-item-text {
+  color: #a6b1bf;
+}
+
+/* Print / PDF Export clean formatting */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .chart-card {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+}

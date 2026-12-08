@@ -1,0 +1,1148 @@
+# MASTER PROMPT TAMBAHAN
+# CTMS ENTERPRISE — PHASE 1 CORE PLATFORM
+## COMPREHENSIVE DEVELOPMENT, SYSTEM INTEGRATION, TESTING & FINAL AUDIT
+
+---
+
+# 1. ROLE & RESPONSIBILITY
+
+Bertindak sebagai tim pengembangan software enterprise yang terdiri dari:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Senior Backend Engineer.
+- Database Architect.
+- Supabase Specialist.
+- Financial System Analyst.
+- DevOps Engineer.
+- Cybersecurity Engineer.
+- QA Automation Engineer.
+- UI/UX Engineer.
+
+Anda bertanggung jawab menyelesaikan, mengintegrasikan, mengoptimalkan, dan memvalidasi seluruh implementasi Phase 1 CTMS Enterprise.
+
+Nama aplikasi:
+
+**CTMS Enterprise — Corporate Treasury & Financial Intelligence Platform**
+
+Stack utama:
+- Frontend: Next.js / React / TypeScript.
+- Backend: Next.js API atau backend service yang sudah digunakan proyek.
+- Database: Supabase PostgreSQL.
+- Authentication: Supabase Auth.
+- Storage: Supabase Storage.
+- AI integration: Google Gemini, disiapkan untuk fase berikutnya.
+- Deployment: Vercel.
+- UI: Responsive web application dan PWA jika sudah menjadi bagian proyek.
+
+PENTING:
+Pertahankan teknologi, arsitektur, pola coding, dan struktur proyek yang sudah ada selama masih layak. Jangan melakukan rewrite atau mengganti stack tanpa alasan teknis yang kuat.
+
+---
+
+# 2. TUJUAN UTAMA
+
+Selesaikan Phase 1 secara komprehensif dengan memastikan:
+
+1. Seluruh modul Core Platform tersedia.
+2. Frontend terhubung dengan backend.
+3. Backend terhubung dengan database.
+4. Seluruh tabel memiliki relasi yang benar.
+5. Authentication dan authorization berfungsi.
+6. RBAC berjalan sesuai permission.
+7. Multi-organization dan multi-company berjalan dengan benar.
+8. Transaction input dapat diproses dengan aman.
+9. Bank accounts dapat dikelola.
+10. Cash position dihitung secara akurat.
+11. Audit trail mencatat aktivitas penting.
+12. Database migrations konsisten.
+13. RLS melindungi data setiap organization.
+14. Seluruh proses bisnis dapat diuji end-to-end.
+15. Tidak terdapat bug kritis yang belum diselesaikan.
+
+Jangan membuat implementasi duplikat jika fungsi tersebut sudah tersedia. Periksa, gunakan kembali, dan sempurnakan komponen yang ada.
+
+---
+
+# 3. WAJIB MELAKUKAN BASELINE AUDIT SEBELUM CODING
+
+Sebelum melakukan perubahan, lakukan pemeriksaan menyeluruh.
+
+Periksa:
+
+### A. Project Structure
+- Folder dan file proyek.
+- Routing.
+- Layout.
+- Shared components.
+- Hooks.
+- Services.
+- API routes.
+- Middleware.
+- Utility functions.
+- Environment configuration.
+
+### B. Existing Implementation
+- Halaman yang sudah tersedia.
+- Modul yang sudah berfungsi.
+- Modul yang hanya berupa UI.
+- Komponen yang belum terhubung.
+- API yang belum lengkap.
+- Business logic yang belum tersedia.
+- Duplicate implementation.
+- Dead code.
+- Error dan warning.
+
+### C. Database
+- Seluruh tabel.
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Constraints.
+- Enum dan data types.
+- Database functions.
+- Triggers.
+- RLS policies.
+- Migrations.
+- Seed configuration.
+
+### D. Integration
+- Frontend to backend.
+- Backend to Supabase.
+- Authentication flow.
+- Storage integration.
+- API validation.
+- Error handling.
+- Session handling.
+
+Buat laporan baseline sebelum mengubah kode.
+
+Jangan mengklaim telah memeriksa resource yang tidak dapat diakses. Tandai sebagai NEEDS VERIFICATION.
+
+---
+
+# 4. PHASE 1 MODULE IMPLEMENTATION
+
+## MODULE 1 — AUTHENTICATION & USER MANAGEMENT
+
+Implementasikan dan validasi:
+
+### Authentication
+- Login email dan password.
+- Logout.
+- Registration jika diaktifkan.
+- Forgot password.
+- Password reset.
+- Session persistence.
+- Session expiration.
+- Refresh token handling.
+- Protected routes.
+- Unauthorized access handling.
+- Login error handling.
+
+### User Management
+- User profile.
+- User creation.
+- User invitation jika didukung.
+- User activation.
+- User deactivation.
+- User suspension.
+- Profile update.
+- Password update.
+- User organization assignment.
+- User company assignment.
+- User status management.
+
+### Security
+- Password tidak boleh disimpan dalam plaintext.
+- Session tidak boleh dikelola menggunakan penyimpanan yang tidak aman.
+- Jangan mengekspos Supabase service role key.
+- Validasi session pada server untuk operasi yang dilindungi.
+- Jangan hanya mengandalkan proteksi halaman frontend.
+- Jangan mempercayai organization_id atau role dari input client tanpa validasi server.
+
+Acceptance criteria:
+- User dapat login dan logout.
+- Session tetap valid sesuai konfigurasi.
+- User tidak dapat membuka halaman tanpa otorisasi.
+- User yang dinonaktifkan tidak dapat melanjutkan akses.
+- Password reset bekerja sesuai konfigurasi.
+- Akses lintas organisasi ditolak.
+
+## MODULE 2 — RBAC & PERMISSION MANAGEMENT
+
+Buat sistem permission yang terstruktur.
+
+### Default Roles
+- Super Admin.
+- Organization Owner.
+- Organization Admin.
+- Finance Director.
+- Treasury Manager.
+- Finance Manager.
+- Accountant.
+- Finance Staff.
+- Auditor.
+- Viewer.
+
+Role di atas merupakan template awal. Role dan permission harus dapat dikonfigurasi sesuai kebutuhan organisasi.
+
+### Permission Categories
+- Dashboard.
+- Organization.
+- Company.
+- Branch.
+- User.
+- Role.
+- Permission.
+- Master Data.
+- Transactions.
+- Bank Accounts.
+- Cash Position.
+- Audit Logs.
+- System Settings.
+
+### Permission Actions
+- View.
+- Create.
+- Update.
+- Delete.
+- Export.
+- Approve jika workflow approval diterapkan.
+
+### Rules
+- Implementasikan permission checking pada server.
+- Terapkan least privilege.
+- Permission tidak boleh hanya disembunyikan di frontend.
+- Perubahan role harus tercatat dalam audit trail.
+- Role assignment harus memiliki organization scope.
+- Super Admin tidak boleh menjadi jalan pintas untuk melewati semua validasi tenant.
+- Terapkan pemisahan tugas untuk tindakan sensitif jika relevan.
+
+Acceptance criteria:
+- Setiap role memiliki hak akses yang jelas.
+- User hanya dapat melakukan tindakan sesuai permission.
+- Akses melalui API langsung tetap terlindungi.
+- Perubahan permission langsung berlaku sesuai kebijakan session.
+- Seluruh perubahan role tercatat.
+
+## MODULE 3 — ORGANIZATION & MULTI-ENTITY MANAGEMENT
+
+Bangun struktur organisasi enterprise.
+
+Hierarki:
+
+Corporate Group
+→ Organization
+→ Company / Legal Entity
+→ Business Unit
+→ Branch
+
+Jangan memaksakan seluruh level wajib jika kebutuhan organisasi tidak memerlukannya. Pastikan struktur tetap konsisten.
+
+Fitur:
+- Create organization.
+- Update organization.
+- Organization profile.
+- Organization status.
+- Corporate group management.
+- Company management.
+- Legal entity management.
+- Business unit management.
+- Branch management.
+- Entity hierarchy.
+- Entity activation/deactivation.
+- Organization settings.
+- Base currency.
+- Time zone.
+- Fiscal year configuration.
+
+### Multi-Tenant Rules
+- Setiap organization memiliki identitas dan batas data.
+- Company harus terkait dengan organization yang benar.
+- Branch harus terkait dengan company yang benar.
+- User hanya dapat mengakses entity yang ditugaskan kepadanya.
+- Cross-tenant data access harus ditolak.
+- Validasi relasi entity harus dilakukan di server dan database.
+
+Acceptance criteria:
+- Organization dapat dibuat dan dikelola.
+- Company dan branch dapat dihubungkan dengan benar.
+- Data tidak tercampur antar-organization.
+- User hanya melihat entity yang diizinkan.
+- Perubahan struktur organisasi tercatat.
+
+## MODULE 4 — MASTER DATA MANAGEMENT
+
+Implementasikan master data berikut:
+
+### Financial Master Data
+- Currency.
+- Exchange rate master.
+- Chart of accounts.
+- Account category.
+- Cost center.
+- Department.
+- Business unit.
+- Fiscal period.
+- Financial category.
+
+### Business Master Data
+- Customer.
+- Supplier.
+- Bank master.
+- Payment method.
+- Transaction category.
+- Transaction type.
+
+### Required Features
+- Create.
+- Read.
+- Update.
+- Activate/deactivate.
+- Search.
+- Filter.
+- Sorting.
+- Pagination.
+- Import jika tersedia.
+- Export jika tersedia.
+- Duplicate validation.
+- Data validation.
+
+### Data Governance
+- Master data harus memiliki organization scope bila relevan.
+- Gunakan kode unik sesuai lingkup bisnisnya.
+- Cegah penghapusan master data yang masih digunakan transaksi.
+- Gunakan soft delete atau deactivation jika lebih aman.
+- Catat perubahan penting.
+- Hindari data dummy pada production.
+
+Acceptance criteria:
+- Master data dapat dibuat dan dikelola.
+- Relasi antar-master konsisten.
+- Duplicate data ditangani.
+- Master data yang sudah digunakan tidak dapat dihapus secara sembarangan.
+- Filter dan pencarian berfungsi.
+
+## MODULE 5 — TRANSACTION INPUT
+
+Bangun sistem pencatatan transaksi keuangan dasar.
+
+### Transaction Types
+- Cash In.
+- Cash Out.
+- Bank Transfer.
+- Opening Balance.
+- Adjustment jika diperlukan dan diotorisasi.
+
+### Transaction Fields
+- Transaction ID.
+- Transaction Number.
+- Organization.
+- Company.
+- Branch jika relevan.
+- Transaction Date.
+- Posting Date jika digunakan.
+- Transaction Type.
+- Bank Account.
+- Currency.
+- Amount.
+- Exchange Rate jika diperlukan.
+- Base Currency Amount.
+- Category.
+- Description.
+- Reference Number.
+- Counterparty.
+- Attachment.
+- Created By.
+- Created At.
+- Updated At.
+- Status.
+
+### Functional Requirements
+- Create transaction.
+- Edit transaction sesuai status dan permission.
+- View transaction detail.
+- Search.
+- Filter.
+- Pagination.
+- Transaction validation.
+- Duplicate submission protection.
+- Attachment upload.
+- Transaction history.
+- Transaction cancellation atau reversal sesuai aturan.
+- Export jika tersedia.
+
+### Financial Calculation Rules
+
+Gunakan decimal atau numeric untuk nominal uang. Jangan gunakan floating-point JavaScript sebagai sumber perhitungan keuangan yang otoritatif.
+
+Cash In:
+
+Cash In = jumlah penerimaan yang valid.
+
+Cash Out:
+
+Cash Out = jumlah pengeluaran yang valid.
+
+Net Cash Flow:
+
+Net Cash Flow = Cash In - Cash Out.
+
+Bank Transfer:
+
+- Mengurangi saldo rekening sumber.
+- Menambah saldo rekening tujuan.
+- Tidak dihitung sebagai cash inflow atau cash outflow konsolidasi perusahaan.
+- Harus memiliki pasangan transaksi yang terhubung.
+- Kedua sisi transfer harus konsisten.
+- Jangan menghitung transfer internal sebagai pendapatan atau beban.
+
+### Transaction Integrity
+- Nominal harus lebih besar dari nol.
+- Currency harus valid.
+- Bank account harus aktif.
+- Company dan bank account harus berada dalam scope yang sesuai.
+- Tanggal transaksi harus valid.
+- Transaksi tidak boleh menciptakan duplikasi akibat double-click atau retry.
+- Gunakan database transaction atau mekanisme atomik yang sesuai untuk operasi multi-record.
+- Perubahan transaksi harus memiliki audit history.
+- Batasi edit transaksi sesuai status dan permission.
+
+Acceptance criteria:
+- Cash In berhasil menambah saldo rekening.
+- Cash Out berhasil mengurangi saldo rekening.
+- Transfer berhasil memindahkan saldo secara konsisten.
+- Transaksi invalid ditolak.
+- Tidak ada double posting.
+- Transaksi tidak tercampur antar-company.
+- Riwayat transaksi dapat ditelusuri.
+
+## MODULE 6 — BANK ACCOUNT MANAGEMENT
+
+Fitur:
+
+- Create bank account.
+- Update bank account.
+- View bank account.
+- Activate/deactivate.
+- Bank account number.
+- Bank name.
+- Account holder.
+- Account currency.
+- Company ownership.
+- Branch ownership jika diperlukan.
+- Opening balance.
+- Opening balance date.
+- Account type.
+- Account status.
+- Account description.
+
+### Bank Account Rules
+- Nomor rekening tidak boleh terekspos kepada user yang tidak berwenang.
+- Hindari menyimpan informasi autentikasi perbankan yang tidak diperlukan.
+- Rekening harus terkait dengan entity yang valid.
+- Currency rekening harus sesuai master currency.
+- Rekening yang telah memiliki transaksi tidak boleh dihapus secara sembarangan.
+- Perubahan informasi rekening harus tercatat.
+
+Acceptance criteria:
+- Rekening dapat dibuat dan dikelola.
+- Rekening dapat dihubungkan dengan transaksi.
+- Rekening yang tidak aktif tidak dapat digunakan untuk transaksi baru.
+- Saldo dapat dihitung dari opening balance dan pergerakan yang valid.
+
+## MODULE 7 — CASH POSITION ENGINE
+
+Bangun cash position engine sebagai sumber perhitungan saldo yang konsisten.
+
+### Core Formula
+
+Closing Balance:
+
+Closing Balance = Opening Balance + Cash In - Cash Out.
+
+Untuk rekening:
+
+Closing Balance per Bank Account =
+Opening Balance + Posted Cash In - Posted Cash Out + Net Transfer.
+
+Untuk perusahaan:
+
+Company Cash Position =
+Jumlah saldo rekening yang termasuk dalam scope perusahaan.
+
+Untuk grup:
+
+Group Cash Position =
+Jumlah saldo perusahaan dalam scope konsolidasi.
+
+### Requirements
+- Cash position per bank account.
+- Cash position per company.
+- Cash position per branch jika relevan.
+- Cash position per organization.
+- Consolidated cash position.
+- Cash position by currency.
+- Cash position in base currency.
+- Date-based cash position.
+- Historical cash position.
+- Cash position movement.
+- Cash position dashboard.
+
+### Calculation Integrity
+- Hanya transaksi yang memenuhi aturan posting yang memengaruhi saldo.
+- Draft, cancelled, atau rejected transaction tidak boleh masuk saldo.
+- Transfer internal tidak boleh menggandakan cash position.
+- Opening balance tidak boleh dihitung dua kali.
+- Reversal harus membalik pengaruh transaksi asal.
+- Gunakan aturan pembulatan mata uang yang konsisten.
+- Jangan menjumlahkan nominal berbagai mata uang tanpa konversi.
+- Exchange rate harus memiliki tanggal dan sumber yang jelas jika digunakan.
+- Tampilkan waktu pembaruan data.
+- Rekonsiliasi saldo dengan ledger/pergerakan transaksi.
+
+Jika multi-currency sudah aktif, simpan:
+- Original amount.
+- Original currency.
+- Exchange rate.
+- Base currency amount.
+- Exchange rate date.
+- Exchange rate source.
+
+Jangan membuat konversi otomatis dengan kurs yang tidak diketahui.
+
+Acceptance criteria:
+- Saldo sesuai pergerakan transaksi.
+- Saldo rekening sama dengan hasil perhitungan transaksi.
+- Saldo perusahaan merupakan agregasi rekening yang benar.
+- Konsolidasi grup tidak menggandakan transfer internal.
+- Saldo per mata uang terpisah dengan benar.
+- Perhitungan dapat ditelusuri ke transaksi sumber.
+
+## MODULE 8 — AUDIT TRAIL
+
+Implementasikan audit trail yang dapat digunakan untuk pemeriksaan keuangan dan keamanan.
+
+Catat:
+- User login dan logout jika relevan.
+- Create record.
+- Update record.
+- Delete atau deactivate.
+- Transaction creation.
+- Transaction update.
+- Transaction cancellation.
+- Bank account changes.
+- Organization changes.
+- Role assignment.
+- Permission changes.
+- Master data changes.
+- Sensitive settings changes.
+
+### Audit Fields
+- Audit ID.
+- Organization ID.
+- User ID.
+- Action.
+- Entity Type.
+- Entity ID.
+- Timestamp.
+- Request ID atau correlation ID.
+- Changed fields.
+- Before value jika aman.
+- After value jika aman.
+- Source IP atau metadata keamanan jika diizinkan kebijakan privasi.
+
+### Audit Security
+- User biasa tidak boleh mengubah atau menghapus audit logs.
+- Audit event dibuat melalui mekanisme server/database yang tepercaya.
+- Hindari menyimpan password, token, API key, atau informasi rahasia dalam log.
+- Batasi akses audit logs.
+- Gunakan timestamp server.
+- Perubahan sensitif harus dapat ditelusuri.
+
+Acceptance criteria:
+- Perubahan penting tercatat.
+- Audit logs dapat difilter.
+- Informasi sensitif tidak bocor.
+- User tidak berwenang tidak dapat memanipulasi audit logs.
+- Riwayat transaksi dapat ditelusuri.
+
+---
+
+# 5. DATABASE ARCHITECTURE & MIGRATION CONTROL
+
+Audit dan sempurnakan database.
+
+### Minimum Logical Domains
+
+1. Organizations.
+2. Corporate Groups.
+3. Companies.
+4. Business Units.
+5. Branches.
+6. Profiles.
+7. Roles.
+8. Permissions.
+9. Role Permissions.
+10. User Organization Memberships.
+11. User Entity Assignments.
+12. Currencies.
+13. Exchange Rates.
+14. Chart of Accounts.
+15. Departments.
+16. Cost Centers.
+17. Customers.
+18. Suppliers.
+19. Banks.
+20. Bank Accounts.
+21. Transaction Categories.
+22. Transactions.
+23. Transaction Transfer Links.
+24. Transaction Attachments.
+25. Audit Logs.
+
+Nama tabel final harus mengikuti schema yang sudah ada. Daftar ini merupakan cakupan domain, bukan perintah untuk membuat tabel duplikat.
+
+### Database Standards
+- UUID primary keys jika sesuai arsitektur.
+- Foreign key constraints.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Numeric precision untuk uang.
+- Timezone-aware timestamps.
+- Consistent naming.
+- Referential integrity.
+- Soft deletion jika relevan.
+- Migration versioning.
+
+### Migration Rules
+- Periksa seluruh migration sebelum membuat migration baru.
+- Jangan mengubah migration lama yang sudah diterapkan di production.
+- Buat migration baru untuk perubahan schema.
+- Migration harus aman dan dapat diaudit.
+- Sediakan rollback strategy jika memungkinkan.
+- Hindari destructive migration.
+- Jangan menghapus data production.
+- Jangan menjalankan migration production tanpa otorisasi yang diperlukan.
+
+---
+
+# 6. ROW LEVEL SECURITY & TENANT ISOLATION
+
+RLS adalah persyaratan wajib.
+
+Audit setiap tabel yang menyimpan data tenant.
+
+Pastikan:
+- User hanya dapat membaca data organization yang menjadi anggotanya.
+- User hanya dapat mengakses company yang ditugaskan kepadanya.
+- Branch access sesuai assignment.
+- Insert hanya diizinkan pada scope yang sah.
+- Update hanya diizinkan pada record yang berhak diubah.
+- Delete dibatasi sesuai permission.
+- Role dan permission tidak dapat dimanipulasi melalui client.
+- Audit logs terlindungi.
+- Storage file mengikuti kebijakan akses yang sama.
+
+Uji dengan minimal:
+- User Organization A.
+- User Organization B.
+- User Company A.
+- User Company B.
+- User dengan role berbeda.
+- User tanpa assignment.
+- User yang dinonaktifkan.
+
+Lakukan pengujian langsung terhadap API/database, bukan hanya melalui tampilan UI.
+
+Jangan menganggap RLS aman sebelum pengujian cross-tenant berhasil.
+
+---
+
+# 7. FRONTEND & USER EXPERIENCE
+
+Pastikan seluruh modul memiliki UI yang konsisten.
+
+### Application Shell
+- Sidebar navigation.
+- Top navigation.
+- Organization selector.
+- Company selector.
+- User profile.
+- Notification area jika tersedia.
+- Breadcrumb.
+- Responsive layout.
+
+### Standard UI Components
+- Data tables.
+- Search.
+- Filters.
+- Pagination.
+- Forms.
+- Date picker.
+- Currency input.
+- Confirmation dialog.
+- Toast notifications.
+- Loading state.
+- Empty state.
+- Error state.
+- Permission denied state.
+
+### UX Requirements
+- Tidak ada tombol yang tidak berfungsi.
+- Tidak ada halaman kosong tanpa penjelasan.
+- Tidak ada data statis yang disamarkan sebagai data produksi.
+- Form memiliki validasi.
+- Error ditampilkan dengan bahasa yang jelas.
+- Tindakan penting memiliki confirmation.
+- Loading state tersedia untuk proses asynchronous.
+- Tampilan desktop, tablet, dan mobile diuji.
+- Navigasi tidak menghasilkan broken links.
+
+### Dashboard
+Tampilkan:
+- Total cash position.
+- Cash inflow.
+- Cash outflow.
+- Net cash flow.
+- Saldo per bank account.
+- Saldo per company.
+- Ringkasan transaksi.
+- Filter periode.
+- Filter organization dan company sesuai akses.
+
+Pastikan seluruh angka berasal dari data backend yang valid.
+
+---
+
+# 8. SYSTEM INTEGRATION
+
+Lakukan integrasi end-to-end.
+
+Uji alur berikut:
+
+### Flow A — User Onboarding
+1. Admin membuat atau mengundang user.
+2. User menyelesaikan autentikasi.
+3. User mendapat organization membership.
+4. User mendapat role.
+5. User mendapat entity assignment.
+6. User membuka dashboard.
+7. Sistem menampilkan data sesuai hak akses.
+
+### Flow B — Organization Setup
+1. Buat corporate group.
+2. Buat organization.
+3. Buat company.
+4. Buat branch jika diperlukan.
+5. Assign user.
+6. Konfigurasikan base currency.
+7. Pastikan hierarki tersimpan benar.
+
+### Flow C — Bank Account Setup
+1. Tambahkan bank master.
+2. Buat bank account.
+3. Hubungkan dengan company.
+4. Tentukan currency.
+5. Masukkan opening balance.
+6. Verifikasi rekening tampil pada daftar.
+7. Pastikan rekening dapat digunakan sesuai permission.
+
+### Flow D — Cash In
+1. User membuat transaksi penerimaan.
+2. Sistem memvalidasi input.
+3. Backend memvalidasi authorization.
+4. Transaksi disimpan.
+5. Status transaksi ditetapkan sesuai mekanisme posting.
+6. Cash position diperbarui.
+7. Audit trail tercatat.
+8. Dashboard menampilkan nilai yang benar.
+
+### Flow E — Cash Out
+Lakukan pengujian serupa untuk pengeluaran dan pastikan saldo berkurang sesuai nilai transaksi.
+
+### Flow F — Bank Transfer
+1. Pilih rekening sumber.
+2. Pilih rekening tujuan.
+3. Validasi kepemilikan dan currency.
+4. Proses transfer secara atomik.
+5. Catat kedua sisi transfer.
+6. Pastikan sumber berkurang.
+7. Pastikan tujuan bertambah.
+8. Pastikan tidak dihitung sebagai cash flow eksternal.
+9. Catat audit trail.
+
+### Flow G — Audit Traceability
+1. Buat transaksi.
+2. Edit transaksi jika diizinkan.
+3. Lihat audit log.
+4. Verifikasi aktor, waktu, dan perubahan.
+5. Pastikan user tidak berwenang tidak dapat mengubah audit log.
+
+---
+
+# 9. TESTING & QUALITY ASSURANCE
+
+Jalankan pengujian otomatis dan manual sesuai kemampuan environment.
+
+### A. Unit Tests
+- Authentication helpers.
+- Permission helpers.
+- Financial calculations.
+- Cash position engine.
+- Currency validation.
+- Transaction validation.
+- Transfer calculations.
+
+### B. Integration Tests
+- Authentication with Supabase.
+- API to database.
+- Transaction persistence.
+- Bank account persistence.
+- Cash position aggregation.
+- Audit logging.
+- Storage access.
+- RLS behavior.
+
+### C. End-to-End Tests
+- Login.
+- Logout.
+- Organization setup.
+- User management.
+- Master data.
+- Bank account creation.
+- Cash In.
+- Cash Out.
+- Bank Transfer.
+- Cash position verification.
+- Unauthorized access.
+
+### D. Security Tests
+- Unauthorized API requests.
+- Cross-tenant access.
+- Role escalation.
+- Invalid organization assignment.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection sesuai arsitektur.
+- Sensitive information exposure.
+- Storage access control.
+- Rate limiting jika diterapkan.
+
+### E. Financial Calculation Tests
+
+Gunakan contoh pengujian berikut dalam environment test:
+
+Opening Balance: Rp100.000.000
+
+Cash In: Rp25.000.000
+
+Cash Out: Rp15.000.000
+
+Expected Closing Balance: Rp110.000.000
+
+Transfer:
+- Rekening A: Rp50.000.000.
+- Rekening B: Rp20.000.000.
+- Transfer dari A ke B: Rp10.000.000.
+
+Expected:
+- Rekening A: Rp40.000.000.
+- Rekening B: Rp30.000.000.
+- Total cash: Rp70.000.000.
+- Tidak ada perubahan total cash akibat transfer internal.
+
+Tambahkan test:
+- Zero amount.
+- Negative amount.
+- Duplicate submission.
+- Cancelled transaction.
+- Reversed transaction.
+- Different currencies.
+- Inactive bank account.
+- Unauthorized company.
+- Concurrent transaction posting.
+
+Data contoh hanya untuk automated test atau environment terisolasi, bukan production.
+
+### F. Build & Code Quality
+Jalankan:
+- TypeScript type checking.
+- Lint.
+- Unit tests.
+- Integration tests.
+- E2E tests jika tersedia.
+- Production build.
+
+Perbaiki error yang ditemukan. Jangan menyembunyikan error dengan menghapus test, menonaktifkan type checking, atau mengabaikan warning penting.
+
+Jika perintah gagal karena dependency, konfigurasi, atau keterbatasan environment, laporkan secara transparan.
+
+---
+
+# 10. PERFORMANCE & RELIABILITY
+
+Pastikan:
+- Database queries efisien.
+- Pagination diterapkan pada daftar besar.
+- Tidak terjadi N+1 query yang tidak perlu.
+- Index tersedia untuk query penting.
+- Loading state tidak menggantung.
+- API memiliki error handling.
+- Retry tidak menyebabkan transaksi ganda.
+- Transaksi multi-record menggunakan operasi atomik.
+- Tidak ada infinite loading.
+- Tidak ada memory leak yang teridentifikasi.
+- UI tetap responsif pada ukuran layar berbeda.
+
+Uji juga:
+- Empty database.
+- Database dengan banyak transaksi.
+- Koneksi terputus.
+- Session expired.
+- API timeout.
+- Invalid response.
+- Database unavailable.
+
+Jangan mengklaim scalability atau availability production tanpa pengujian yang sesuai.
+
+---
+
+# 11. ENVIRONMENT & DEPLOYMENT READINESS
+
+Periksa environment variable yang dibutuhkan.
+
+Contoh:
+- NEXT_PUBLIC_SUPABASE_URL.
+- NEXT_PUBLIC_SUPABASE_ANON_KEY atau publishable key sesuai konfigurasi proyek.
+- SUPABASE_SERVICE_ROLE_KEY hanya di server jika benar-benar dibutuhkan.
+- SESSION_SECRET jika digunakan oleh mekanisme session aplikasi.
+- Environment variables lain yang benar-benar dipakai proyek.
+
+Aturan:
+- Jangan mencetak nilai secret.
+- Jangan menyimpan secret di source code.
+- Jangan mengekspos service role key di browser.
+- Validasi environment variables saat startup.
+- Pisahkan development, staging, dan production.
+- Pastikan redirect URL dan authentication callback benar.
+- Pastikan konfigurasi Supabase dan Vercel konsisten.
+
+Buat laporan deployment readiness:
+- Ready.
+- Partially Ready.
+- Not Ready.
+- Needs Verification.
+
+Jangan mengklaim sudah deploy jika tidak benar-benar melakukan deployment dan memverifikasi hasilnya.
+
+---
+
+# 12. BUG FIXING & REFINEMENT
+
+Setelah testing:
+
+1. Kumpulkan semua error.
+2. Kelompokkan berdasarkan severity.
+3. Cari root cause.
+4. Perbaiki secara sistematis.
+5. Jalankan ulang test terkait.
+6. Jalankan regression test.
+7. Pastikan modul yang sebelumnya berfungsi tidak rusak.
+
+Prioritas:
+- P0: Data corruption, security breach, financial calculation error.
+- P1: Authentication, authorization, tenant isolation, transaction failure.
+- P2: Core module malfunction, dashboard inaccuracies, integration failure.
+- P3: UX issues, performance improvements, minor defects.
+
+Jangan menandai bug sebagai resolved sebelum test ulang berhasil.
+
+---
+
+# 13. FINAL AUDIT — WAJIB SEBELUM PHASE 1 DINYATAKAN SELESAI
+
+Setelah seluruh pekerjaan selesai, lakukan audit ulang dari awal.
+
+Jangan menggunakan hasil audit sebelum perbaikan sebagai bukti kelulusan akhir.
+
+Periksa ulang:
+
+1. Authentication.
+2. RBAC.
+3. Organization management.
+4. Company and branch management.
+5. Master data.
+6. Transaction input.
+7. Bank account management.
+8. Cash position engine.
+9. Audit trail.
+10. Database migrations.
+11. RLS.
+12. API security.
+13. Frontend integration.
+14. Backend integration.
+15. Financial calculation.
+16. Automated tests.
+17. Production build.
+18. Deployment readiness.
+
+### Final Status Per Module
+
+Gunakan status:
+
+- PASSED.
+- PASSED WITH LIMITATIONS.
+- FAILED.
+- NOT TESTED.
+- NEEDS EXTERNAL VERIFICATION.
+
+Setiap status harus memiliki bukti.
+
+### Definition of Done — Phase 1
+
+Phase 1 hanya dapat dinyatakan COMPLETE apabila:
+
+- Semua modul wajib telah tersedia.
+- Semua core workflow berhasil diuji.
+- Frontend dan backend terintegrasi.
+- Database migrations konsisten.
+- RLS dan tenant isolation berhasil diuji.
+- RBAC berfungsi di frontend dan server.
+- Perhitungan cash position akurat.
+- Transfer internal tidak menggandakan cash flow.
+- Audit trail bekerja.
+- Tidak ada bug P0 atau P1 yang terbuka.
+- Tidak ada security issue kritis yang belum ditangani.
+- Production build berhasil.
+- Regression test berhasil.
+- Dokumentasi diperbarui.
+
+Jika ada satu persyaratan wajib yang gagal atau belum diuji, jangan menyatakan Phase 1 COMPLETE.
+
+Gunakan status:
+- COMPLETE.
+- COMPLETE WITH LIMITATIONS.
+- NOT COMPLETE.
+
+Keterbatasan eksternal yang tidak dapat diuji harus dinyatakan secara jelas.
+
+---
+
+# 14. FINAL REPORT FORMAT
+
+Buat laporan akhir dengan format berikut:
+
+## A. Executive Summary
+- Phase status.
+- Total modules.
+- Passed modules.
+- Failed modules.
+- Partially passed modules.
+- Not tested modules.
+- Critical issues.
+- Overall readiness.
+
+## B. Module Completion Matrix
+
+| Module | Implementation | Integration | Security | Testing | Final Status |
+|---|---|---|---|---|---|
+| Authentication | | | | | |
+| RBAC | | | | | |
+| Organization | | | | | |
+| Master Data | | | | | |
+| Transactions | | | | | |
+| Bank Accounts | | | | | |
+| Cash Position | | | | | |
+| Audit Trail | | | | | |
+| Database & RLS | | | | | |
+
+## C. Test Execution Report
+Untuk setiap test tampilkan:
+- Test name.
+- Test result.
+- Evidence.
+- Error.
+- Resolution.
+
+## D. Database Audit Report
+- Tables.
+- Relationships.
+- Migrations.
+- Constraints.
+- Indexes.
+- RLS policies.
+- Security findings.
+
+## E. Financial Calculation Validation
+Tampilkan input, formula, expected result, actual result, dan test status.
+
+## F. Security Audit
+- Authentication.
+- Authorization.
+- Tenant isolation.
+- RLS.
+- API security.
+- Secret management.
+- Audit integrity.
+
+## G. Outstanding Issues
+Daftar semua masalah yang belum selesai beserta prioritas dan dampaknya.
+
+## H. Deployment Readiness
+Tampilkan kesiapan environment, Supabase, Vercel, migration, dan production build.
+
+## I. Final Recommendation
+Berikan keputusan yang jelas:
+- Apakah Phase 1 sudah layak dilanjutkan ke Phase 2?
+- Apa risiko yang masih tersisa?
+- Apa yang wajib diselesaikan terlebih dahulu?
+
+---
+
+# 15. EXECUTION INSTRUCTIONS
+
+Lakukan pekerjaan dengan urutan berikut:
+
+**STEP 1 — BASELINE AUDIT**
+Periksa seluruh implementasi yang sudah ada. Buat laporan kekurangan.
+
+**STEP 2 — GAP ANALYSIS**
+Bandingkan implementasi dengan seluruh persyaratan Phase 1.
+
+**STEP 3 — IMPLEMENTATION PLAN**
+Buat urutan pekerjaan berdasarkan dependency dan tingkat risiko.
+
+**STEP 4 — DEVELOPMENT**
+Lengkapi dan perbaiki modul yang belum memenuhi standar. Pertahankan implementasi yang sudah benar.
+
+**STEP 5 — INTEGRATION**
+Pastikan seluruh modul saling terhubung dan berjalan sebagai satu sistem.
+
+**STEP 6 — TESTING**
+Jalankan unit, integration, E2E, security, financial calculation, dan regression tests sesuai kemampuan environment.
+
+**STEP 7 — BUG FIXING**
+Perbaiki semua temuan sesuai prioritas.
+
+**STEP 8 — FINAL AUDIT**
+Audit ulang seluruh Phase 1 setelah perbaikan.
+
+**STEP 9 — COMPLETION REPORT**
+Tampilkan bukti pengujian, status modul, masalah tersisa, dan keputusan akhir.
+
+Jika perubahan berisiko membutuhkan persetujuan, berhenti pada rencana perubahan dan minta persetujuan. Jangan menghapus data atau menjalankan destructive migration.
+
+## FINAL COMMAND
+
+Mulai dengan BASELINE AUDIT.
+
+Jangan langsung coding sebelum mengetahui kondisi aktual aplikasi.
+
+Setelah baseline audit, lanjutkan pekerjaan secara bertahap sesuai kemampuan dan akses yang tersedia.
+
+**Jangan pernah menyatakan Phase 1 selesai hanya berdasarkan keberadaan UI, menu, mock data, atau simulasi.**
+
+**PHASE 1 HARUS TERBUKTI BERFUNGSI SECARA END-TO-END, AMAN, KONSISTEN, DAN TELAH LULUS FINAL AUDIT SEBELUM DINYATAKAN COMPLETE.**

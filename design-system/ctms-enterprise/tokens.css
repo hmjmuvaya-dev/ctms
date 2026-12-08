@@ -1,0 +1,77 @@
+/* CTMS Enterprise — 3-Layer Design Tokens (synchronized with src/index.css) */
+
+:root {
+  /* Layer 1: Primitive Tokens */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ctms-radius-sm: 0.25rem;
+  --ctms-radius-md: 0.5rem;
+  --ctms-radius-lg: 0.75rem;
+  --ctms-radius-xl: 1rem;
+
+  --ctms-space-2: 0.5rem;
+  --ctms-space-3: 0.75rem;
+  --ctms-space-4: 1rem;
+  --ctms-space-5: 1.25rem;
+  --ctms-space-6: 1.5rem;
+
+  --ctms-motion-fast: 150ms;
+  --ctms-motion-base: 220ms;
+  --ctms-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layer 2: Semantic Tokens (Light Mode — Print-Friendly Secondary) */
+  color-scheme: light;
+  --ctms-bg-main: #f4f6f9;
+  --ctms-bg-secondary: #ffffff;
+  --ctms-bg-card: #ffffff;
+  --ctms-bg-elevated: #f8fafc;
+  --ctms-border: #dce3ec;
+  --ctms-border-subtle: #e8edf4;
+  --ctms-text-primary: #0f172a;
+  --ctms-text-secondary: #475569;
+  --ctms-text-muted: #526074;
+  --ctms-brand-navy: #0f4c81;
+  --ctms-brand-navy-hover: #0c3c66;
+
+  /* Analytical Accents */
+  --ctms-cyan: #0891b2;
+  --ctms-cyan-text: #0e7490;
+  --ctms-blue: #1d6fe8;
+  --ctms-teal: #0d9488;
+  --ctms-purple: #7c3aed;
+  --ctms-yellow: #ca8a04;
+  --ctms-orange: #ea580c;
+  --ctms-red: #dc2626;
+  --ctms-green: #16a34a;
+
+  /* Layer 3: Component Tokens */
+  --ctms-sidebar-w: 16rem;
+  --ctms-topbar-h: 3.5rem;
+  --ctms-container-max: 1600px;
+  --ctms-focus-ring: var(--ctms-cyan);
+}
+
+html.dark {
+  color-scheme: dark;
+  --ctms-bg-main: #0b0f14;
+  --ctms-bg-secondary: #111821;
+  --ctms-bg-card: #151d27;
+  --ctms-bg-elevated: #1b2633;
+  --ctms-border: #293544;
+  --ctms-border-subtle: #1e2a38;
+  --ctms-text-primary: #f4f7fb;
+  --ctms-text-secondary: #a6b1bf;
+  --ctms-text-muted: #8c9ab0;
+
+  --ctms-cyan: #28c7d9;
+  --ctms-cyan-text: #28c7d9;
+  --ctms-blue: #438dff;
+  --ctms-teal: #22c7a9;
+  --ctms-purple: #9874f5;
+  --ctms-yellow: #f4c95d;
+  --ctms-orange: #f2994a;
+  --ctms-red: #f06470;
+  --ctms-green: #35c78a;
+}

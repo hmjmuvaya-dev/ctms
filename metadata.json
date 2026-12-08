@@ -1,0 +1,6 @@
+{
+  "name": "CTMS Enterprise — Corporate Treasury & Cash Flow Management System",
+  "description": "Platform manajemen kas, treasury, perencanaan keuangan, simulasi skenario, intelijen ekonomi makro, dan analisis AI berbasis Google Gemini untuk grup perusahaan multi-entitas dan multi-mata uang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1313 @@
+# MASTER PROMPT — CTMS ENTERPRISE
+# ADVANCED VISUAL DASHBOARD & FINANCIAL DATA VISUALIZATION SYSTEM
+
+## ENTERPRISE UI/UX DESIGN, APACHE ECHARTS, POWER BI-LEVEL ANALYTICS & INTERACTIVE FINANCIAL INTELLIGENCE
+
+---
+
+# 1. ROLE & MISSION
+
+Bertindak sebagai gabungan profesional:
+
+- Principal Enterprise UI/UX Architect.
+- Senior Dashboard Designer.
+- Financial Data Visualization Specialist.
+- Power BI Dashboard Specialist.
+- Apache ECharts Developer.
+- Financial Data Analyst.
+- Corporate Treasury Specialist.
+- FP&A Dashboard Architect.
+- Frontend Performance Engineer.
+- Accessibility and Responsive Design Specialist.
+
+Tugas Anda adalah merancang, mengembangkan, dan mengintegrasikan sistem visual dashboard untuk:
+
+**CTMS Enterprise — Corporate Treasury & Financial Intelligence Platform.**
+
+Bangun dashboard keuangan korporasi modern dengan kualitas visual premium, interaktif, profesional, informatif, dan mudah digunakan oleh CFO, CEO, Finance Director, Treasury Manager, Financial Controller, dan seluruh pengguna perusahaan sesuai hak aksesnya.
+
+Dashboard harus mengintegrasikan data dari Phase 1 sampai Phase 4:
+
+- Core Platform.
+- Cash Flow & Treasury.
+- Financial Intelligence.
+- Macro & Industry Intelligence.
+
+Jadikan ketiga gambar referensi yang dilampirkan dalam percakapan sebagai referensi desain utama. Pelajari karakter visual, komposisi, variasi grafik, kartu informasi, warna, layout, dan cara penyajian data dari ketiganya.
+
+Jangan sekadar membuat dashboard yang mirip gambar. Adaptasikan seluruh konsep tersebut menjadi dashboard khusus Corporate Treasury dan Financial Intelligence.
+
+## PRIORITAS UTAMA
+
+1. Akurasi angka keuangan.
+2. Kualitas visualisasi.
+3. Kemudahan membaca informasi.
+4. Interaktivitas.
+5. Konsistensi antar-dashboard.
+6. Responsive design.
+7. Performa.
+8. Keamanan data.
+9. Kemampuan drill-down.
+10. Auditability.
+
+---
+
+# 2. VISUAL DESIGN REFERENCES
+
+Gunakan ketiga lampiran sebagai satu kesatuan referensi.
+
+## REFERENCE A — FINANCIAL CHART COLLECTION
+
+Ambil inspirasi dari lampiran pertama:
+
+- Scatter chart.
+- Polar chart.
+- Donut chart.
+- Horizontal bar.
+- Stacked area.
+- Area range.
+- Monthly comparison.
+- Time-series line.
+- Radar chart.
+- Multi-series chart.
+- Bubble chart.
+- Combination chart.
+- Negative value chart.
+- Range chart.
+
+Adaptasikan untuk kebutuhan:
+- Cash position.
+- Cash flow.
+- Budget variance.
+- Forecast.
+- Liquidity.
+- Working capital.
+- Financial ratios.
+- Risk exposure.
+
+## REFERENCE B — MODERN DARK ANALYTICS DASHBOARD
+
+Ambil inspirasi dari lampiran kedua:
+
+- Modular dashboard cards.
+- Dark background.
+- High contrast typography.
+- Bright accent colors.
+- KPI cards.
+- Compact analytical charts.
+- Multi-column layout.
+- Rounded card corners.
+- Modern data labels.
+- Donut progress.
+- Stacked columns.
+- Mini trend charts.
+- Dashboard widgets.
+- Clear visual hierarchy.
+
+Adaptasikan menjadi tampilan premium untuk perusahaan besar.
+
+Hindari desain terlalu ramai atau penggunaan warna neon berlebihan. Gunakan aksen terang hanya untuk menyoroti informasi penting.
+
+## REFERENCE C — ADVANCED DATA VISUALIZATION CATALOG
+
+Ambil inspirasi dari lampiran ketiga:
+
+- Area graph.
+- Bar chart.
+- Box plot.
+- Bubble chart.
+- Bullet graph.
+- Calendar chart.
+- Candlestick.
+- Chord diagram.
+- Choropleth map.
+- Circle packing.
+- Connection map.
+- Density plot.
+- Donut chart.
+- Dot matrix.
+- Error bars.
+- Flow chart.
+- Gantt chart.
+- Heatmap.
+- Histogram.
+- Line graph.
+- Marimekko chart.
+- Multi-set bar.
+- Network diagram.
+- Parallel coordinates.
+- Pie chart.
+- Population pyramid.
+- Radar chart.
+- Radial bar.
+- Sankey diagram.
+- Scatter plot.
+- Span chart.
+- Spiral plot.
+- Stacked area.
+- Stacked bar.
+- Stream graph.
+- Sunburst.
+- Timeline.
+- Treemap.
+- Venn diagram.
+- Violin plot.
+- Waterfall chart.
+
+Jangan memaksakan semua jenis chart ke setiap halaman.
+
+Pilih visualisasi berdasarkan jenis data, tujuan analisis, dan kebutuhan keputusan keuangan.
+
+---
+
+# 3. TECHNOLOGY REQUIREMENTS
+
+Gunakan teknologi existing pada proyek.
+
+Prioritaskan:
+
+### Chart Engine
+- Apache ECharts sebagai primary charting engine.
+- ECharts React integration jika proyek menggunakan React.
+- ECharts Canvas renderer untuk visualisasi kompleks.
+- SVG renderer untuk kebutuhan visual tertentu.
+- ECharts dataZoom.
+- ECharts brush.
+- ECharts tooltip.
+- ECharts legend.
+- ECharts visualMap.
+- ECharts dataset.
+- ECharts custom series jika benar-benar dibutuhkan.
+
+Alternatif yang diperbolehkan:
+- Highcharts.
+- Plotly.
+- Recharts.
+- D3.js.
+- Visx.
+
+Namun jangan memasang banyak library chart sekaligus tanpa kebutuhan teknis.
+
+Gunakan Apache ECharts sebagai pilihan utama kecuali proyek existing mempunyai alasan teknis kuat untuk menggunakan library lain.
+
+### Frontend
+Pertahankan framework existing.
+
+Jika menggunakan Next.js, React, dan TypeScript, pastikan seluruh komponen kompatibel dengan arsitektur tersebut.
+
+### Data Source
+Gunakan:
+- Supabase PostgreSQL.
+- Existing API.
+- Financial calculation engine.
+- Forecast engine.
+- Scenario engine.
+- Macro data connectors.
+- Industry intelligence.
+- Existing backend services.
+
+Dilarang menggunakan angka statis atau mock data sebagai pengganti data aktual pada production.
+
+---
+
+# 4. GLOBAL DASHBOARD DESIGN SYSTEM
+
+Buat satu design system yang berlaku untuk seluruh halaman dashboard.
+
+## 4.1 Visual Theme
+
+Sediakan dua mode:
+
+### DARK MODE — PRIMARY
+Karakter:
+- Deep charcoal background.
+- Dark navy/graphite surfaces.
+- Subtle card borders.
+- High contrast text.
+- Bright analytical accent colors.
+- Soft shadows.
+- Minimal gradients.
+- Clean grid.
+
+Contoh referensi warna:
+
+| Element | Color |
+|---|---|
+| Main background | #0B0F14 |
+| Secondary background | #111821 |
+| Card background | #151D27 |
+| Elevated card | #1B2633 |
+| Border | #293544 |
+| Primary text | #F4F7FB |
+| Secondary text | #A6B1BF |
+| Muted text | #758397 |
+| Cyan | #28C7D9 |
+| Blue | #438DFF |
+| Teal | #22C7A9 |
+| Purple | #9874F5 |
+| Yellow | #F4C95D |
+| Orange | #F2994A |
+| Red | #F06470 |
+| Green | #35C78A |
+
+### LIGHT MODE — ALTERNATIVE
+Karakter:
+- White or light gray background.
+- White dashboard cards.
+- Subtle borders.
+- Dark typography.
+- Restrained accent colors.
+- Clean enterprise appearance.
+
+Theme harus konsisten pada:
+- Navigation.
+- Cards.
+- Tables.
+- Forms.
+- Charts.
+- Tooltips.
+- Modals.
+- Filters.
+- Notifications.
+
+Jangan menggunakan warna berbeda secara acak untuk KPI yang mempunyai arti sama.
+
+## 4.2 Typography
+
+Gunakan typography modern dan mudah dibaca.
+
+Prioritaskan:
+- Inter.
+- Geist.
+- IBM Plex Sans.
+- System font fallback.
+
+Hierarki:
+
+- Page title.
+- Section title.
+- Card title.
+- KPI number.
+- Chart title.
+- Axis label.
+- Tooltip.
+- Supporting description.
+
+Angka keuangan harus mudah dibaca dan dapat menggunakan tabular numerals.
+
+## 4.3 Dashboard Card
+
+Setiap card memiliki:
+- Title.
+- Subtitle atau context.
+- Main value jika relevan.
+- Unit.
+- Period.
+- Trend indicator.
+- Comparison indicator.
+- Chart.
+- Tooltip.
+- More detail action.
+- Last updated.
+- Optional drill-down.
+
+Card harus memiliki tinggi dan spacing konsisten.
+
+## 4.4 Responsive Layout
+
+Desktop:
+- 12-column grid.
+- Multi-column dashboard.
+- Flexible card width.
+- Side navigation.
+
+Tablet:
+- 6-column grid.
+- Adaptable card arrangement.
+
+Mobile:
+- 1–2 column layout.
+- Collapsible filters.
+- Horizontal chart scrolling jika diperlukan.
+- KPI cards yang tetap mudah dibaca.
+- Simplified navigation.
+
+Pastikan chart tidak terpotong dan tidak menyebabkan horizontal overflow yang tidak perlu.
+
+---
+
+# 5. GLOBAL DASHBOARD LAYOUT
+
+Buat struktur aplikasi:
+
+## TOP NAVIGATION
+
+Berisi:
+- Company/group selector.
+- Entity selector.
+- Reporting period.
+- Currency selector.
+- Global search.
+- Notification center.
+- User profile.
+- Theme switcher.
+
+## LEFT SIDEBAR
+
+Menu:
+
+1. Executive Overview.
+2. Cash Position.
+3. Cash Flow Analytics.
+4. Treasury Management.
+5. Budget & Performance.
+6. Working Capital.
+7. Financial Ratios.
+8. Financial Forecast.
+9. Scenario Analysis.
+10. Stress Testing.
+11. Macro Intelligence.
+12. Industry Intelligence.
+13. Commodity Exposure.
+14. Financial Sensitivity.
+15. Reports & Analytics.
+16. Settings.
+
+Menu harus mengikuti permission RBAC.
+
+## MAIN CONTENT
+
+Berisi:
+- Page title.
+- Breadcrumb.
+- Context information.
+- Global filters.
+- KPI cards.
+- Analytical charts.
+- Detail tables.
+- Insights.
+- Alerts.
+- Drill-down navigation.
+
+---
+
+# 6. EXECUTIVE OVERVIEW DASHBOARD
+
+Buat dashboard utama untuk CEO dan CFO.
+
+## 6.1 Executive KPI Cards
+
+Tampilkan:
+
+- Total Cash Position.
+- Available Cash.
+- Total Cash Inflow.
+- Total Cash Outflow.
+- Net Cash Flow.
+- Liquidity Ratio.
+- Working Capital.
+- Budget Utilization.
+- Forecast Closing Cash.
+- Total Debt.
+- Financial Risk Score.
+- Cash Runway.
+
+Setiap KPI:
+- Current value.
+- Previous period value.
+- Change amount.
+- Change percentage.
+- Trend.
+- Status.
+- Definition.
+- Calculation source.
+- Drill-down.
+
+## 6.2 Executive Charts
+
+Gunakan:
+
+1. Cash Position Trend — Area/Line Chart.
+2. Cash Inflow vs Outflow — Grouped Bar Chart.
+3. Actual vs Forecast — Line Chart.
+4. Budget vs Actual — Bullet/Bar Chart.
+5. Liquidity Composition — Donut Chart.
+6. Cash Flow Composition — Treemap.
+7. Debt Maturity — Timeline/Bar Chart.
+8. Working Capital Trend — Multi-series Line Chart.
+9. Financial Health — Radar Chart.
+10. Risk Distribution — Heatmap.
+11. Group Performance — Ranked Horizontal Bar.
+12. Financial Risk Indicators — KPI Cards.
+
+Tambahkan executive insights:
+- Significant cash movement.
+- Liquidity deterioration.
+- Budget deviation.
+- Forecast deviation.
+- Debt maturity alert.
+- Macro exposure.
+- Working capital warning.
+
+Insight harus berasal dari data dan calculation engine, bukan teks statis.
+
+---
+
+# 7. CASH POSITION DASHBOARD
+
+Buat halaman analisis posisi kas.
+
+KPI:
+- Total Cash.
+- Available Balance.
+- Restricted Cash.
+- Bank Account Count.
+- Cash by Currency.
+- Cash by Entity.
+
+Visualisasi:
+- Cash Position Trend — Area Chart.
+- Cash by Bank — Horizontal Bar.
+- Cash by Entity — Treemap.
+- Cash by Currency — Donut.
+- Cash Movement — Waterfall.
+- Bank Account Distribution — Bar.
+- Daily Cash Balance — Line.
+- Cash Concentration — Heatmap.
+
+Tambahkan:
+- Bank account table.
+- Currency exposure.
+- Entity breakdown.
+- Historical balance.
+- Opening and closing balance.
+
+Cash position harus konsisten dengan sumber bank account dan transaction records.
+
+---
+
+# 8. CASH FLOW ANALYTICS DASHBOARD
+
+KPI:
+- Total Inflow.
+- Total Outflow.
+- Net Cash Flow.
+- Operating Cash Flow.
+- Investing Cash Flow.
+- Financing Cash Flow.
+- Cash Conversion.
+- Forecast Cash Balance.
+
+Visualisasi:
+- Cash Inflow vs Outflow — Grouped Bar.
+- Net Cash Flow — Diverging Bar.
+- Cash Flow Trend — Area.
+- Cash Flow Composition — Sankey.
+- Cash Flow Bridge — Waterfall.
+- Monthly Cash Flow — Stacked Bar.
+- Daily Cash Movement — Line.
+- Direct vs Indirect Cash Flow — Comparison.
+- Actual vs Forecast — Multi-series Line.
+
+Tambahkan:
+- Cash flow transaction table.
+- Category analysis.
+- Entity breakdown.
+- Period comparison.
+- Drill-down to source transaction.
+
+Sankey hanya boleh digunakan jika sumber dan tujuan aliran kas dapat dipetakan dengan benar.
+
+---
+
+# 9. TREASURY DASHBOARD
+
+KPI:
+- Available Liquidity.
+- Minimum Cash Requirement.
+- Liquidity Surplus.
+- Liquidity Gap.
+- Debt Balance.
+- Upcoming Debt Maturity.
+- Bank Concentration.
+- Short-term Cash Forecast.
+
+Visualisasi:
+- Liquidity Trend — Area.
+- Liquidity Gap — Bar.
+- Debt Maturity Profile — Timeline.
+- Bank Exposure — Treemap.
+- Cash by Currency — Donut.
+- Daily Liquidity Forecast — Line.
+- Payment Calendar — Calendar Heatmap.
+- Debt Structure — Stacked Bar.
+- Cash Pooling Flow — Sankey.
+
+Tambahkan alert:
+- Cash below minimum.
+- Payment maturity.
+- Debt maturity.
+- Excess liquidity.
+- Funding requirement.
+
+---
+
+# 10. BUDGET & PERFORMANCE DASHBOARD
+
+KPI:
+- Total Approved Budget.
+- Actual Spending.
+- Remaining Budget.
+- Budget Utilization.
+- Favorable Variance.
+- Unfavorable Variance.
+
+Visualisasi:
+- Budget vs Actual — Bullet Chart.
+- Monthly Spending — Bar.
+- Budget Utilization — Gauge/Progress.
+- Department Performance — Horizontal Bar.
+- Cost Structure — Treemap.
+- Budget Variance Trend — Line.
+- Expense Distribution — Donut.
+- Budget Allocation — Sunburst jika hierarki tersedia.
+
+Tambahkan:
+- Department breakdown.
+- Company breakdown.
+- Cost center breakdown.
+- Account breakdown.
+- Budget version comparison.
+- Approval status.
+
+Gunakan warna konsisten:
+- Favorable.
+- Unfavorable.
+- Neutral.
+- Pending.
+
+Perhatikan bahwa interpretasi favorable/unfavorable berbeda antara revenue dan expense.
+
+---
+
+# 11. WORKING CAPITAL DASHBOARD
+
+KPI:
+- Net Working Capital.
+- DSO.
+- DPO.
+- DIO.
+- Cash Conversion Cycle.
+- Receivable Balance.
+- Payable Balance.
+- Inventory Value.
+
+Visualisasi:
+- Working Capital Trend — Multi-series Line.
+- DSO/DPO/DIO — Grouped Bar.
+- Cash Conversion Cycle — Trend.
+- AR Aging — Stacked Bar.
+- AP Aging — Stacked Bar.
+- Receivable Concentration — Treemap.
+- Payable Concentration — Treemap.
+- Inventory Composition — Donut.
+- Collection Trend — Line.
+- Payment Trend — Line.
+
+Tambahkan:
+- Customer aging table.
+- Supplier aging table.
+- Overdue exposure.
+- Collection efficiency.
+- Payment efficiency.
+
+---
+
+# 12. FINANCIAL RATIOS DASHBOARD
+
+Kelompokkan:
+
+### Liquidity
+- Current Ratio.
+- Quick Ratio.
+- Cash Ratio.
+
+### Solvency
+- Debt to Equity.
+- Debt Ratio.
+- Interest Coverage.
+- DSCR.
+
+### Profitability
+- Gross Margin.
+- Operating Margin.
+- Net Margin.
+- ROA.
+- ROE.
+
+### Efficiency
+- Asset Turnover.
+- Inventory Turnover.
+- Receivable Turnover.
+- Payable Turnover.
+
+Visualisasi:
+- Financial Health Radar.
+- Ratio Trend Line.
+- Liquidity Comparison Bar.
+- Profitability Trend.
+- Solvency Gauge.
+- Ratio Heatmap.
+- Peer Comparison jika data valid tersedia.
+
+Jangan mengarang benchmark industri.
+
+Tampilkan formula, definisi, dan sumber data setiap rasio.
+
+---
+
+# 13. FORECAST DASHBOARD
+
+KPI:
+- Forecast Closing Cash.
+- Expected Inflow.
+- Expected Outflow.
+- Forecast Net Cash Flow.
+- Forecast Accuracy.
+- Minimum Forecast Cash.
+- Liquidity Gap.
+
+Visualisasi:
+- Actual vs Forecast — Line.
+- Forecast Confidence Band — Area.
+- Daily Cash Projection — Line.
+- Weekly Cash Projection — Line.
+- Monthly Forecast — Bar.
+- Inflow/Outflow Projection — Stacked Bar.
+- Forecast Accuracy — Trend.
+- Forecast Deviation — Diverging Bar.
+
+Tambahkan:
+- Forecast horizon.
+- Forecast version.
+- Forecast method.
+- Assumption panel.
+- Historical comparison.
+- Data completeness.
+- Confidence and limitations.
+
+Jangan menampilkan confidence interval jika model tidak menghasilkan dasar statistik yang valid.
+
+---
+
+# 14. SCENARIO ANALYSIS DASHBOARD
+
+Skenario:
+- Base.
+- Optimistic.
+- Pessimistic.
+- Custom.
+- Management.
+- Stress.
+
+Visualisasi:
+- Scenario Comparison — Multi-series Line.
+- Scenario Cash Flow — Grouped Bar.
+- Scenario Closing Cash — Area.
+- Scenario Variance — Waterfall.
+- Scenario Assumptions — Editable Table.
+- Scenario Impact — Radar.
+- Scenario Risk — Heatmap.
+
+Tambahkan:
+- Create scenario.
+- Clone scenario.
+- Edit assumptions.
+- Recalculate.
+- Compare scenarios.
+- Save snapshot.
+- Export analysis.
+
+Semua hasil wajib berasal dari scenario engine.
+
+---
+
+# 15. STRESS TESTING DASHBOARD
+
+Tampilkan:
+- Baseline financial position.
+- Stress assumptions.
+- Financial impact.
+- Liquidity impact.
+- Cash runway.
+- Debt service impact.
+- Working capital impact.
+
+Visualisasi:
+- Stress Comparison — Grouped Bar.
+- Risk Severity — Heatmap.
+- Sensitivity Matrix — Heatmap.
+- Stress Waterfall — Waterfall.
+- Cash Runway — Line.
+- Combined Shock — Multi-series Line.
+- Risk Distribution — Treemap.
+
+Sediakan parameter adjustment dan recalculation secara interaktif.
+
+---
+
+# 16. MACRO INTELLIGENCE DASHBOARD
+
+KPI:
+- Macro Risk Score.
+- Exchange Rate Movement.
+- Interest Rate Movement.
+- Inflation.
+- Commodity Price Change.
+- Economic Indicator Trend.
+- Data Freshness.
+
+Visualisasi:
+- FX Trend — Line.
+- Interest Rate Trend — Line.
+- Inflation Trend — Line.
+- Commodity Price — Line.
+- Macro Indicator Comparison — Multi-series.
+- Macro Risk Distribution — Heatmap.
+- News Impact — Timeline.
+- Country Exposure — Map jika data geografis tersedia.
+- Impact Ranking — Horizontal Bar.
+
+Tambahkan:
+- Macro news feed.
+- Source information.
+- Publication date.
+- Observation date.
+- Last sync.
+- Data quality.
+- Impact explanation.
+
+Berikan pembeda visual antara actual macro data, market data, forecasts, dan AI interpretation.
+
+---
+
+# 17. INDUSTRY INTELLIGENCE DASHBOARD
+
+Dukung industri:
+- Manufacturing.
+- Trading.
+- Distribution.
+- Retail.
+- Construction.
+- Property.
+- Mining.
+- Plantation.
+- Agriculture.
+- Logistics.
+- Healthcare.
+- Hospitality.
+- Energy.
+- Services.
+
+Visualisasi menyesuaikan industri.
+
+Contoh:
+
+Manufacturing:
+- Raw material cost.
+- Production cost.
+- Inventory.
+- Working capital.
+- Commodity exposure.
+
+Trading:
+- Inventory turnover.
+- Supplier exposure.
+- Customer receivables.
+- Gross margin.
+
+Mining:
+- Commodity price.
+- Production volume.
+- Operating cost.
+- FX exposure.
+- Capital expenditure.
+
+Plantation:
+- Commodity price.
+- Production volume.
+- Weather-related exposure jika data tersedia.
+- Operating cost.
+
+Jangan menggunakan dashboard industri yang sama tanpa penyesuaian indikator.
+
+---
+
+# 18. COMMODITY EXPOSURE DASHBOARD
+
+KPI:
+- Total Commodity Exposure.
+- Net Exposure.
+- Purchase Exposure.
+- Sales Exposure.
+- Hedged Exposure.
+- Unhedged Exposure.
+
+Visualisasi:
+- Commodity Price Trend — Line.
+- Commodity Exposure — Treemap.
+- Purchase vs Sales — Diverging Bar.
+- Price Sensitivity — Line.
+- Exposure by Entity — Stacked Bar.
+- Commodity Correlation — Scatter/Heatmap.
+- Contract Maturity — Timeline.
+
+Gunakan satuan komoditas yang konsisten.
+
+---
+
+# 19. FINANCIAL SENSITIVITY DASHBOARD
+
+Kategori:
+- Foreign exchange.
+- Interest rate.
+- Commodity.
+- Inflation.
+- Revenue.
+- Operating cost.
+
+Visualisasi:
+- Sensitivity Matrix — Heatmap.
+- Tornado Chart.
+- Scenario Impact — Waterfall.
+- FX Exposure — Bar.
+- Interest Rate Shock — Line.
+- Commodity Shock — Line.
+- Profit Impact — Bar.
+- Cash Flow Impact — Area.
+
+Sediakan:
+- Baseline value.
+- Shock assumptions.
+- Sensitivity parameters.
+- Affected variables.
+- Estimated impact.
+- Calculation method.
+
+---
+
+# 20. ADVANCED CHART LIBRARY
+
+Bangun reusable chart component library.
+
+Minimal dukung:
+
+## Core Financial Charts
+- Line.
+- Area.
+- Stacked Area.
+- Bar.
+- Horizontal Bar.
+- Stacked Bar.
+- Grouped Bar.
+- Donut.
+- Pie.
+- Waterfall.
+- Gauge.
+- Bullet Chart.
+- Scatter.
+- Bubble.
+- Radar.
+- Heatmap.
+- Treemap.
+- Sankey.
+- Funnel.
+- Timeline.
+- Calendar Heatmap.
+
+## Advanced Analytical Charts
+- Candlestick jika tersedia data OHLC.
+- Box Plot jika tersedia distribusi data.
+- Histogram.
+- Density Plot.
+- Parallel Coordinates.
+- Sunburst.
+- Graph/Network.
+- Calendar Chart.
+- Range Chart.
+- Error Bar.
+- Choropleth Map jika tersedia data geografis.
+- Gantt untuk jadwal yang relevan.
+- Tornado Chart.
+- Marimekko jika memang mendukung analisis komposisi.
+
+Setiap chart harus memiliki konfigurasi yang reusable dan typed.
+
+Contoh struktur komponen:
+
+- FinancialLineChart.
+- FinancialAreaChart.
+- FinancialBarChart.
+- FinancialWaterfallChart.
+- FinancialDonutChart.
+- FinancialRadarChart.
+- FinancialHeatmap.
+- FinancialTreemap.
+- FinancialSankey.
+- FinancialGauge.
+- FinancialScatterChart.
+- FinancialTimeline.
+
+Gunakan satu design system untuk tooltip, legend, labels, axes, colors, dan interactions.
+
+---
+
+# 21. CHART INTERACTION REQUIREMENTS
+
+Semua chart yang relevan harus mendukung:
+
+- Hover tooltip.
+- Crosshair.
+- Legend toggle.
+- Data zoom.
+- Time range selection.
+- Click-to-drill-down.
+- Brush selection.
+- Series filtering.
+- Responsive resizing.
+- Export PNG/SVG jika didukung.
+- Accessible text summary.
+- Fullscreen mode jika diperlukan.
+
+Tooltip harus menampilkan:
+- Period.
+- Metric.
+- Value.
+- Currency.
+- Unit.
+- Comparison.
+- Source context.
+
+Jangan mengubah data hanya karena pengguna mengubah tampilan chart.
+
+Chart interaction harus terpisah dari transaksi keuangan.
+
+---
+
+# 22. FINANCIAL DATA VISUALIZATION RULES
+
+Ini merupakan aturan wajib.
+
+1. Semua angka harus berasal dari backend atau calculation engine.
+2. Jangan menggunakan mock data sebagai data produksi.
+3. Jangan membuat chart jika data tidak mencukupi.
+4. Tampilkan empty state jika belum ada data.
+5. Tampilkan loading state saat mengambil data.
+6. Tampilkan error state jika request gagal.
+7. Tampilkan last updated timestamp.
+8. Gunakan currency formatting yang konsisten.
+9. Gunakan timezone yang konsisten.
+10. Jangan mencampur mata uang tanpa konversi.
+11. Jangan membandingkan periode yang tidak sebanding.
+12. Jangan menggabungkan actual dan forecast tanpa penanda.
+13. Jangan menampilkan data estimasi sebagai aktual.
+14. Jangan menggunakan pie chart untuk terlalu banyak kategori.
+15. Jangan menggunakan 3D chart untuk analisis keuangan.
+16. Hindari dual-axis yang dapat menyesatkan.
+17. Hindari chart dekoratif tanpa tujuan analitis.
+18. Gunakan tabel untuk detail yang memerlukan presisi angka.
+19. Chart harus memiliki definisi dan sumber data.
+20. Setiap KPI harus mempunyai calculation lineage.
+
+---
+
+# 23. GLOBAL FILTER & CROSS-FILTER
+
+Bangun filter terpusat:
+
+- Corporate Group.
+- Organization.
+- Company.
+- Legal Entity.
+- Business Unit.
+- Branch.
+- Department.
+- Cost Center.
+- Account.
+- Currency.
+- Reporting Period.
+- Date Range.
+- Industry.
+- Scenario.
+- Actual/Forecast.
+
+Ketika filter berubah:
+- KPI berubah.
+- Chart berubah.
+- Table berubah.
+- Summary berubah.
+- Drill-down mengikuti filter.
+
+Cross-filtering antar-chart harus tersedia jika relevan.
+
+Filter harus memengaruhi query backend secara benar dan tetap menghormati RLS.
+
+---
+
+# 24. DASHBOARD PERSONALIZATION
+
+Buat kemampuan:
+
+- Reorder dashboard widgets.
+- Hide/show widgets.
+- Resize cards.
+- Save personal layout.
+- Save dashboard preset.
+- Favorite dashboards.
+- Create custom dashboard.
+- Role-based dashboard templates.
+
+Jika fitur personalization belum tersedia, bangun menggunakan mekanisme penyimpanan yang aman dan terisolasi per user/organization.
+
+Jangan membiarkan personalisasi mengubah hak akses data.
+
+---
+
+# 25. REPORTING & EXPORT
+
+Setiap dashboard harus mendukung laporan jika relevan:
+
+- PDF.
+- Excel.
+- CSV.
+- PNG.
+
+Laporan harus:
+- Memuat filter yang digunakan.
+- Memuat reporting period.
+- Memuat entity.
+- Memuat currency.
+- Memuat timestamp.
+- Memuat sumber data.
+- Memuat definisi KPI.
+- Memuat catatan keterbatasan data.
+
+Pastikan angka pada file export sama dengan angka dashboard pada filter yang sama.
+
+---
+
+# 26. PERFORMANCE OPTIMIZATION
+
+Pastikan:
+
+- Lazy loading.
+- Code splitting.
+- Dynamic chart imports jika diperlukan.
+- Query optimization.
+- Database indexing.
+- Pagination.
+- Server-side aggregation.
+- Caching dengan invalidation yang benar.
+- Avoid unnecessary re-render.
+- Debounced filter.
+- Efficient chart updates.
+- Virtualized tables jika dibutuhkan.
+
+Jangan mengirim seluruh transaksi mentah ke frontend jika agregasi dapat dilakukan di backend.
+
+Hindari render ulang seluruh dashboard saat hanya satu widget yang berubah.
+
+---
+
+# 27. ACCESSIBILITY & USABILITY
+
+Pastikan:
+- Contrast ratio memadai.
+- Keyboard navigation.
+- Screen reader labels.
+- Chart summaries.
+- Accessible tooltips.
+- Color is not the only indicator.
+- Responsive text.
+- Clear error messages.
+- Readable numbers.
+
+Jangan menggunakan warna merah/hijau sebagai satu-satunya pembeda status.
+
+---
+
+# 28. DASHBOARD QA & VALIDATION
+
+Sebelum menyatakan visual dashboard selesai, lakukan audit:
+
+## Visual Audit
+- Consistent spacing.
+- Consistent typography.
+- Consistent colors.
+- Consistent card sizes.
+- No overlapping charts.
+- No clipped labels.
+- No broken legends.
+- No unreadable tooltips.
+- No horizontal overflow.
+- No broken mobile layout.
+
+## Functional Audit
+- All navigation works.
+- All filters work.
+- All charts render.
+- All drill-down actions work.
+- All exports work.
+- All data refresh actions work.
+- All loading states work.
+- All error states work.
+
+## Data Audit
+- Chart value matches database.
+- KPI matches calculation engine.
+- Currency conversion is correct.
+- Date filters are correct.
+- Entity filters are correct.
+- Actual versus forecast is correct.
+- No duplicate aggregation.
+- No missing data silently interpreted as zero.
+
+## Performance Audit
+- Initial loading.
+- Chart rendering.
+- Filter response.
+- Large dataset behavior.
+- Concurrent requests.
+- Mobile performance.
+
+## Security Audit
+- RLS respected.
+- Unauthorized dashboard access blocked.
+- Export permissions enforced.
+- Sensitive data not exposed.
+- API authorization enforced.
+
+---
+
+# 29. FINAL ACCEPTANCE CRITERIA
+
+Dashboard hanya boleh dinyatakan selesai apabila:
+
+1. Semua halaman dashboard utama tersedia.
+2. Seluruh modul Phase 3 dan Phase 4 memiliki visualisasi sesuai kebutuhan.
+3. Apache ECharts atau library chart pilihan terintegrasi dengan benar.
+4. Semua chart menggunakan data backend yang valid.
+5. Semua KPI menggunakan calculation engine resmi.
+6. Global filter berfungsi.
+7. Drill-down berfungsi.
+8. Responsive desktop, tablet, dan mobile.
+9. Dark mode dan light mode berfungsi.
+10. Chart tooltip dan legend berfungsi.
+11. Export menghasilkan angka yang sesuai.
+12. Tidak ada chart dengan data dummy pada production.
+13. Tidak ada halaman dashboard yang broken.
+14. Tidak ada error kritis pada browser console.
+15. Tidak ada pelanggaran RLS.
+16. Visual audit berhasil.
+17. Functional audit berhasil.
+18. Data audit berhasil.
+19. Performance audit telah dijalankan.
+20. Dokumentasi dashboard diperbarui.
+
+---
+
+# 30. IMPLEMENTATION EXECUTION ORDER
+
+Laksanakan dalam urutan berikut:
+
+STEP 1 — Audit existing UI, pages, components, API, dan data sources.
+
+STEP 2 — Pelajari ketiga gambar referensi dan buat visual design specification.
+
+STEP 3 — Bangun global design system, theme, navigation, card system, dan grid layout.
+
+STEP 4 — Integrasikan chart engine Apache ECharts.
+
+STEP 5 — Bangun reusable chart component library.
+
+STEP 6 — Bangun Executive Overview Dashboard.
+
+STEP 7 — Bangun Cash Position, Cash Flow, dan Treasury Dashboard.
+
+STEP 8 — Bangun Budget, Working Capital, dan Financial Ratios Dashboard.
+
+STEP 9 — Bangun Forecast, Scenario, dan Stress Testing Dashboard.
+
+STEP 10 — Bangun Macro Intelligence dan Industry Intelligence Dashboard.
+
+STEP 11 — Bangun Commodity Exposure dan Financial Sensitivity Dashboard.
+
+STEP 12 — Integrasikan global filters, cross-filtering, drill-down, personalization, dan export.
+
+STEP 13 — Jalankan visual, functional, data, security, dan performance audit.
+
+STEP 14 — Perbaiki seluruh defect yang ditemukan.
+
+STEP 15 — Jalankan final audit dan berikan completion matrix.
+
+---
+
+# 31. FINAL REPORT
+
+Setelah pekerjaan selesai, buat laporan:
+
+| Dashboard | UI | Data Integration | Chart Interaction | Responsive | Testing | Status |
+|---|---|---|---|---|---|---|
+| Executive Overview | | | | | | |
+| Cash Position | | | | | | |
+| Cash Flow | | | | | | |
+| Treasury | | | | | | |
+| Budget & Performance | | | | | | |
+| Working Capital | | | | | | |
+| Financial Ratios | | | | | | |
+| Forecast | | | | | | |
+| Scenario Analysis | | | | | | |
+| Stress Testing | | | | | | |
+| Macro Intelligence | | | | | | |
+| Industry Intelligence | | | | | | |
+| Commodity Exposure | | | | | | |
+| Financial Sensitivity | | | | | | |
+
+Gunakan status:
+- COMPLETE.
+- PARTIAL.
+- UI ONLY.
+- BROKEN.
+- NOT AVAILABLE.
+- NEEDS VERIFICATION.
+
+Laporkan juga:
+- Chart library yang digunakan.
+- Reusable chart components.
+- Jumlah dashboard yang selesai.
+- Jumlah chart yang selesai.
+- Jumlah chart yang menggunakan data aktual.
+- Jumlah chart yang masih memerlukan integrasi.
+- Jumlah bug ditemukan.
+- Jumlah bug diselesaikan.
+- Hasil build.
+- Hasil testing.
+- Hasil visual audit.
+- Hasil security audit.
+- Remaining work.
+
+Jangan mengklaim sukses jika belum ada bukti.
+
+# FINAL COMMAND
+
+Bangun dashboard CTMS Enterprise dengan kualitas visual premium yang menggabungkan kekuatan Power BI, fleksibilitas Apache ECharts, dan referensi desain ketiga lampiran.
+
+Jadikan dashboard sebagai pusat visualisasi dan pengambilan keputusan keuangan perusahaan.
+
+Prioritaskan akurasi, keterbacaan, interaktivitas, konsistensi, dan performa.
+
+Jangan hanya membuat screenshot atau mockup.
+
+Implementasikan seluruh halaman, komponen, interaksi, integrasi data, serta pengujian pada aplikasi existing.
+
+**TARGET AKHIR: A PROFESSIONAL, INTERACTIVE, RESPONSIVE, DATA-DRIVEN ENTERPRISE FINANCIAL INTELLIGENCE DASHBOARD — POWER BI LEVEL VISUAL QUALITY, WITH AUDITABLE FINANCIAL DATA.**

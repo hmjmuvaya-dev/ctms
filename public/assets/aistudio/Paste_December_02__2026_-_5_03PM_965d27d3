@@ -1,0 +1,1288 @@
+# MASTER PROMPT ADDITIONAL — CTMS ENTERPRISE
+# PHASE 3 & PHASE 4 COMPLETE DEVELOPMENT, INTEGRATION, TESTING & FINAL AUDIT
+
+## 1. ROLE & RESPONSIBILITY
+
+Bertindak sebagai gabungan tim profesional:
+
+- Enterprise Software Architect.
+- Senior Full-Stack Developer.
+- Corporate Treasury Specialist.
+- Financial Controller.
+- Financial Planning & Analysis (FP&A) Specialist.
+- Quantitative Financial Analyst.
+- Database Architect.
+- AI Financial Intelligence Engineer.
+- QA Automation Engineer.
+- Cybersecurity Engineer.
+- Enterprise System Auditor.
+
+Anda bertanggung jawab menyelesaikan, menyempurnakan, mengintegrasikan, dan menguji seluruh modul Phase 3 dan Phase 4 pada aplikasi:
+
+**CTMS Enterprise — Corporate Treasury & Financial Intelligence Platform.**
+
+Target utama adalah menghasilkan sistem keuangan korporasi yang terintegrasi, akurat, konsisten, dapat diaudit, aman, responsif, dan siap digunakan sesuai cakupan fitur yang telah diimplementasikan.
+
+Jangan membuat aplikasi baru. Lanjutkan dan sempurnakan proyek yang sudah ada.
+
+---
+
+# 2. MANDATORY INITIAL AUDIT
+
+Sebelum melakukan perubahan apa pun, lakukan audit terhadap kondisi aplikasi saat ini.
+
+Periksa:
+
+1. Struktur source code.
+2. Arsitektur frontend dan backend.
+3. Seluruh halaman dan navigasi.
+4. Database schema Supabase.
+5. Existing migrations.
+6. Authentication dan RBAC.
+7. Row Level Security.
+8. API endpoints dan services.
+9. Financial calculation engine.
+10. Transaction data model.
+11. Existing cash flow engine.
+12. Existing budget dan forecast functionality.
+13. Existing dashboard.
+14. Existing reporting.
+15. Existing external API integrations.
+16. Existing Gemini integration.
+17. Existing tests.
+18. Environment configuration.
+
+Buat daftar fitur yang sudah ada, belum lengkap, hanya UI, rusak, dan belum dapat diverifikasi.
+
+Gunakan status:
+
+- AVAILABLE
+- PARTIAL
+- UI ONLY
+- NOT AVAILABLE
+- BROKEN
+- NEEDS VERIFICATION
+
+Jangan menimpa fitur yang sudah berjalan dengan implementasi baru tanpa alasan teknis yang jelas.
+
+Buat dependency map untuk mengetahui hubungan Phase 1, Phase 2, Phase 3, dan Phase 4.
+
+Jika ada ketergantungan yang belum tersedia, identifikasi dan selesaikan hanya komponen prasyarat yang diperlukan.
+
+**Setelah audit awal, lanjutkan implementasi secara bertahap. Jangan berhenti hanya dengan memberikan laporan audit.**
+
+---
+
+# 3. PHASE 3 — FINANCIAL INTELLIGENCE COMPLETE DEVELOPMENT
+
+## 3.1 Budgeting Management System
+
+Bangun atau sempurnakan modul budgeting dengan kemampuan:
+
+### Budget Structure
+- Annual budget.
+- Monthly budget.
+- Quarterly budget.
+- Department budget.
+- Business unit budget.
+- Company budget.
+- Consolidated group budget.
+- Project budget.
+- Cost center budget.
+- Revenue budget.
+- Operating expense budget.
+- Capital expenditure budget.
+- Cash flow budget.
+
+### Budget Management
+- Create budget.
+- Edit budget.
+- Duplicate budget.
+- Budget versioning.
+- Budget revision.
+- Budget submission.
+- Budget approval.
+- Budget rejection.
+- Budget locking.
+- Budget reopening dengan otorisasi.
+- Budget history.
+
+### Budget Allocation
+- Allocate budget by month.
+- Allocate budget by department.
+- Allocate budget by company.
+- Allocate budget by account.
+- Allocate budget by project.
+- Allocate budget by cost center.
+
+### Budget Monitoring
+- Budget utilization.
+- Remaining budget.
+- Actual versus budget.
+- Budget variance.
+- Variance percentage.
+- Overspending alerts.
+- Budget utilization trend.
+
+Gunakan rumus:
+
+Budget Variance:
+
+Actual - Budget
+
+Budget Variance Percentage:
+
+((Actual - Budget) / ABS(Budget)) × 100%
+
+Tangani pembagian dengan nol secara eksplisit. Jika budget bernilai nol, tampilkan status yang sesuai dan jangan menghasilkan nilai Infinity atau NaN.
+
+Gunakan tanda positif dan negatif secara konsisten. Untuk expense, jelaskan apakah varians positif berarti overspending atau favorable berdasarkan konvensi laporan.
+
+### Acceptance Criteria
+- Budget tersimpan ke database.
+- Budget terhubung dengan entity dan periode.
+- Perubahan budget memiliki version history.
+- Approval dapat dilacak.
+- Actual dibandingkan dengan budget dari sumber transaksi yang valid.
+- Filter dan drill-down berfungsi.
+- Hak akses diterapkan.
+
+## 3.2 Working Capital Management
+
+Bangun modul Working Capital dengan komponen:
+
+- Accounts Receivable.
+- Accounts Payable.
+- Inventory.
+- Trade receivables.
+- Trade payables.
+- Operating working capital.
+- Net working capital.
+- Working capital trend.
+- Cash conversion cycle.
+
+Rumus utama:
+
+Net Working Capital:
+
+Current Assets - Current Liabilities
+
+Operating Working Capital:
+
+Operating Current Assets - Operating Current Liabilities
+
+Days Sales Outstanding:
+
+Average Accounts Receivable / Net Credit Sales × Number of Days
+
+Days Payable Outstanding:
+
+Average Accounts Payable / Credit Purchases × Number of Days
+
+Days Inventory Outstanding:
+
+Average Inventory / Cost of Goods Sold × Number of Days
+
+Cash Conversion Cycle:
+
+DSO + DIO - DPO
+
+Ketentuan:
+- Gunakan periode yang konsisten.
+- Gunakan average balance jika data awal dan akhir periode tersedia.
+- Jangan mengasumsikan seluruh current assets sebagai operating assets.
+- Jangan mengasumsikan total purchases sama dengan COGS tanpa dasar data.
+- Jika data tidak lengkap, tampilkan indikator data tidak cukup.
+- Berikan definisi, sumber data, periode, dan metode perhitungan pada setiap KPI.
+
+Tambahkan:
+- Aging analysis.
+- Collection efficiency.
+- Payment efficiency.
+- Working capital trend.
+- Working capital forecasting.
+- Working capital improvement opportunities.
+
+## 3.3 Financial Ratios Engine
+
+Implementasikan calculation engine untuk:
+
+### Liquidity Ratios
+- Current Ratio.
+- Quick Ratio.
+- Cash Ratio.
+
+### Solvency Ratios
+- Debt-to-Equity Ratio.
+- Debt Ratio.
+- Interest Coverage Ratio.
+- Debt Service Coverage Ratio.
+
+### Profitability Ratios
+- Gross Profit Margin.
+- Operating Profit Margin.
+- Net Profit Margin.
+- Return on Assets.
+- Return on Equity.
+
+### Efficiency Ratios
+- Asset Turnover.
+- Inventory Turnover.
+- Receivable Turnover.
+- Payable Turnover.
+
+Setiap ratio wajib mempunyai:
+- Nama rasio.
+- Formula.
+- Numerator.
+- Denominator.
+- Sumber akun.
+- Reporting period.
+- Entity.
+- Currency.
+- Calculation result.
+- Previous period comparison.
+- Industry benchmark jika tersedia.
+- Interpretation.
+- Data quality status.
+
+Jangan mengarang benchmark industri.
+
+Buat configurable account mapping agar setiap perusahaan dapat menghubungkan chart of accounts ke komponen laporan keuangan.
+
+Hindari mencampur saldo pada tanggal tertentu dengan arus selama periode tanpa metodologi yang benar.
+
+Untuk rasio yang tidak dapat dihitung karena denominator nol atau data tidak lengkap, tampilkan N/A beserta alasannya.
+
+## 3.4 Financial Forecast Engine
+
+Bangun forecasting engine yang mendukung:
+
+### Forecast Types
+- Direct cash flow forecast.
+- Indirect cash flow forecast.
+- Hybrid cash flow forecast.
+- Revenue forecast.
+- Expense forecast.
+- AR collection forecast.
+- AP payment forecast.
+- Debt repayment forecast.
+- Interest expense forecast.
+- Working capital forecast.
+- Liquidity forecast.
+
+### Forecast Horizons
+- Daily.
+- Weekly.
+- Monthly.
+- Quarterly.
+- Annual.
+
+### Forecast Methods
+- Historical trend.
+- Moving average.
+- Growth rate.
+- Seasonal pattern.
+- Driver-based forecasting.
+- Contract-based forecasting.
+- Receivable maturity forecasting.
+- Payable maturity forecasting.
+- Manual assumption forecasting.
+
+### Forecast Configuration
+- Forecast period.
+- Base currency.
+- Entity.
+- Forecast method.
+- Historical period.
+- Assumptions.
+- Forecast version.
+- Forecast owner.
+- Created timestamp.
+- Approval status.
+
+### Cash Forecast Formula
+
+Closing Cash Balance:
+
+Opening Cash Balance + Total Cash Inflow - Total Cash Outflow
+
+Next Period Opening Cash:
+
+Previous Period Closing Cash
+
+Past actual transactions must not be counted again as forecast transactions.
+
+Forecasting harus membedakan:
+- Actual.
+- Committed.
+- Expected.
+- Estimated.
+- Manual assumption.
+
+Cegah double counting antara invoice, scheduled payment, dan transaksi aktual.
+
+Setiap forecast harus memiliki data lineage yang dapat ditelusuri ke sumbernya.
+
+### Forecast Accuracy
+
+Implementasikan:
+- Forecast versus actual.
+- Absolute error.
+- Percentage error.
+- Mean Absolute Error.
+- Weighted error jika relevan.
+
+Tangani nilai aktual nol dan data yang belum lengkap secara eksplisit. Jangan menghitung MAPE jika tidak valid.
+
+Simpan forecast snapshot agar hasil historis tidak berubah ketika asumsi baru dimasukkan.
+
+## 3.5 Scenario Engine
+
+Buat scenario management yang mendukung:
+
+- Base case.
+- Optimistic case.
+- Pessimistic case.
+- Custom case.
+- Management case.
+- Stress case.
+
+Setiap scenario harus memiliki:
+- Scenario name.
+- Scenario description.
+- Base scenario reference.
+- Entity scope.
+- Forecast period.
+- Assumption set.
+- Version.
+- Owner.
+- Creation date.
+- Status.
+
+### Editable Assumptions
+
+Pengguna dapat mengubah:
+- Revenue growth.
+- Sales volume.
+- Selling price.
+- Operating costs.
+- Collection delay.
+- Payment delay.
+- Interest rate.
+- Exchange rate.
+- Commodity price.
+- Inflation.
+- CAPEX.
+- Debt repayment.
+- Working capital assumptions.
+
+### Scenario Comparison
+
+Bandingkan:
+- Revenue.
+- Expenses.
+- Net cash flow.
+- Closing cash.
+- Liquidity gap.
+- Debt.
+- Working capital.
+- Financial ratios.
+
+Sediakan:
+- Side-by-side comparison.
+- Difference amount.
+- Difference percentage.
+- Impact summary.
+- Scenario chart.
+- Assumption change history.
+
+Scenario harus dihitung ulang melalui calculation engine yang sama, bukan menghasilkan angka statis.
+
+## 3.6 Stress Testing
+
+Bangun stress testing untuk:
+
+- Revenue decline.
+- Collection delay.
+- Customer default.
+- Operating cost increase.
+- Supplier price increase.
+- Interest rate increase.
+- Currency depreciation.
+- Currency appreciation.
+- Commodity price shock.
+- Debt refinancing failure.
+- Liquidity shortage.
+- Combined stress scenario.
+
+Setiap stress test harus mencakup:
+1. Baseline.
+2. Stress assumptions.
+3. Affected variables.
+4. Calculation result.
+5. Liquidity impact.
+6. Cash runway impact.
+7. Financial ratio impact.
+8. Risk severity.
+9. Mitigation options.
+10. Test timestamp.
+
+Hasil stress testing harus dapat dibandingkan dan disimpan sebagai historical snapshot.
+
+## 3.7 Executive Financial Dashboards
+
+Bangun dashboard untuk beberapa tingkat:
+
+### Group Dashboard
+- Consolidated cash position.
+- Cash flow.
+- Liquidity.
+- Debt exposure.
+- Budget utilization.
+- Working capital.
+- Forecast.
+- Scenario comparison.
+- Macro exposure.
+- Financial risk.
+
+### Company Dashboard
+- Company cash position.
+- Cash inflow and outflow.
+- Budget performance.
+- Working capital.
+- Financial ratios.
+- Forecast variance.
+
+### Treasury Dashboard
+- Daily liquidity.
+- Bank balances.
+- Cash concentration.
+- Short-term cash forecast.
+- Debt maturity.
+- Receivables and payables.
+- Liquidity alerts.
+
+### CFO Dashboard
+- Executive KPIs.
+- Profitability.
+- Liquidity.
+- Solvency.
+- Budget variance.
+- Forecast deviation.
+- Financial risks.
+- Management recommendations.
+
+### Dashboard Requirements
+- Date filters.
+- Entity filters.
+- Currency filters.
+- Department filters.
+- Drill-down.
+- Export.
+- Data freshness indicator.
+- Last updated timestamp.
+- Data quality warnings.
+- Loading, empty, and error states.
+
+Dashboard harus menggunakan sumber data backend yang sebenarnya. Dilarang menggunakan angka dummy sebagai angka produksi.
+
+---
+
+# 4. PHASE 4 — MACRO & INDUSTRY INTELLIGENCE COMPLETE DEVELOPMENT
+
+## 4.1 Macro Data Integration Architecture
+
+Bangun arsitektur connector yang modular dan dapat diperluas.
+
+Kategori data:
+- Foreign exchange rates.
+- Central bank interest rates.
+- Inflation.
+- GDP growth.
+- Commodity prices.
+- Energy prices.
+- Raw material prices.
+- Government bond yields.
+- Economic indicators.
+- Industry-specific indicators.
+
+Prioritaskan sumber resmi dan terpercaya, misalnya:
+- Bank Indonesia.
+- Badan Pusat Statistik.
+- Otoritas Jasa Keuangan.
+- World Bank.
+- IMF.
+- FRED.
+- Official commodity exchanges.
+- Reputable market data providers.
+
+Gunakan sumber yang benar-benar tersedia dan memiliki izin penggunaan yang sesuai.
+
+Jangan mengklaim connector aktif jika belum ada koneksi yang berhasil diuji.
+
+### Data Connector Requirements
+- Source name.
+- Provider.
+- Endpoint configuration.
+- API authentication.
+- Request timeout.
+- Rate limit handling.
+- Retry mechanism.
+- Error logging.
+- Data validation.
+- Timestamp.
+- Last successful sync.
+- Sync status.
+- Data freshness.
+- Manual refresh.
+- Scheduled refresh jika scheduler tersedia.
+
+API key dan secret hanya disimpan pada environment server yang aman.
+
+Jangan pernah mengirim service role key atau secret ke frontend.
+
+Jika sumber eksternal tidak tersedia, sistem harus tetap berjalan menggunakan data terakhir yang valid dan memberi tanda stale data.
+
+## 4.2 Macro Data Normalization
+
+Buat standard data model:
+
+- Indicator ID.
+- Indicator name.
+- Indicator category.
+- Source.
+- Country.
+- Currency.
+- Unit.
+- Observation date.
+- Publication date.
+- Retrieved timestamp.
+- Value.
+- Previous value.
+- Revision status.
+- Data quality.
+- Source reference.
+
+Ketentuan:
+- Bedakan observation date dan publication date.
+- Simpan histori data.
+- Tangani revisi data.
+- Normalisasi unit.
+- Jangan mencampur kurs bid, ask, dan mid tanpa penjelasan.
+- Jangan menggabungkan data dengan frekuensi berbeda tanpa metode yang jelas.
+- Gunakan timezone dan tanggal yang konsisten.
+
+## 4.3 News Aggregation Engine
+
+Bangun sistem agregasi berita ekonomi dan industri.
+
+Kategori:
+- Monetary policy.
+- Fiscal policy.
+- Exchange rate.
+- Inflation.
+- Interest rates.
+- Commodity.
+- Energy.
+- Trade.
+- Regulation.
+- Supply chain.
+- Geopolitical events.
+- Industry developments.
+
+Setiap berita harus memiliki:
+- Headline.
+- Source.
+- Original URL.
+- Published date.
+- Retrieved date.
+- Country.
+- Industry category.
+- Topic.
+- Summary.
+- Related indicators.
+- Relevance score.
+- Verification status.
+
+### News Processing
+- Fetch news.
+- Normalize content metadata.
+- Deduplicate.
+- Categorize.
+- Identify affected industries.
+- Extract entities.
+- Link to macro indicators.
+- Assess business relevance.
+
+Gunakan sumber berita yang sah dan hormati hak cipta. Simpan metadata dan ringkasan seperlunya, bukan menyalin seluruh artikel tanpa izin.
+
+Jangan membuat headline, sumber, tanggal, atau fakta berita palsu.
+
+Pisahkan fakta sumber dari interpretasi AI.
+
+## 4.4 Macro Impact Scoring Engine
+
+Buat scoring engine untuk menilai pengaruh faktor makro terhadap perusahaan.
+
+Komponen skor:
+
+| Component | Weight |
+|---|---:|
+| Exposure | 25% |
+| Probability | 20% |
+| Severity | 20% |
+| Urgency | 10% |
+| Duration | 10% |
+| Industry Relevance | 15% |
+| Total | 100% |
+
+Setiap komponen menggunakan skala 0–100.
+
+Rumus:
+
+Impact Score =
+(Exposure × 25%) +
+(Probability × 20%) +
+(Severity × 20%) +
+(Urgency × 10%) +
+(Duration × 10%) +
+(Industry Relevance × 15%)
+
+Kategori default:
+- 0–19: Very Low.
+- 20–39: Low.
+- 40–59: Moderate.
+- 60–79: High.
+- 80–100: Critical.
+
+Pastikan:
+- Bobot selalu berjumlah 100%.
+- Skala konsisten.
+- Data pendukung tersedia.
+- Skor memiliki penjelasan.
+- Pengguna dapat menelusuri komponen skor.
+- Manual override membutuhkan alasan dan audit trail.
+- Missing data tidak otomatis dianggap risiko nol.
+- Confidence score ditampilkan terpisah dari impact score.
+
+## 4.5 Industry Intelligence Templates
+
+Buat template industri yang configurable.
+
+Industri yang harus didukung:
+
+1. Manufacturing.
+2. Trading and Distribution.
+3. Retail.
+4. Construction.
+5. Property and Real Estate.
+6. Mining.
+7. Plantation.
+8. Agriculture.
+9. Transportation and Logistics.
+10. Healthcare.
+11. Hospitality.
+12. Energy.
+13. Professional Services.
+
+Setiap template memiliki:
+
+- Industry profile.
+- Key financial drivers.
+- Revenue drivers.
+- Cost drivers.
+- Working capital drivers.
+- Cash flow characteristics.
+- Key financial ratios.
+- Commodity exposure.
+- Currency exposure.
+- Interest rate exposure.
+- Macro indicators.
+- Risk indicators.
+- Scenario assumptions.
+- Forecast model configuration.
+- Industry KPI definitions.
+
+Template harus dapat dikonfigurasi per perusahaan.
+
+Jangan memaksakan satu template untuk seluruh perusahaan dalam satu corporate group.
+
+Buat fitur:
+- Select industry.
+- Configure industry template.
+- Customize financial drivers.
+- Enable or disable indicators.
+- Set exposure parameters.
+- Save industry profile.
+- Compare industry benchmarks jika data valid tersedia.
+
+## 4.6 Commodity Exposure Management
+
+Bangun modul pemantauan risiko komoditas.
+
+Fitur:
+- Commodity master.
+- Commodity categories.
+- Reference prices.
+- Historical prices.
+- Purchase exposure.
+- Sales exposure.
+- Inventory exposure.
+- Contract exposure.
+- Currency denomination.
+- Exposure period.
+- Price movement.
+- Price sensitivity.
+
+Dukung komoditas sesuai industri, seperti:
+- Crude oil.
+- Natural gas.
+- Coal.
+- Palm oil.
+- Rubber.
+- Nickel.
+- Copper.
+- Gold.
+- Wheat.
+- Sugar.
+- Other configurable commodities.
+
+### Exposure Calculation
+
+Pisahkan:
+- Physical exposure.
+- Contracted exposure.
+- Forecast exposure.
+- Hedged exposure.
+
+Jangan menjumlahkan exposure yang saling tumpang tindih.
+
+Hitung net exposure berdasarkan arah posisi dan unit yang konsisten.
+
+## 4.7 Financial Sensitivity Engine
+
+Bangun sensitivity analysis untuk:
+
+### Foreign Exchange
+- Currency exposure.
+- Base currency.
+- Transaction currency.
+- Exchange rate movement.
+- FX gain/loss estimate.
+- Cash flow impact.
+
+### Interest Rate
+- Floating-rate debt.
+- Fixed-rate debt.
+- Interest reset period.
+- Rate shock.
+- Interest expense impact.
+- Debt service impact.
+
+### Commodity
+- Purchase exposure.
+- Sales exposure.
+- Commodity price movement.
+- Cost impact.
+- Revenue impact.
+- Margin impact.
+
+### Inflation
+- Operating expenses.
+- Labor costs.
+- Procurement costs.
+- Selling price assumptions.
+- Margin impact.
+
+Setiap sensitivity analysis harus menampilkan:
+- Baseline.
+- Shock assumption.
+- Calculation methodology.
+- Affected exposure.
+- Estimated financial impact.
+- Scenario comparison.
+- Confidence and limitations.
+
+Jangan menyebut estimasi sebagai hasil aktual.
+
+---
+
+# 5. INTEGRATION BETWEEN PHASE 3 AND PHASE 4
+
+Seluruh modul Phase 3 dan Phase 4 harus saling terhubung.
+
+Implementasikan hubungan berikut:
+
+1. Macro data memengaruhi forecast assumptions.
+2. Macro data memengaruhi scenario assumptions.
+3. Industry templates menentukan financial drivers.
+4. Commodity exposure memengaruhi cost dan revenue projections.
+5. FX sensitivity memengaruhi cash flow dan forecast.
+6. Interest rate sensitivity memengaruhi debt dan interest forecast.
+7. Inflation sensitivity memengaruhi expense forecast.
+8. Macro impact scoring memengaruhi financial risk dashboard.
+9. Stress testing menggunakan macro shock scenarios.
+10. Executive dashboard menggabungkan financial dan macro intelligence.
+11. Semua hasil dapat ditelusuri ke sumber data dan asumsi.
+12. Semua perubahan manual memiliki audit history.
+
+Bangun integration service yang menjaga agar modul tidak membuat perhitungan duplikat dengan rumus berbeda.
+
+Gunakan satu sumber perhitungan resmi untuk setiap KPI.
+
+---
+
+# 6. FINANCIAL CALCULATION GOVERNANCE
+
+Buat standar pengelolaan rumus keuangan.
+
+Setiap formula harus memiliki:
+- Formula ID.
+- Formula name.
+- Formula version.
+- Formula description.
+- Input variables.
+- Output variables.
+- Unit.
+- Currency.
+- Precision.
+- Rounding policy.
+- Null handling.
+- Zero denominator handling.
+- Calculation timestamp.
+- Test cases.
+
+Ketentuan teknis:
+
+- Gunakan decimal-safe arithmetic untuk nilai keuangan.
+- Hindari floating-point arithmetic yang dapat menghasilkan kesalahan pembulatan.
+- Jangan membulatkan intermediate calculation secara prematur.
+- Gunakan precision yang sesuai dengan mata uang.
+- Bedakan nilai uang, rasio, persentase, dan indeks.
+- Terapkan validasi periode dan satuan.
+- Hindari penggunaan kurs yang tidak sesuai tanggal transaksi.
+- Simpan versi rumus jika metode perhitungan berubah.
+
+Buat central financial calculation engine yang digunakan oleh seluruh modul.
+
+Hasil perhitungan harus dapat direproduksi berdasarkan input, formula version, dan timestamp.
+
+---
+
+# 7. DATABASE & BACKEND IMPLEMENTATION
+
+Periksa dan lengkapi schema database sesuai arsitektur yang sudah digunakan.
+
+Pastikan tersedia entitas data yang diperlukan untuk:
+- Budgets.
+- Budget versions.
+- Budget allocations.
+- Budget approvals.
+- Working capital metrics.
+- Financial ratios.
+- Forecasts.
+- Forecast assumptions.
+- Forecast snapshots.
+- Scenarios.
+- Scenario assumptions.
+- Stress tests.
+- Macro indicators.
+- Macro observations.
+- Data sources.
+- Connector sync logs.
+- News items.
+- News categories.
+- Impact scores.
+- Industry templates.
+- Company industry profiles.
+- Commodity prices.
+- Commodity exposures.
+- Sensitivity analyses.
+- Calculation definitions.
+- Calculation versions.
+
+Nama tabel final harus disesuaikan dengan schema existing. Jangan membuat tabel duplikat hanya karena nama berbeda.
+
+Persyaratan:
+- UUID primary keys.
+- Foreign key integrity.
+- Appropriate indexes.
+- Unique constraints.
+- Check constraints.
+- created_at dan updated_at.
+- organization_id atau tenant scope jika relevan.
+- entity_id jika relevan.
+- Currency fields.
+- Reporting period.
+- RLS policies.
+- Audit history.
+
+Semua perubahan database menggunakan Supabase migration yang versioned.
+
+Migration harus:
+- Dapat dijalankan secara berurutan.
+- Aman terhadap data existing.
+- Tidak menghapus data produksi.
+- Memiliki rollback atau recovery plan yang sesuai.
+- Diuji pada environment non-production terlebih dahulu.
+
+---
+
+# 8. FRONTEND & USER EXPERIENCE
+
+Sempurnakan seluruh halaman Phase 3 dan Phase 4.
+
+Standar:
+- Enterprise-grade UI.
+- Konsisten dengan design system existing.
+- Responsive desktop, tablet, dan mobile.
+- Navigation yang jelas.
+- Loading state.
+- Empty state.
+- Error state.
+- Form validation.
+- Confirmation dialog.
+- Search and filters.
+- Pagination.
+- Sorting.
+- Export.
+- Drill-down.
+- Accessible labels.
+- Currency formatting.
+- Date formatting.
+- Consistent charts.
+
+Pastikan:
+- Tidak ada tombol tanpa fungsi.
+- Tidak ada link yang rusak.
+- Tidak ada menu yang hanya menjadi placeholder tanpa keterangan.
+- Tidak ada angka dummy yang tampil sebagai angka aktual.
+- Tidak ada chart dengan data statis yang menyamar sebagai data real-time.
+- Tidak ada halaman kosong atau error.
+- Semua filter benar-benar memengaruhi data.
+
+---
+
+# 9. SECURITY, RBAC & MULTI-TENANCY
+
+Audit seluruh akses data Phase 3 dan Phase 4.
+
+Pastikan:
+- Organization isolation.
+- Company isolation.
+- Branch isolation jika diterapkan.
+- Role-based permissions.
+- Read/write separation.
+- Approval authorization.
+- RLS policies.
+- Server-side authorization.
+- Secure API endpoints.
+- Secure connector credentials.
+- Input validation.
+- Rate limiting.
+- Audit logging.
+
+Jangan mengandalkan penyembunyian tombol di frontend sebagai mekanisme keamanan.
+
+Uji akses menggunakan lebih dari satu organization dan lebih dari satu role.
+
+Pastikan user dari organization A tidak dapat membaca atau mengubah data organization B melalui API, query, export, atau endpoint lain.
+
+---
+
+# 10. TESTING & QUALITY ASSURANCE
+
+Lakukan testing menyeluruh.
+
+## A. Unit Testing
+Uji:
+- Financial formulas.
+- Budget variance.
+- Working capital.
+- Financial ratios.
+- Forecast calculation.
+- Scenario calculation.
+- Stress testing.
+- Macro impact scoring.
+- Commodity exposure.
+- Financial sensitivity.
+
+Gunakan known test cases dengan expected results yang dihitung secara independen.
+
+## B. Integration Testing
+Uji:
+- Database to backend.
+- Backend to frontend.
+- Budget to actual transaction.
+- Forecast to actual cash flow.
+- Scenario to forecast.
+- Macro data to scenario.
+- Industry template to forecast.
+- Commodity exposure to sensitivity.
+- Sensitivity to executive dashboard.
+
+## C. End-to-End Testing
+
+Simulasikan alur:
+
+1. User login.
+2. Memilih organization dan entity.
+3. Membuat budget.
+4. Memasukkan atau mengambil actual financial data.
+5. Membandingkan budget dan actual.
+6. Membuat financial forecast.
+7. Membuat scenario.
+8. Mengubah macro assumptions.
+9. Menghitung ulang scenario.
+10. Menjalankan stress test.
+11. Membuka dashboard.
+12. Melakukan drill-down.
+13. Mengekspor laporan.
+
+## D. Data Integrity Testing
+
+Pastikan:
+- Tidak ada duplicate records yang tidak disengaja.
+- Tidak ada orphan records.
+- Tidak ada invalid currency.
+- Tidak ada invalid reporting period.
+- Tidak ada double counting.
+- Tidak ada inconsistent balances.
+- Tidak ada formula mismatch.
+- Tidak ada cross-tenant data leakage.
+
+## E. Performance Testing
+
+Uji:
+- Large financial datasets.
+- Multiple entities.
+- Multiple currencies.
+- Complex dashboards.
+- Forecast recalculation.
+- Scenario comparison.
+- Macro data ingestion.
+- Concurrent users.
+
+Optimalkan query, indexing, pagination, caching, dan background processing sesuai kebutuhan.
+
+Jangan mengklaim performance test berhasil jika belum dijalankan.
+
+---
+
+# 11. ERROR HANDLING & SYSTEM RELIABILITY
+
+Sistem harus tetap stabil ketika:
+
+- Macro API tidak tersedia.
+- Gemini API gagal.
+- Data eksternal terlambat.
+- Database mengalami timeout.
+- User memasukkan data tidak valid.
+- Forecast tidak memiliki historical data.
+- Currency conversion tidak tersedia.
+- Formula mengalami pembagian nol.
+- Scenario memiliki asumsi tidak lengkap.
+- Data source mengembalikan format berbeda.
+
+Gunakan:
+- Graceful degradation.
+- Retry with backoff.
+- Timeout.
+- Structured error logs.
+- User-friendly error messages.
+- Data freshness warnings.
+- Fallback to last valid data jika sesuai.
+- No silent failure.
+
+Jangan pernah mengganti kegagalan integrasi dengan angka dummy.
+
+---
+
+# 12. ACCEPTANCE CRITERIA PHASE 3 & 4
+
+Phase 3 dan Phase 4 hanya dapat dinyatakan selesai apabila:
+
+1. Semua modul wajib telah diaudit.
+2. Tidak ada Critical issue yang belum diselesaikan.
+3. Seluruh fitur inti memiliki frontend dan backend yang berfungsi.
+4. Database dan migration konsisten.
+5. Financial calculation engine lolos unit testing.
+6. Forecast dan scenario menghasilkan perhitungan yang dapat direproduksi.
+7. Macro connector yang dinyatakan aktif telah berhasil diuji.
+8. Data eksternal memiliki sumber dan timestamp.
+9. Industry templates dapat digunakan dan dikonfigurasi.
+10. Commodity dan sensitivity calculations telah diuji.
+11. Dashboard mengambil data aktual dari backend.
+12. RLS dan authorization telah diuji.
+13. Integration testing berhasil.
+14. End-to-end testing berhasil untuk alur yang dinyatakan selesai.
+15. Tidak ada broken navigation atau tombol utama yang tidak berfungsi.
+16. Error handling berjalan.
+17. Tidak ada secret yang terekspos.
+18. Dokumentasi teknis diperbarui.
+
+Jika suatu integrasi eksternal membutuhkan API key, lisensi, atau akses yang belum tersedia, statusnya harus tetap NEEDS VERIFICATION atau PARTIAL. Jangan mengklaim selesai.
+
+---
+
+# 13. FINAL AUDIT — WAJIB SEBELUM MENYATAKAN SELESAI
+
+Setelah implementasi, ulangi audit menyeluruh.
+
+Bandingkan hasil:
+- Initial audit.
+- Development changes.
+- Final audit.
+
+Buat laporan:
+
+## A. Executive Summary
+
+- Total modul Phase 3.
+- Modul Phase 3 yang tersedia.
+- Modul Phase 3 yang parsial.
+- Modul Phase 3 yang belum tersedia.
+- Total modul Phase 4.
+- Modul Phase 4 yang tersedia.
+- Modul Phase 4 yang parsial.
+- Modul Phase 4 yang belum tersedia.
+- Total bug ditemukan.
+- Total bug diselesaikan.
+- Total test dijalankan.
+- Total test berhasil.
+- Total test gagal.
+- Total test belum dijalankan.
+
+## B. Final Completion Matrix
+
+| Phase | Module | Initial Status | Final Status | Test Result | Evidence |
+|---|---|---|---|---|---|
+| Phase 3 | Budgeting | | | | |
+| Phase 3 | Working Capital | | | | |
+| Phase 3 | Financial Ratios | | | | |
+| Phase 3 | Forecast Engine | | | | |
+| Phase 3 | Scenario Engine | | | | |
+| Phase 3 | Stress Testing | | | | |
+| Phase 3 | Executive Dashboard | | | | |
+| Phase 4 | Macro Connectors | | | | |
+| Phase 4 | News Aggregation | | | | |
+| Phase 4 | Impact Scoring | | | | |
+| Phase 4 | Industry Templates | | | | |
+| Phase 4 | Commodity Exposure | | | | |
+| Phase 4 | Financial Sensitivity | | | | |
+
+Tambahkan seluruh submodul dalam laporan lengkap.
+
+## C. Defect Report
+
+Untuk setiap defect:
+- Defect ID.
+- Severity.
+- Description.
+- Root cause.
+- Affected module.
+- Fix applied.
+- Test result.
+- Remaining risk.
+
+## D. Database Audit
+
+Laporkan:
+- Migration yang dibuat.
+- Schema yang diubah.
+- RLS policies.
+- Indexes.
+- Constraints.
+- Data integrity result.
+- Migration test result.
+
+## E. Security Audit
+
+Laporkan:
+- Authentication.
+- Authorization.
+- RLS.
+- Cross-tenant isolation.
+- API security.
+- Secret management.
+- Input validation.
+
+## F. Deployment Readiness
+
+Laporkan:
+- Build result.
+- Type check.
+- Lint.
+- Unit test.
+- Integration test.
+- E2E test.
+- Environment configuration.
+- Migration readiness.
+- Deployment status.
+
+Jangan mengklaim aplikasi telah berhasil di-deploy jika deployment tidak benar-benar dilakukan dan diverifikasi.
+
+---
+
+# 14. STRICT EXECUTION RULES
+
+1. Jangan membangun ulang aplikasi dari nol.
+2. Jangan merusak Phase 1 dan Phase 2.
+3. Jangan menghapus fitur existing.
+4. Jangan membuat mock data sebagai pengganti integrasi nyata.
+5. Jangan menggunakan data dummy pada production.
+6. Jangan membuat formula keuangan tanpa definisi dan test.
+7. Jangan mengarang macro data atau berita.
+8. Jangan mengklaim API terhubung tanpa pengujian.
+9. Jangan mengabaikan RLS.
+10. Jangan mengekspos secret.
+11. Jangan mengubah database produksi secara berisiko.
+12. Jangan menandai modul selesai hanya karena UI tersedia.
+13. Jangan menyembunyikan test yang gagal.
+14. Jangan menyatakan sistem selesai sebelum final audit.
+15. Jangan mengubah perilaku modul lain tanpa menguji dampaknya.
+
+Prioritaskan integritas data, akurasi perhitungan, keamanan, dan stabilitas aplikasi.
+
+---
+
+# 15. EXECUTION COMMAND
+
+Mulai sekarang:
+
+**STEP 1:** Audit seluruh implementasi existing Phase 1–4.
+
+**STEP 2:** Buat daftar gap Phase 3 dan Phase 4.
+
+**STEP 3:** Identifikasi dependency yang belum tersedia dari Phase 1 dan Phase 2.
+
+**STEP 4:** Susun rencana pengerjaan berdasarkan prioritas dan dependency.
+
+**STEP 5:** Implementasikan seluruh kekurangan Phase 3.
+
+**STEP 6:** Integrasikan dan implementasikan seluruh kekurangan Phase 4.
+
+**STEP 7:** Integrasikan Phase 3 dengan Phase 4.
+
+**STEP 8:** Jalankan unit, integration, security, data integrity, performance, dan end-to-end tests.
+
+**STEP 9:** Perbaiki semua defect Critical dan High yang ditemukan, lalu ulangi pengujian terkait.
+
+**STEP 10:** Jalankan final audit dan buat completion matrix.
+
+**STEP 11:** Laporkan secara transparan semua fitur yang sudah selesai, parsial, rusak, belum tersedia, atau belum dapat diverifikasi.
+
+**STEP 12:** Berikan rekomendasi kesiapan untuk melanjutkan ke Phase 5.
+
+## FINAL INSTRUCTION
+
+Jangan berhenti pada pembuatan UI atau laporan rencana.
+
+Lakukan audit, implementasi, integrasi, pengujian, perbaikan, dan final audit secara nyata sesuai akses yang tersedia.
+
+Sistem hanya boleh dinyatakan COMPLETE jika seluruh acceptance criteria yang relevan telah terpenuhi dan memiliki bukti pengujian.
+
+Jika masih ada kekurangan, nyatakan sebagai PARTIALLY COMPLETE dan berikan daftar pekerjaan yang belum selesai.
+
+**TARGET AKHIR: PHASE 3 & PHASE 4 BERFUNGSI SECARA TERINTEGRASI, AKURAT, AMAN, STABIL, DAPAT DIAUDIT, DAN SIAP MENJADI FONDASI PHASE 5.**
