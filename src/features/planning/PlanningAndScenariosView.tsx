@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import { Play, Plus, AlertCircle, Grid3X3, CalendarRange } from 'lucide-react';
 import { apiFetch, ApiError } from '../../lib/apiClient';
+import { formatCompactNumber } from '../../lib/charts/chartTheme';
 import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { ScenarioSimulationResult } from '../../lib/financial-engine/calculations';
 import { BudgetLine, Company, CurrencyCode, ForecastSnapshot, ScenarioType } from '../../types/ctms';
@@ -1005,7 +1006,7 @@ export const PlanningAndScenariosView: React.FC<{
                       <AreaChart data={simOutput.monthlySeries.map((m) => ({ name: m.periodLabel, EndingCash: Number(m.endingCash) }))}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                        <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(0)}M`} />
+                        <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactNumber(Number(v), repCur)} />
                         <Tooltip formatter={(val) => formatCurrencyDisplay(String(val ?? 0), repCur)} />
                         <Area type="monotone" dataKey="EndingCash" stroke="#0F4C81" fill="#0F4C81" fillOpacity={0.14} />
                       </AreaChart>
@@ -1376,7 +1377,7 @@ export const PlanningAndScenariosView: React.FC<{
                   <BarChart data={latestForecastPeriods.map((p) => ({ name: String(p.period_label), EndingCash: Number(p.ending_cash_decimal) }))}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                     <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(0)}M`} />
+                    <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactNumber(Number(v), repCur)} />
                     <Tooltip formatter={(val) => formatCurrencyDisplay(String(val ?? 0), repCur)} />
                     <Bar dataKey="EndingCash" fill="#0F4C81" radius={[4, 4, 0, 0]} />
                   </BarChart>

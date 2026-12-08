@@ -12,6 +12,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/apiClient';
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { CurrencyCode } from '../../types/ctms';
 
 type HubTab = 'schedules' | 'intercompany' | 'documents' | 'automation' | 'delegations' | 'preferences';
@@ -647,7 +648,7 @@ export const EnterpriseSharedModulesView: React.FC<{
                         <td className="px-4 py-2.5 text-right font-mono tabular-nums">{Number(r.ownership_pct).toFixed(2)}%</td>
                         <td className="px-4 py-2.5">{String(r.elimination_method)}</td>
                         <td className="px-4 py-2.5 text-right font-mono tabular-nums">
-                          {String(r.default_settlement_currency)} {Number(r.credit_limit_decimal || 0).toLocaleString('id-ID')}
+                          {formatCurrencyDisplay(String(r.credit_limit_decimal || '0'), String(r.default_settlement_currency || currency))}
                         </td>
                         <td className="px-4 py-2.5 text-right">
                           <button

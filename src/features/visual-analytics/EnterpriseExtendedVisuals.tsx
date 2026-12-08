@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { apiFetch } from '../../lib/apiClient';
+import { formatCompactNumber } from '../../lib/charts/chartTheme';
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { CurrencyCode } from '../../types/ctms';
 import { ExtendedVisualBundle, VisualDashboardBundle } from '../../types/visualDashboard';
 import {
@@ -27,12 +29,7 @@ interface ExtendedDashProps {
 }
 
 function formatMoney(value: number, currency: CurrencyCode): string {
-  const abs = Math.abs(value);
-  const sign = value < 0 ? '-' : '';
-  if (abs >= 1_000_000_000_000) return `${sign}${currency} ${(abs / 1_000_000_000_000).toFixed(2)} T`;
-  if (abs >= 1_000_000_000) return `${sign}${currency} ${(abs / 1_000_000_000).toFixed(2)} M`;
-  if (abs >= 1_000_000) return `${sign}${currency} ${(abs / 1_000_000).toFixed(1)} Jt`;
-  return `${sign}${currency} ${abs.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
+  return formatCompactNumber(value, currency);
 }
 
 function useExtendedVisuals(token: string, tenantId: string, currency: CurrencyCode) {
@@ -506,9 +503,9 @@ export const GroupConsolidationVisual: React.FC<ExtendedDashProps> = ({
                   <tr key={String(r.id)} className="hover:bg-slate-50 dark:hover:bg-[#1B2633]">
                     <td className="px-4 py-2.5 font-mono tabular-nums text-slate-900 dark:text-white">{String(r.period_code)}</td>
                     <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">{String(r.reporting_currency)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">{Number(r.total_gross_cash_decimal ?? 0).toLocaleString('id-ID')}</td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums text-amber-600 dark:text-amber-400">{Number(r.total_eliminations_decimal ?? 0).toLocaleString('id-ID')}</td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">{Number(r.total_consolidated_cash_decimal ?? 0).toLocaleString('id-ID')}</td>
+                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">{formatCurrencyDisplay(String(r.total_gross_cash_decimal ?? '0'), String(r.reporting_currency || currency))}</td>
+                    <td className="px-4 py-2.5 text-right font-mono tabular-nums text-amber-600 dark:text-amber-400">{formatCurrencyDisplay(String(r.total_eliminations_decimal ?? '0'), String(r.reporting_currency || currency))}</td>
+                    <td className="px-4 py-2.5 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">{formatCurrencyDisplay(String(r.total_consolidated_cash_decimal ?? '0'), String(r.reporting_currency || currency))}</td>
                     <td className="px-4 py-2.5 text-slate-700 dark:text-slate-200">{String(r.status)}</td>
                   </tr>
                 ))

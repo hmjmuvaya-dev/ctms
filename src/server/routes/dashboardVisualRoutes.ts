@@ -4,7 +4,7 @@ import { Router } from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import { z } from 'zod';
 import { convertAmount } from '../../lib/financial-engine/calculations';
-import { d, toMoneyString } from '../../lib/financial-engine/decimalUtils';
+import { d, formatCurrencyDisplay, toMoneyString } from '../../lib/financial-engine/decimalUtils';
 import { CurrencyCode } from '../../types/ctms';
 import { recordAuditLog } from '../db/database';
 import { AuthedRequest, checkTenantCompanyPermission, requireAuth } from '../security/auth';
@@ -998,7 +998,7 @@ export function createDashboardVisualRoutes(db: DatabaseSync): Router {
         category: 'Utang & Covenant',
         severity: 'INFO',
         title: `Jatuh Tempo Fasilitas Terdekat: ${nextMat.maturityDate}`,
-        description: `${nextMat.name} (${nextMat.lender}) memiliki saldo terutang ${nextMat.outstanding.toLocaleString('id-ID')} ${reportingCurrency} dengan bunga ${nextMat.ratePct}%.`,
+        description: `${nextMat.name} (${nextMat.lender}) memiliki saldo terutang ${formatCurrencyDisplay(nextMat.outstanding, reportingCurrency)} dengan bunga ${nextMat.ratePct.toLocaleString('id-ID', { maximumFractionDigits: 2 })}%.`,
         metricValue: nextMat.maturityDate,
         source: 'Treasury Debt Schedule',
         targetDashboard: 'treasury',

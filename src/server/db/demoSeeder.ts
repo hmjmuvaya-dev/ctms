@@ -572,7 +572,7 @@ export function seedDemoSandbox(
 
   db.prepare(
     `INSERT INTO bank_reconciliations (id, tenant_id, company_id, bank_account_id, period_code, statement_date, currency_code, statement_opening_balance, statement_closing_balance, book_closing_balance, reconciled_difference, explained_variance_notes, matched_count, unmatched_count, status, created_by)
-     VALUES (?, ?, ?, ?, '2026-11', '2026-11-29', 'IDR', '38820000000.00', '42848750000.00', '42850000000.00', '-1250000.00', 'Biaya kliring akhir bulan Rp 1.250.000 belum dijurnal', 2, 1, 'DRAFT', ?)`
+     VALUES (?, ?, ?, ?, '2026-11', '2026-11-29', 'IDR', '38820000000.00', '42848750000.00', '42850000000.00', '-1250000.00', 'Biaya kliring akhir bulan Rp1.250.000 belum dijurnal', 2, 1, 'DRAFT', ?)`
   ).run(crypto.randomUUID(), tenantId, compMfgId, bankMfgIdr, actorId);
 
   // 2. Deposits + Schedules
@@ -1337,7 +1337,7 @@ export function seedDemoSandbox(
 
   db.prepare(
     `INSERT INTO cash_event_reminders (id, tenant_id, company_id, calendar_event_id, remind_at, channel, status, message)
-     VALUES (?, ?, ?, ?, '2026-12-10', 'IN_APP', 'PENDING', 'Pengingat H-5: Termin 2 Pembelian Mesin Injeksi #4 sebesar IDR 1,400,000,000.00 jatuh tempo 2026-12-15')`
+     VALUES (?, ?, ?, ?, '2026-12-10', 'IN_APP', 'PENDING', 'Pengingat H-5: Termin 2 Pembelian Mesin Injeksi #4 sebesar Rp1.400.000.000 jatuh tempo 2026-12-15')`
   ).run(crypto.randomUUID(), tenantId, compMfgId, calEventCapex);
 
   db.prepare(
@@ -1463,7 +1463,7 @@ export function seedDemoSandbox(
       source: 'Bank Indonesia RDG',
       url: 'https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx',
       headline: 'Suku Bunga Acuan BI-Rate 6,00% & JIBOR 3M Tetap Ketat Memengaruhi Fasilitas Kredit Mengambang',
-      summary: 'Kredit modal kerja floating IDR 18 Miliar berpotensi terkena penyesuaian bunga saat rollover kuartalan.',
+      summary: 'Kredit modal kerja floating Rp18 miliar berpotensi terkena penyesuaian bunga saat rollover kuartalan.',
       topic: 'INTEREST_RATE',
       indCode: 'MANUFACTURING',
       reliability: 'OFFICIAL',
@@ -1834,7 +1834,7 @@ export function seedDemoSandbox(
     riskCode: 'RSK-IR-003',
     category: 'INTEREST_RATE',
     title: 'Kenaikan Suku Bunga Mengambang (JIBOR) Fasilitas Modal Kerja',
-    description: 'Pinjaman IDR 18 Miliar di BCA menggunakan suku bunga floating yang sensitif terhadap kenaikan BI-Rate.',
+    description: 'Pinjaman Rp18 miliar di BCA menggunakan suku bunga floating yang sensitif terhadap kenaikan BI-Rate.',
     probabilityScore: 3,
     impactScore: 3,
     mitigationPlan: 'Siapkan opsi pelunasan dipercepat dari kelebihan likuiditas deposito jatuh tempo Januari 2027.',
@@ -1851,7 +1851,7 @@ export function seedDemoSandbox(
     riskCode: 'RSK-CP-004',
     category: 'COUNTERPARTY',
     title: 'Keterlambatan Pelunasan Piutang Distributor Utama (AR Overdue > 45 Hari)',
-    description: 'Tagihan INV-AR-2026-101 PT Ritel Modern Sejahtera melewati jatuh tempo sebesar IDR 4,4 Miliar.',
+    description: 'Tagihan INV-AR-2026-101 PT Ritel Modern Sejahtera melewati jatuh tempo sebesar Rp4,4 miliar.',
     probabilityScore: 4,
     impactScore: 3,
     mitigationPlan: 'Eksekusi skema cicilan terjamin dan tahan batas kredit order baru sampai saldo overdue lunas.',
@@ -1940,7 +1940,7 @@ export function seedDemoSandbox(
     {
       companyId: compMfgId,
       type: 'TREASURY_PLACEMENT',
-      title: 'Rollover & Top-Up Deposito Berjangka Bank BRI IDR 15 Miliar',
+      title: 'Rollover & Top-Up Deposito Berjangka Bank BRI Rp15 miliar',
       entity: 'deposits',
       recordId: depId,
       amount: '15000000000.00',

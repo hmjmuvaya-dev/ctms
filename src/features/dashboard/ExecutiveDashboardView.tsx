@@ -12,6 +12,7 @@ import {
 import { apiFetch } from '../../lib/apiClient';
 import { KpiCard, EmptyState, StatusBadge } from '../../components/UiPrimitives';
 import { getIndustryTemplate } from '../../config/industryTemplates';
+import { formatCompactNumber } from '../../lib/charts/chartTheme';
 import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { Company, CurrencyCode } from '../../types/ctms';
 
@@ -613,7 +614,7 @@ export const ExecutiveDashboardView: React.FC<{
               <BarChart data={cfComparisonData} margin={{ top: 10, right: 12, left: 10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(0)}M`} />
+                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactNumber(Number(v), cur)} />
                 <Tooltip formatter={(value) => fmt(String(value ?? 0))} />
                 <Bar dataKey="nilai" radius={[4, 4, 0, 0]}>
                   {cfComparisonData.map((entry, idx) => (
@@ -646,7 +647,7 @@ export const ExecutiveDashboardView: React.FC<{
                 <BarChart data={budgetChartData} margin={{ top: 10, right: 12, left: 10, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(0)}M`} />
+                  <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactNumber(Number(v), cur)} />
                   <Tooltip formatter={(value) => fmt(String(value ?? 0))} />
                   <Bar dataKey="Budget" fill="#94A3B8" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Actual" fill="#0F4C81" radius={[4, 4, 0, 0]} />

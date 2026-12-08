@@ -1,6 +1,7 @@
 import http from 'http';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { escapeHtml, formatCompactNumber } from '../lib/charts/chartTheme';
+import { escapeHtml, formatCompactNumber, formatExactTooltipValue } from '../lib/charts/chartTheme';
+import { formatCurrencyDisplay, formatIdrNominal } from '../lib/financial-engine/decimalUtils';
 import { createExpressApp } from '../server/appFactory';
 import { initDatabase } from '../server/db/database';
 
@@ -59,8 +60,20 @@ describe('CTMS Visual Dashboard & Personalization Audit Suite', () => {
     expect(escaped).toContain('&lt;img');
     expect(escaped).toContain('&amp;');
     expect(escaped).toContain('&quot;Bank&quot;');
-    expect(formatCompactNumber(2_500_000_000, 'IDR')).toContain('2.50 M');
-    expect(formatCompactNumber(1_250_000, 'USD')).toContain('1.25M');
+    expect(formatCompactNumber(2_500_000_000, 'IDR')).toBe('Rp2,50 M');
+    expect(formatCompactNumber(1_250_000_000_000, 'IDR')).toBe('Rp1,25 T');
+    expect(formatCompactNumber(125_400_000, 'IDR')).toBe('Rp125,4 Jt');
+    expect(formatCompactNumber(-750_000, 'IDR')).toBe('-Rp750 Rb');
+    expect(formatCompactNumber(999_900, 'IDR')).toBe('Rp1,0 Jt');
+    expect(formatCompactNumber(0, 'IDR')).toBe('Rp0');
+    expect(formatCompactNumber(-0, 'IDR')).toBe('Rp0');
+    expect(formatCompactNumber(1_250_000, 'USD')).toBe('$1.25M');
+    expect(formatCompactNumber(1_250_000, 'JPY')).toBe('¥1.25M');
+    expect(formatExactTooltipValue(42_850_000_000, 'IDR')).toBe('Rp42.850.000.000');
+    expect(formatCurrencyDisplay('1500000.00', 'IDR')).toBe('Rp1.500.000');
+    expect(formatCurrencyDisplay('1500000.50', 'IDR')).toBe('Rp1.500.000,50');
+    expect(formatCurrencyDisplay('-1250000.00', 'IDR')).toBe('-Rp1.250.000');
+    expect(formatIdrNominal('9999999999999999.75')).toBe('Rp9.999.999.999.999.999,75');
   });
 
   it('returns populated 14-dashboard visual bundle with masked bank accounts and 16 ratios', async () => {

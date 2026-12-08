@@ -1,3 +1,4 @@
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { BatchImportDomain, CoreCurrencyCode, DataInputDomain } from '../../types/dataInput';
 
 export const CORE_CURRENCIES: CoreCurrencyCode[] = ['IDR', 'USD', 'SGD', 'EUR', 'JPY', 'AUD'];
@@ -253,17 +254,7 @@ export function normalizeNumericInput(raw: string): string {
 export function formatMoneyPreview(raw: string, currency = 'IDR'): string {
   const normalized = normalizeNumericInput(raw);
   if (!normalized || !/^-?\d+(\.\d+)?$/.test(normalized)) return '—';
-  const num = Number(normalized);
-  if (!Number.isFinite(num)) return '—';
-  try {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: currency === 'IDR' ? 'IDR' : currency,
-      maximumFractionDigits: currency === 'IDR' || currency === 'JPY' ? 0 : 2,
-    }).format(num);
-  } catch {
-    return `${currency} ${num.toLocaleString('id-ID')}`;
-  }
+  return formatCurrencyDisplay(normalized, currency || 'IDR');
 }
 
 export function detectDelimiter(sample: string): ',' | ';' | '\t' {

@@ -11,8 +11,42 @@ import {
   Upload,
 } from 'lucide-react';
 import { apiFetch, ApiError, downloadWithAuth } from '../../lib/apiClient';
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { Company, CurrencyCode } from '../../types/ctms';
 import { EmptyState, ErrorState, LoadingSkeleton, StatusBadge } from '../../components/UiPrimitives';
+
+const NON_MONETARY_COL_RE =
+  /(count|qty|quantity|days|hari|pct|percent|rate|ratio|score|step|year|month|period|(^|_)id$|number|code|version|hours|age|dso|dpo|dio|ccc|tenor|index|rank|rows)/i;
+const MONETARY_COL_RE =
+  /(amount|balance|cash|inflow|outflow|budget|actual|variance|limit|principal|interest|outstanding|debt|deposit|revenue|expense|cost|exposure|value|net|gross|opening|closing|ending|beginning|paid|receivable|payable|elimination|shortfall|gap|surplus|headroom|impact|mae|rmse|total_|nominal|saldo|nilai|pagu|biaya|pendapatan|utang|piutang|tagihan)/i;
+
+function formatReportCell(
+  colKey: string,
+  colLabel: string,
+  raw: unknown,
+  row: Record<string, unknown>,
+  fallbackCurrency: string
+): { display: string; isNumeric: boolean } {
+  if (raw === null || raw === undefined || raw === '') {
+    return { display: '—', isNumeric: false };
+  }
+  const str = String(raw).trim();
+  const isPureNum = typeof raw === 'number' || /^-?\d+(\.\d+)?$/.test(str);
+  if (!isPureNum) {
+    return { display: str, isNumeric: /^-?(Rp|\$|€|¥|S\$|A\$|£)?[\d.,]+%?$/.test(str) };
+  }
+  const num = Number(str);
+  if (!Number.isFinite(num)) return { display: '—', isNumeric: false };
+  const meta = `${colKey} ${colLabel}`;
+  if (!NON_MONETARY_COL_RE.test(colKey) && MONETARY_COL_RE.test(meta)) {
+    const rowCur = String(row.currency_code ?? row.currency ?? row.currencyCode ?? fallbackCurrency ?? 'IDR');
+    return { display: formatCurrencyDisplay(str, rowCur), isNumeric: true };
+  }
+  if (/year|tahun|period|code|kode|number|nomor|(^|_)id$/i.test(colKey)) {
+    return { display: str, isNumeric: true };
+  }
+  return { display: num.toLocaleString('id-ID', { maximumFractionDigits: 2 }), isNumeric: true };
+}
 
 interface ReportDefinitionRow {
   code: string;
@@ -504,15 +538,19 @@ export const ReportsCenterView: React.FC<{
                     {filteredRows.map((row, idx) => (
                       <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                         {payload.columns.map((col) => {
-                          const raw = row[col.key];
-                          const str = raw === null || raw === undefined ? '—' : String(raw);
-                          const isNumeric = /^-?\d+(\.\d+)?$/.test(str);
+                          const { display, isNumeric } = formatReportCell(
+                            col.key,
+                            col.label,
+                            row[col.key],
+                            row,
+                            reportingCurrency
+                          );
                           return (
                             <td
                               key={col.key}
-                              className={`py-2 px-3 ${isNumeric ? 'font-mono tabular-nums text-right' : 'text-slate-800 dark:text-slate-200'}`}
+                              className={`py-2 px-3 whitespace-nowrap ${isNumeric ? 'font-mono tabular-nums text-right' : 'text-slate-800 dark:text-slate-200'}`}
                             >
-                              {str}
+                              {display}
                             </td>
                           );
                         })}
@@ -648,7 +686,9 @@ export const ReportsCenterView: React.FC<{
                             <td className="py-1.5 pr-2 font-mono">{String(r.rowNumber)}</td>
                             <td className="py-1.5 px-2 font-mono">{String(r.txDate || r.periodCode || '—')}</td>
                             <td className="py-1.5 px-2">{String(r.desc || r.categoryName || '—')}</td>
-                            <td className="py-1.5 px-2 font-mono text-right">{String(r.amount || r.budget || '0')}</td>
+                            <td className="py-1.5 px-2 font-mono tabular-nums text-right whitespace-nowrap">
+                              {formatCurrencyDisplay(String(r.amount ?? r.budget ?? '0'), String(r.currencyCode ?? r.currency ?? reportingCurrency))}
+                            </td>
                             <td className="py-1.5 pl-2"><StatusBadge status={String(r.status)} /></td>
                           </tr>
                         ))}

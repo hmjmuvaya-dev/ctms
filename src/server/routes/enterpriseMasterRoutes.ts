@@ -4,6 +4,7 @@ import path from 'path';
 import { Router } from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import { z } from 'zod';
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { CurrencyCode } from '../../types/ctms';
 import { recordAuditLog } from '../db/database';
 import { AuthedRequest, requireAuth } from '../security/auth';
@@ -992,7 +993,7 @@ export function createEnterpriseMasterRoutes(db: DatabaseSync): Router {
         entityType: 'TRANSACTION',
         title: `${String(r.transaction_number || '')} — ${String(r.description || '')}`.trim(),
         subtitle: String(r.counterparty || 'Transaksi Kas'),
-        meta: `${String(r.currency_code)} ${String(r.amount_decimal)} · ${String(r.transaction_date)} · ${String(r.status)}`,
+        meta: `${formatCurrencyDisplay(String(r.amount_decimal ?? '0'), String(r.currency_code || 'IDR'))} · ${String(r.transaction_date)} · ${String(r.status)}`,
         targetTab: 'cash',
       });
     }
@@ -1026,7 +1027,7 @@ export function createEnterpriseMasterRoutes(db: DatabaseSync): Router {
           entityType: 'CUSTOMER',
           title: String(r.name),
           subtitle: `Pelanggan · ${String(r.code || '')}`,
-          meta: `Limit: ${String(r.credit_limit_decimal ?? '0')}`,
+          meta: `Limit: ${formatCurrencyDisplay(String(r.credit_limit_decimal ?? '0'), 'IDR')}`,
           targetTab: 'wc-ops',
         });
       }

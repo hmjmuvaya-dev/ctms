@@ -1,4 +1,40 @@
+import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import type { ReportPayload } from './reportingExportService';
+
+const NON_MONETARY_COL_RE =
+  /(count|qty|quantity|days|hari|pct|percent|rate|ratio|score|step|year|month|period|(^|_)id$|number|code|version|hours|age|dso|dpo|dio|ccc|tenor|index|rank|rows)/i;
+const MONETARY_COL_RE =
+  /(amount|balance|cash|inflow|outflow|budget|actual|variance|limit|principal|interest|outstanding|debt|deposit|revenue|expense|cost|exposure|value|net|gross|opening|closing|ending|beginning|paid|receivable|payable|elimination|shortfall|gap|surplus|headroom|impact|mae|rmse|total_|nominal|saldo|nilai|pagu|biaya|pendapatan|utang|piutang|tagihan)/i;
+
+function formatPdfCellValue(
+  colKey: string,
+  colLabel: string,
+  rawVal: unknown,
+  row: Record<string, unknown>,
+  defaultCurrency: string
+): { text: string; isNumeric: boolean } {
+  if (rawVal === null || rawVal === undefined || rawVal === '') {
+    return { text: '-', isNumeric: false };
+  }
+  const str = String(rawVal).trim();
+  const isPureNum = typeof rawVal === 'number' || /^-?\d+(\.\d+)?$/.test(str);
+  if (!isPureNum) {
+    return { text: str, isNumeric: /^-?(Rp|\$|€|¥|S\$|A\$|£)?[\d.,]+%?$/.test(str) };
+  }
+  const num = Number(str);
+  if (!Number.isFinite(num)) {
+    return { text: '-', isNumeric: false };
+  }
+  const meta = `${colKey} ${colLabel}`;
+  if (!NON_MONETARY_COL_RE.test(colKey) && MONETARY_COL_RE.test(meta)) {
+    const rowCur = String(row.currency_code ?? row.currency ?? row.currencyCode ?? defaultCurrency ?? 'IDR');
+    return { text: formatCurrencyDisplay(str, rowCur), isNumeric: true };
+  }
+  if (/year|tahun|period|code|kode|number|nomor|(^|_)id$/i.test(colKey)) {
+    return { text: str, isNumeric: true };
+  }
+  return { text: num.toLocaleString('id-ID', { maximumFractionDigits: 2 }), isNumeric: true };
+}
 
 /**
  * Escapes ASCII-normalized text for PDF 1.4 literal string tokens.
@@ -113,17 +149,16 @@ export function reportToPdfBuffer(payload: ReportPayload): Buffer {
         const row = slice[r];
         ops.push('0.10 0.14 0.20 rg');
         for (let c = 0; c < visibleCols.length; c += 1) {
-          const rawVal = row[visibleCols[c].key];
-          const formatted =
-            rawVal === null || rawVal === undefined || rawVal === ''
-              ? '-'
-              : typeof rawVal === 'number'
-                ? Number.isFinite(rawVal)
-                  ? rawVal.toLocaleString('en-US', { maximumFractionDigits: 2 })
-                  : '-'
-                : String(rawVal);
+          const colDef = visibleCols[c];
+          const rawVal = row[colDef.key];
+          const { text: formatted, isNumeric } = formatPdfCellValue(
+            colDef.key,
+            colDef.label,
+            rawVal,
+            row,
+            String(payload.metadata.currencyCode || 'IDR')
+          );
           const x = marginX + c * colWidth + 4;
-          const isNumeric = typeof rawVal === 'number' || /^-?\d[\d.,]*%?$/.test(formatted.trim());
           const fontRef = isNumeric ? '/F3' : '/F1';
           ops.push(`BT ${fontRef} 6.8 Tf`);
           ops.push(

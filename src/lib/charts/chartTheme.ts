@@ -1,4 +1,5 @@
 import { CurrencyCode } from '../../types/ctms';
+import { formatCurrencyDisplay, formatIdrNominal } from '../financial-engine/decimalUtils';
 
 export interface ChartPalette {
   isDark: boolean;
@@ -111,21 +112,51 @@ const CURRENCY_SYMBOL: Record<string, string> = {
   GBP: '£',
 };
 
+function formatIdFixed(value: number, decimals: number): string {
+  return value.toLocaleString('id-ID', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
 export function formatCompactNumber(value: number, currency?: CurrencyCode | string, unit?: string): string {
   if (!Number.isFinite(value)) return 'N/A';
-  const sign = value < 0 ? '-' : '';
-  const abs = Math.abs(value);
-  const sym = currency ? `${CURRENCY_SYMBOL[currency] || currency} ` : '';
-  const suffix = unit && !currency ? ` ${unit}` : '';
-
-  if (currency === 'IDR' || currency === 'JPY') {
-    if (abs >= 1e12) return `${sign}${sym}${(abs / 1e12).toFixed(2)} T`;
-    if (abs >= 1e9) return `${sign}${sym}${(abs / 1e9).toFixed(2)} M`;
-    if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(1)} Jt`;
-    if (abs >= 1e3) return `${sign}${sym}${(abs / 1e3).toFixed(0)} Rb`;
-    return `${sign}${sym}${abs.toFixed(0)}`;
+  if (Object.is(value, -0) || value === 0) {
+    if (currency === 'IDR') return 'Rp0';
+    const sym0 = currency ? `${CURRENCY_SYMBOL[currency] || `${currency} `}` : '';
+    const suffix0 = unit && !currency ? ` ${unit}` : '';
+    return `${sym0}0${suffix0}`;
   }
 
+  const sign = value < 0 ? '-' : '';
+  const abs = Math.abs(value);
+
+  if (currency === 'IDR') {
+    if (abs >= 1e12) {
+      return `${sign}Rp${formatIdFixed(abs / 1e12, 2)} T`;
+    }
+    if (abs >= 1e9) {
+      const mVal = abs / 1e9;
+      if (Number(mVal.toFixed(2)) >= 1000) return `${sign}Rp${formatIdFixed(abs / 1e12, 2)} T`;
+      return `${sign}Rp${formatIdFixed(mVal, 2)} M`;
+    }
+    if (abs >= 1e6) {
+      const jtVal = abs / 1e6;
+      if (Number(jtVal.toFixed(1)) >= 1000) return `${sign}Rp${formatIdFixed(abs / 1e9, 2)} M`;
+      return `${sign}Rp${formatIdFixed(jtVal, 1)} Jt`;
+    }
+    if (abs >= 1e3) {
+      const rbVal = Math.round(abs / 1e3);
+      if (rbVal >= 1000) return `${sign}Rp${formatIdFixed(abs / 1e6, 1)} Jt`;
+      return `${sign}Rp${rbVal.toLocaleString('id-ID')} Rb`;
+    }
+    return `${sign}Rp${Math.round(abs).toLocaleString('id-ID')}`;
+  }
+
+  const sym = currency ? (CURRENCY_SYMBOL[currency] ? CURRENCY_SYMBOL[currency] : `${currency} `) : '';
+  const suffix = unit && !currency ? ` ${unit}` : '';
+
+  if (abs >= 1e12) return `${sign}${sym}${(abs / 1e12).toFixed(2)}T${suffix}`;
   if (abs >= 1e9) return `${sign}${sym}${(abs / 1e9).toFixed(2)}B${suffix}`;
   if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(2)}M${suffix}`;
   if (abs >= 1e3) return `${sign}${sym}${(abs / 1e3).toFixed(1)}K${suffix}`;
@@ -135,17 +166,14 @@ export function formatCompactNumber(value: number, currency?: CurrencyCode | str
 export function formatExactTooltipValue(value: number, currency?: CurrencyCode | string, unit?: string): string {
   if (!Number.isFinite(value)) return 'N/A';
   if (currency) {
-    const decimals = currency === 'IDR' || currency === 'JPY' ? 0 : 2;
-    const sym = CURRENCY_SYMBOL[currency] || currency;
-    const sign = value < 0 ? '-' : '';
-    return `${sign}${sym} ${Math.abs(value).toLocaleString('id-ID', {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    })}`;
+    if (currency === 'IDR') {
+      return formatIdrNominal(value, { showDecimals: 'auto' });
+    }
+    return formatCurrencyDisplay(String(value), currency);
   }
-  if (unit === '%') return `${value.toFixed(2)}%`;
-  if (unit === 'x') return `${value.toFixed(2)}x`;
-  if (unit === 'hari' || unit === 'days') return `${value.toFixed(1)} hari`;
+  if (unit === '%') return `${formatIdFixed(value, 2)}%`;
+  if (unit === 'x') return `${formatIdFixed(value, 2)}x`;
+  if (unit === 'hari' || unit === 'days') return `${formatIdFixed(value, 1)} hari`;
   if (unit) return `${value.toLocaleString('id-ID', { maximumFractionDigits: 2 })} ${unit}`;
   return value.toLocaleString('id-ID', { maximumFractionDigits: 2 });
 }

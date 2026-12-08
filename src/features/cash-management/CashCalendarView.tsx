@@ -20,6 +20,7 @@ import {
   YAxis,
 } from 'recharts';
 import { apiFetch, ApiError } from '../../lib/apiClient';
+import { formatCompactNumber } from '../../lib/charts/chartTheme';
 import { formatCurrencyDisplay } from '../../lib/financial-engine/decimalUtils';
 import { BankAccount, Company, CurrencyCode } from '../../types/ctms';
 import { EmptyState, KpiCard, StatusBadge } from '../../components/UiPrimitives';
@@ -882,7 +883,7 @@ export const CashCalendarView: React.FC<{
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `${(Number(v) / 1_000_000).toFixed(0)}M`} />
+                <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => formatCompactNumber(Number(v), reportingCurrency)} />
                 <Tooltip formatter={(val) => formatCurrencyDisplay(String(val ?? 0), reportingCurrency)} />
                 <Area type="monotone" dataKey="ClosingBalance" stroke="#0F4C81" fill="#0F4C81" fillOpacity={0.14} />
               </AreaChart>
