@@ -11,6 +11,7 @@ import {
   FilePlus2,
   FileSpreadsheet,
   Flame,
+  FlaskConical,
   FolderKanban,
   Gauge,
   GitBranch,
@@ -195,10 +196,16 @@ const FinancialControlTowerView = React.lazy(() =>
     default: m.FinancialControlTowerView,
   }))
 );
+const FinancialIntelligenceSuiteView = React.lazy(() =>
+  import('./features/intelligence-suite/FinancialIntelligenceSuiteView').then((m) => ({
+    default: m.FinancialIntelligenceSuiteView,
+  }))
+);
 
 type NavTab =
   | VisualDashboardKey
   | 'control-tower'
+  | 'intelligence-suite'
   | 'dashboard'
   | 'data-input'
   | 'enterprise-hub'
@@ -813,6 +820,7 @@ export default function App() {
       items: [
         { id: 'executive', label: 'Executive Overview', module: 'analysis', icon: LayoutDashboard, isVisual: true },
         { id: 'control-tower', label: 'Financial Control Tower', module: 'analysis', icon: Radar },
+        { id: 'intelligence-suite', label: 'Intelligence Lab & Twin', module: 'analysis', icon: FlaskConical },
       ],
     },
     {
@@ -1427,6 +1435,18 @@ export default function App() {
                 isSuperAdmin={Boolean(user.isSuperAdmin)}
                 currentUserId={user.id}
                 onNavigate={handleNavigate}
+              />
+            )}
+
+            {activeTab === 'intelligence-suite' && (
+              <FinancialIntelligenceSuiteView
+                token={token}
+                tenantId={selectedTenantId}
+                companyId={selectedCompanyId}
+                companies={tenantCompanies}
+                currency={reportingCurrency}
+                isSuperAdmin={Boolean(user.isSuperAdmin)}
+                currentUserId={user.id}
               />
             )}
 

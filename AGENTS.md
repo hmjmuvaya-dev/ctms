@@ -36,5 +36,5 @@ Sebelum mengubah UI, desain, atau arsitektur komponen, rujuk dokumen berikut:
 ```bash
 npm run build      # Vite production build
 npm run lint       # TypeScript strict check (tsc --noEmit)
-npm test           # Vitest suite (19 test files / 119+ tests)
+npm test           # Vitest suite (22 test files / 150 tests)
 ```

@@ -84,11 +84,14 @@ export function resolveScopeCompanyIds(
   }
 
   if (companyId) {
-    const ok = checkTenantCompanyPermission(user, tenantId, companyId, module, action);
+    const ownedCompany = db
+      .prepare(`SELECT id FROM companies WHERE id = ? AND tenant_id = ?`)
+      .get(companyId, tenantId) as { id: string } | undefined;
+    const ok = Boolean(ownedCompany) && checkTenantCompanyPermission(user, tenantId, companyId, module, action);
     if (!ok) {
       recordAuditLog(db, {
         tenantId,
-        companyId,
+        companyId: ownedCompany ? companyId : null,
         actorId: user.id,
         actorEmail: user.email,
         action: 'ACCESS_DENIED',

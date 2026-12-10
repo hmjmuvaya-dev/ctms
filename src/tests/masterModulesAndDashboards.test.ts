@@ -568,6 +568,6 @@ describe('Master Prompt Induk — 52 Modules, Enterprise APIs, PDF 1.4 & Extende
       supabaseMigrationCount: number;
     };
     expect(sysMon.sqliteMigrations).toBeGreaterThanOrEqual(18);
-    expect(sysMon.supabaseMigrationCount).toBe(42);
+    expect(sysMon.supabaseMigrationCount).toBe(43);
   });
 });

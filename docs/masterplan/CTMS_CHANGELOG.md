@@ -25,3 +25,11 @@ All notable verified repository changes are documented below.
 - Aligned `OVERDUE_RECEIVABLES` customer name column to `c.customer_name`.
 - Wrapped async Copilot route handler in `try/catch` for clean JSON error responses under Express 4.
 - Fixed `resolveScopeCompanyIds` property reference (`selectedCompanyId`).
+
+## v2.1.0 — Financial Intelligence 2.0, Schema Parity & Security Hardening (2026-12-08)
+- Menambahkan migrasi berpasangan SQLite `0020_financial_intelligence_platform.sql` & Supabase PostgreSQL `0043_financial_intelligence_platform.sql` (4 tabel baru, 100% RLS, 8 policy, trigger *append-only* `executive_decision_events`).
+- Menambahkan **12 endpoint** `/api/intelligence/*` (total **316 endpoint** di **12 file rute**): Formula Laboratory, Cash Pooling Optimizer (`SIMULATION_ADVISORY`), Financial Digital Twin (`SIMULATION`), Executive Decision Workspace (skor berbobot Part 20 + SoD), Automated Schema Parity Checker, Authoritative System Metadata, dan Integration Operations Center.
+- Menambahkan tampilan **Intelligence Lab & Twin** pada sidebar `Eksekutif`.
+- Memperkeras `resolveScopeCompanyIds` (`src/server/routes/coreRoutes.ts`) dengan verifikasi kepemilikan `companies(id, tenant_id)` untuk menutup celah referensi entitas lintas-tenant pada peran `GROUP`.
+- Menambahkan `src/tests/financialIntelligenceAndGolden.test.ts` (14 uji termasuk Golden Test Cases; total **22 suite / 150 uji lulus**).
+- Menyelaraskan `README.md`, `PRODUCT.md`, `AGENTS.md`, `DESIGN.md`, serta menerbitkan 16 laporan deliverable audit 2026 di `docs/masterplan/`.

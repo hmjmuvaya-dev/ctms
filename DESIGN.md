@@ -13,7 +13,7 @@ primary_theme: "dark"
 secondary_theme: "light"
 density_mode: "high-density compact analytical"
 design_dials:
-  variance: 3        # 1-10: grid 12-kolom presisi, konsisten antar 14 dashboard & modul operasional
+  variance: 3        # 1-10: grid 12-kolom presisi, konsisten antar 18 dashboard & modul operasional
   motion: 2          # 1-10: mikro-interaksi cepat & tenang (150ms ease-out), menghormati reduced-motion
   density: 8         # 1-10: kepadatan data finansial tinggi dengan whitespace pemisah yang terukur
 accessibility_target: "WCAG 2.2 AA (kontras >= 4.5:1 teks normal, >= 3:1 teks besar & komponen UI)"

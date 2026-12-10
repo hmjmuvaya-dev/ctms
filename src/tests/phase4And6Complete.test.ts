@@ -641,9 +641,9 @@ describe('Phase 4 & Phase 6 Completion + Full Phase 1-6 Verification', () => {
   it('Phase 6 PostgreSQL RLS & Vercel Production Audit (p6-postgres-rls & p6-vercel-deployment): validates all 36 Supabase SQL migrations, RLS policies, append-only audit triggers & /api/ready', async () => {
     const supaDir = path.resolve(process.cwd(), 'supabase', 'migrations');
     const files = fs.readdirSync(supaDir).filter((f) => f.endsWith('.sql')).sort();
-    expect(files.length).toBe(42);
+    expect(files.length).toBe(43);
     expect(files[0].startsWith('0001_')).toBe(true);
-    expect(files[files.length - 1].startsWith('0042_')).toBe(true);
+    expect(files[files.length - 1].startsWith('0043_')).toBe(true);
 
     let rlsEnableCount = 0;
     let createPolicyCount = 0;
@@ -674,7 +674,7 @@ describe('Phase 4 & Phase 6 Completion + Full Phase 1-6 Verification', () => {
     }>(baseUrl, 'GET', '/api/ready');
     expect(ready.status).toBe(200);
     expect(ready.data.backupDrReady).toBe(true);
-    expect(ready.data.supabaseMigrationsCount).toBe(42);
+    expect(ready.data.supabaseMigrationsCount).toBe(43);
     expect(ready.data.supabaseRlsPoliciesCount).toBeGreaterThan(20);
     expect(['redis-rest', 'in-memory']).toContain(ready.data.rateLimiterMode);
   });

@@ -13,6 +13,7 @@ import { createDataInputRoutes } from './routes/dataInputRoutes';
 import { createModuleAuditRoutes } from './routes/moduleAuditRoutes';
 import { createEnterpriseMasterRoutes } from './routes/enterpriseMasterRoutes';
 import { createControlTowerRoutes } from './routes/controlTowerRoutes';
+import { createFinancialIntelligenceRoutes } from './routes/financialIntelligenceRoutes';
 
 function addOriginWithCloudRunPair(allowed: Set<string>, rawUrl: string): void {
   const trimmed = rawUrl.trim();
@@ -164,6 +165,7 @@ export function createExpressApp(db: DatabaseSync): Express {
   app.use('/api', createModuleAuditRoutes(db));
   app.use('/api', createEnterpriseMasterRoutes(db));
   app.use('/api', createControlTowerRoutes(db));
+  app.use('/api', createFinancialIntelligenceRoutes(db));
 
   // Ensure unknown /api/* routes always return structured JSON 404 rather than HTML
   app.use('/api', (_req, res) => {

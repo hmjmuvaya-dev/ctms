@@ -16,25 +16,25 @@
 4. **Analisis AI Bertanggung Jawab**: Fitur Analis Keuangan AI menggunakan Google Gemini melalui rute proxy server (`/api/*`) dengan label eksplisit `Interpretasi AI` (terpisah dari `Data Aktual` dan `Proyeksi`).
 
 ## 3. Target Pengguna & Peran (RBAC)
-Aplikasi melayani 15 peran enterprise dalam `RBAC_MATRIX` (antara lain `SUPER_ADMIN`, `TENANT_ADMIN`, `CFO`, `CEO`, `TREASURY_DIRECTOR`, `TREASURY_MANAGER`, `TREASURY_ANALYST`, `CONTROLLER`, `FINANCE_MANAGER`, `AP_SPECIALIST`, `AR_SPECIALIST`, `RISK_OFFICER`, `AUDITOR`, `EXTERNAL_AUDITOR`, `VIEWER`):
-- **Direksi (CEO / CFO)**: Membutuhkan ringkasan eksekutif cepat, *Executive Insights*, konsolidasi grup, skenario *stress test*, dan paket ekspor rapat direksi (CSV/Excel/PDF/PNG/SVG).
-- **Tim Treasury & Risk**: Fokus pada posisi kas per bank/entitas, *cash pooling*, eksposur FX/suku bunga/komoditas, rasio covenant, dan *Early Warning System* (EWS).
-- **Controller & Operasional Keuangan**: Mengelola *Pusat Input Data*, ledger kas, rekonsiliasi bank, invoice AR/AP, persediaan, anggaran, dan persetujuan berjenjang.
-- **Auditor & Admin Sistem**: Menggunakan *Module Inventory & System Audit* (8 Phase, 66 Modul, 998 Submodul) serta *Audit Sistem (UWSAE)* untuk verifikasi kepatuhan, bukti audit, dan kesehatan kalkulasi keuangan.
+Aplikasi melayani 15 peran enterprise dalam `RBAC_MATRIX` (`src/config/rbac.ts`): `SUPER_ADMIN`, `GROUP_ADMIN`, `GROUP_CFO`, `COMPANY_CFO`, `FINANCE_DIRECTOR`, `TREASURY_MANAGER`, `FINANCE_MANAGER`, `FINANCIAL_CONTROLLER`, `ACCOUNTANT`, `AP_OFFICER`, `AR_OFFICER`, `BUDGET_ANALYST`, `RISK_MANAGER`, `AUDITOR`, dan `EXECUTIVE_VIEWER`:
+- **Direksi (`GROUP_CFO` / `COMPANY_CFO` / `FINANCE_DIRECTOR` / `EXECUTIVE_VIEWER`)**: Membutuhkan ringkasan eksekutif cepat, *Financial Control Tower*, *Executive Decision Workspace*, *Financial Digital Twin*, konsolidasi grup, skenario *stress test*, dan paket ekspor rapat direksi (CSV/Excel/PDF/PNG/SVG).
+- **Tim Treasury & Risk (`TREASURY_MANAGER` / `RISK_MANAGER`)**: Fokus pada posisi kas per bank/entitas, *Cash Pooling Optimizer* (simulasi penasihat), eksposur FX/suku bunga/komoditas, rasio covenant, dan *Early Warning System* (EWS).
+- **Controller & Operasional Keuangan (`FINANCIAL_CONTROLLER` / `FINANCE_MANAGER` / `ACCOUNTANT` / `AP_OFFICER` / `AR_OFFICER` / `BUDGET_ANALYST`)**: Mengelola *Pusat Input Data*, ledger kas, rekonsiliasi bank, invoice AR/AP, persediaan, anggaran, dan persetujuan berjenjang dengan *Segregation of Duties*.
+- **Auditor & Admin Sistem (`SUPER_ADMIN` / `GROUP_ADMIN` / `AUDITOR`)**: Menggunakan *Module Inventory & System Audit* (8 Phase, 66 Modul, 998 Submodul), *Formula Laboratory*, *Schema Parity Checker*, serta *Audit Sistem (UWSAE)* untuk verifikasi kepatuhan, bukti audit, dan kesehatan kalkulasi keuangan.
 
 ## 4. Alur Pengguna Utama (*Core Journeys*)
-1. **Monitoring Eksekutif Harian**: Buka `Executive Overview` → atur filter global (Tenant, Entitas/Konsolidasi, Mata Uang, Periode, Mode Actual/Forecast, Eliminasi IC) → klik titik grafik untuk *cross-filter* / *drill-down* → inspeksi rumus KPI.
+1. **Monitoring Eksekutif Harian**: Buka `Executive Overview` atau `Financial Control Tower` → atur filter global (Tenant, Entitas/Konsolidasi, Mata Uang, Periode, Mode Actual/Forecast, Eliminasi IC) → pantau 10 panel pengawasan & siklus eksepsi 7-tahap → klik titik grafik untuk *cross-filter* / *drill-down* → inspeksi rumus KPI.
 2. **Input & Impor Data Operasional**: Masuk ke `Pusat Input Data` atau `Laporan & Impor (30)` → input transaksi kas, rekening bank, invoice AR/AP, instrumen treasury, anggaran, atau impor CSV/Excel → jalankan persetujuan di `Pusat Persetujuan`.
-3. **Simulasi & Mitigasi Risiko**: Buka `Kelola Budget & Skenario` / dashboard `Risk & EWS` → uji skenario *what-if* & shock makro → pantau dampak ke kas minimum, DSCR, dan CCC.
-4. **Audit Sistem & Inventaris Modul**: Buka `Module Inventory & Audit` → jalankan *Full Audit* → periksa 13 submenu (Phase/Module/Submodule matrix, 34 formula *Financial Calc Audit*, *Integration Graph*, *DB & RLS Checker*, *Security Redaction*, *Export 13 Reports*).
+3. **Intelijen Finansial 2.0 & Simulasi**: Buka `Intelligence Lab & Twin` → uji 31 rumus `Decimal.js` di *Formula Laboratory*, jalankan optimasi *Cash Pooling* (berlabel `SIMULATION_ADVISORY`), simulasikan *what-if* 9-tuas pada *Financial Digital Twin* (berlabel `SIMULATION`), kelola memo keputusan berbobot dengan SoD, serta pantau paritas skema & status konektor aktual.
+4. **Audit Sistem & Inventaris Modul**: Buka `Module Inventory & Audit` → jalankan *Full Audit* → periksa 13 submenu (Phase/Module/Submodule matrix, *Financial Calc Audit*, *Integration Graph*, *DB & RLS Checker*, *Security Redaction*, *Export Reports*).
 
 ## 5. Arsitektur & Stack Teknis
-- **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS v4 (`@import "tailwindcss"` + `@custom-variant dark`), Apache ECharts 6 (`EChartCard`), Lucide React, VitePWA.
-- **Backend**: Node.js + Express (`server.ts` / `src/server/appFactory.ts`), dijalankan pada port `3000`.
+- **Frontend**: React 19, TypeScript, Vite 8.3, Tailwind CSS v4 (`@import "tailwindcss"` + `@custom-variant dark`), Apache ECharts 6 (`EChartCard`), Lucide React, VitePWA.
+- **Backend**: Node.js + Express 4.21 (`server.ts` / `src/server/appFactory.ts`), **12 file rute / 316 endpoint**, dijalankan pada port `3000`.
 - **Database**:
-  - Runtime lokal: SQLite (`data/ctms.db`) dengan **17 migrasi** (`0001`–`0017`, termasuk 13 tabel `module_inventory_audit`).
-  - Skema enterprise cloud-ready: **40 migrasi** Supabase PostgreSQL (`0001`–`0040`, **193 tabel**, **100% Row Level Security** dengan 139 kebijakan RLS terverifikasi).
-- **Cakupan Fungsional Terdaftar**: 8 Phase, 66 Modul, 998 Submodul, 14 Dashboard Visual ECharts, 18 Modul Inti Treasury, 19 Template Industri, 30 Laporan, 34 Kasus Uji Formula Keuangan (`FC-01`–`FC-34`), 16 Edge Integrasi.
+  - Runtime lokal: `node:sqlite` (WAL mode, default `data/ctms.db` atau `CTMS_DB_PATH`) dengan **20 migrasi** (`0001`–`0020`, **217 tabel unik**, 8 trigger *append-only*).
+  - Skema enterprise cloud-ready: **43 migrasi** Supabase PostgreSQL (`0001`–`0043`, **207 tabel unik**, **100% Row Level Security** dengan 167 pernyataan `CREATE POLICY` eksplisit + kebijakan `FOREACH` terotomasi, **203 tabel bersama** / **100% core parity**).
+- **Cakupan Fungsional Terdaftar**: `MASTER_AUDIT_CATALOG` (8 Phase, 66 Modul, 998 Submodul), `MASTER_PROMPT_52_CATALOG` (52 Modul, 193 Grup, 1.353 Submodul), **18 Dashboard Visual ECharts** (40 grafik terdaftar), **31 Formula Terverifikasi** (`FORMULA_REGISTRY`), 19 Template Industri, 30 Laporan, **22 Suite Vitest (150 uji lulus)**, dan standar penulisan Rupiah **EYD V** (`Rp1.500.000`, `-Rp1.250.000`, `Rp0`).
 
 ## 6. Batasan & Non-Negotiables
 - Port server wajib `3000` dengan HMR WebSocket dimatikan (`ws: false, hmr: false`).

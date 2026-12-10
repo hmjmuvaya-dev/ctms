@@ -376,3 +376,6 @@
 | `PATCH` | `/api/audit-engine/findings/:findingId` | Public / Auth Entry | L320 |
 | `GET` | `/api/audit-engine/compare` | Public / Auth Entry | L359 |
 | `GET` | `/api/audit-engine/runs/:runId/export` | Public / Auth Entry | L382 |
+
+---
+> **Sinkronisasi Metrik Terverifikasi (2026-12-08):** 155 file TS/TSX (125,702 LOC) · **12 file rute / 316 endpoint** · **20 migrasi SQLite** (217 tabel unik, 8 trigger) · **43 migrasi Supabase PG** (207 tabel unik, **100% RLS**, 167 explicit policies) · **203 tabel bersama (100% core parity)** · **31 formula** · **15 peran RBAC** · **22 suite Vitest / 150 uji lulus**. Lihat laporan terbaru di `CTMS_FINAL_COMPLETION_REPORT.md`.

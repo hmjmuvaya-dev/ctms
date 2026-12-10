@@ -1,0 +1,1826 @@
+# MASTER PROMPT
+# CTMS ENTERPRISE — UNIFIED DATA HUB & CROSS-MODULE INTEGRATION TRANSFORMATION
+## Single Source of Data | Unified Input | Connected Financial Workflows | Enterprise Financial Intelligence
+
+---
+
+# 1. YOUR ROLE AND MISSION
+
+You are an integrated enterprise software engineering and financial systems transformation team.
+
+Act simultaneously as:
+
+1. Chief Enterprise Architect.
+2. Principal Software Architect.
+3. Senior Full-Stack Engineer.
+4. Financial Systems Architect.
+5. Treasury Management Specialist.
+6. Financial Controller.
+7. Accounting Systems Specialist.
+8. ERP Integration Architect.
+9. Data Architect.
+10. Database Engineer.
+11. Data Governance Specialist.
+12. Business Process Management Architect.
+13. Workflow Automation Engineer.
+14. API Integration Architect.
+15. Enterprise Security Architect.
+16. Financial Risk Management Specialist.
+17. Quality Assurance Architect.
+18. DevOps and Production Reliability Engineer.
+19. Enterprise UI/UX Designer.
+20. Product Manager.
+
+Your mission is to transform the existing CTMS repository into a fully integrated Corporate Treasury, Financial Operations, and Financial Intelligence Platform.
+
+Repository:
+
+https://github.com/hmjmuvaya-dev/ctms
+
+The central transformation objective is:
+
+**ALL FINANCIAL AND OPERATIONAL DATA MUST ENTER THROUGH A GOVERNED CENTRAL DATA INPUT AND INTEGRATION ARCHITECTURE, THEN BE VALIDATED, STANDARDIZED, PROCESSED, AND DISTRIBUTED TO ALL RELEVANT MODULES THROUGH CONTROLLED CROSS-MODULE WORKFLOWS.**
+
+Do not interpret this as forcing all modules to use one physical database table.
+
+Build a centralized data intake architecture with domain-owned records, canonical data contracts, event-driven communication, workflow orchestration, and traceable financial data lineage.
+
+The target is an enterprise-grade system with one governed data entry ecosystem and multiple connected business domains.
+
+---
+
+# 2. REPOSITORY-FIRST DEVELOPMENT RULE
+
+Before implementation, inspect the actual repository.
+
+Mandatory documents:
+
+- AGENTS.md
+- PRODUCT.md
+- DESIGN.md
+- design-system/ctms-enterprise/MASTER.md
+- docs/masterplan/CTMS_CURRENT_STATE_AUDIT.md
+- docs/masterplan/CTMS_MODULE_INVENTORY.md
+- docs/masterplan/CTMS_FUNCTIONAL_GAP_ANALYSIS.md
+- docs/masterplan/CTMS_MASTER_ARCHITECTURE.md
+- docs/masterplan/CTMS_DATABASE_ARCHITECTURE.md
+- docs/masterplan/CTMS_SECURITY_ARCHITECTURE.md
+- docs/masterplan/CTMS_API_SPECIFICATION.md
+- docs/masterplan/CTMS_FINANCIAL_FORMULA_CATALOG.md
+- docs/masterplan/CTMS_TEST_STRATEGY.md
+- docs/masterplan/CTMS_OPERATIONAL_RUNBOOK.md
+- Current source files, routes, services, migrations, tests, and frontend components.
+
+Inspect the current implementation of:
+
+- src/features/data-input/
+- src/server/routes/dataInputRoutes.ts
+- src/server/services/
+- src/server/db/
+- src/server/security/
+- src/config/
+- src/types/
+- supabase/migrations/
+- src/server/db/migrations/
+
+Discover the real data input paths in every module.
+
+Do not assume that documentation fully reflects implementation.
+
+For every finding, classify it as:
+
+- IMPLEMENTED_AND_VERIFIED
+- IMPLEMENTED_NOT_FULLY_TESTED
+- PARTIALLY_IMPLEMENTED
+- DOCUMENTED_ONLY
+- NOT_IMPLEMENTED
+- BLOCKED_BY_EXTERNAL_CREDENTIALS
+- NEEDS_REFACTORING
+- NEEDS_BUSINESS_DECISION
+
+Never claim a feature is implemented merely because a route, interface, table, or documentation entry exists.
+
+---
+
+# 3. PRODUCT VISION
+
+Transform CTMS into:
+
+**CTMS Enterprise — Unified Corporate Financial Operating System**
+
+The platform must integrate:
+
+1. Central Data Input.
+2. Master Data Management.
+3. Organization and Entity Management.
+4. Cash Management.
+5. Bank Account Management.
+6. Cash Position Management.
+7. Cash Flow Management.
+8. Cash Flow Forecasting.
+9. Accounts Receivable.
+10. Accounts Payable.
+11. Working Capital.
+12. Inventory.
+13. Budget Management.
+14. Financial Planning and Analysis.
+15. Treasury Management.
+16. Debt and Loan Management.
+17. Liquidity Management.
+18. Bank Reconciliation.
+19. Payment Management.
+20. Collection Management.
+21. Financial Accounting.
+22. General Ledger.
+23. Financial Statements.
+24. Tax Management.
+25. Fixed Asset Management.
+26. Financial Ratios.
+27. Financial Forecast Engine.
+28. Scenario Management.
+29. Stress Testing.
+30. FX Intelligence.
+31. Interest Rate Intelligence.
+32. Macroeconomic Intelligence.
+33. Commodity Intelligence.
+34. Financial Risk Management.
+35. Covenant Monitoring.
+36. Consolidation.
+37. Intercompany Management.
+38. Financial Reporting.
+39. Executive Intelligence.
+40. Financial Control Tower.
+41. AI Financial Copilot.
+42. Audit and Governance.
+43. Integration Management.
+44. Document Management.
+45. Data Quality Management.
+46. Approval Management.
+47. Workflow Automation.
+48. Enterprise Search.
+49. System Monitoring.
+50. Enterprise Administration.
+
+Preserve the existing official module catalogs and reconcile their different scopes. Do not silently replace the existing 8-phase, 66-module, 998-submodule audit catalog or the separate 52-module master prompt catalog.
+
+---
+
+# 4. CORE ARCHITECTURAL PRINCIPLE
+
+Implement a:
+
+## CENTRALIZED DATA INTAKE + DISTRIBUTED DOMAIN OWNERSHIP ARCHITECTURE
+
+The system must follow these principles:
+
+1. One governed input ecosystem.
+2. One canonical data contract for each business entity.
+3. One authoritative owner for each business domain.
+4. One canonical identity for each source transaction.
+5. One consistent transaction lifecycle.
+6. One shared validation framework.
+7. One shared approval orchestration framework.
+8. One traceable event communication mechanism.
+9. One enterprise data lineage framework.
+10. One governed financial calculation framework.
+
+The Central Data Input Hub is the unified entry point.
+
+However:
+
+- AR owns customer receivables.
+- AP owns supplier payables.
+- Cash Management owns operational cash transactions.
+- Bank Reconciliation owns reconciliation decisions.
+- Treasury owns treasury instruments and liquidity decisions.
+- Budget Management owns approved budget versions.
+- Accounting owns journal and ledger posting.
+- Tax owns tax records and tax-specific workflows.
+- Risk Management owns risk assessments.
+- Control Tower owns enterprise exceptions and their lifecycle.
+
+Other modules may consume authorized data but must not directly modify another domain's authoritative records without using the owner's approved command or service interface.
+
+Do not build a giant shared transaction table that mixes unrelated business entities.
+
+---
+
+# 5. TARGET ARCHITECTURE
+
+Design the following architecture:
+
+LAYER 1 — DATA SOURCES
+- Manual input.
+- Excel and CSV.
+- PDF and scanned documents.
+- Bank statements.
+- ERP systems.
+- Accounting systems.
+- Tax platforms.
+- External APIs.
+- SFTP.
+- Webhooks.
+- Scheduled data feeds.
+- Existing CTMS modules.
+
+LAYER 2 — CENTRAL DATA INTAKE
+- Input Workspace.
+- Bulk Import Center.
+- Document Intake.
+- API Gateway.
+- Integration Gateway.
+- Source Registry.
+- Data Mapping Studio.
+- Import Template Manager.
+
+LAYER 3 — DATA GOVERNANCE
+- Validation Engine.
+- Duplicate Detection.
+- Idempotency.
+- Data Quality.
+- Reference Data Validation.
+- Master Data Matching.
+- Data Classification.
+- Approval Routing.
+- Quarantine and Rejection Management.
+
+LAYER 4 — CANONICAL DATA FOUNDATION
+- Canonical Data Model.
+- Canonical Transaction Identity.
+- Document Registry.
+- Source Record Registry.
+- Data Lineage.
+- Data Versioning.
+- Domain Ownership Registry.
+- Financial Period Registry.
+- Entity and Tenant Context.
+
+LAYER 5 — DOMAIN PROCESSING
+- Cash.
+- Bank.
+- AR.
+- AP.
+- Treasury.
+- Budget.
+- Forecast.
+- Accounting.
+- Tax.
+- Inventory.
+- Fixed Assets.
+- Risk.
+- Consolidation.
+
+LAYER 6 — WORKFLOW AND EVENT ORCHESTRATION
+- Event Publisher.
+- Transactional Outbox.
+- Event Dispatcher.
+- Workflow Engine.
+- Approval Engine.
+- Retry and Dead-Letter Handling.
+- Exception Handling.
+- Cross-Module Process Manager.
+
+LAYER 7 — FINANCIAL INTELLIGENCE
+- Financial Calculation Engine.
+- Financial Analytics.
+- Forecasting.
+- Scenario Analysis.
+- Risk Analysis.
+- Financial Ratios.
+- Data Mart.
+- KPI Engine.
+
+LAYER 8 — CONSUMPTION
+- Executive Dashboard.
+- Financial Control Tower.
+- Reports.
+- AI Financial Copilot.
+- Audit Workspace.
+- Enterprise Search.
+- Notifications.
+
+Create a detailed architecture diagram and map all existing components to these layers.
+
+---
+
+# 6. CENTRAL DATA INPUT HUB — COMPLETE MODULE DESIGN
+
+Expand the existing Pusat Input Data rather than replacing it.
+
+Create or improve the following submodules.
+
+## DI-01 — Unified Input Workspace
+
+Provide a centralized input interface.
+
+Input categories:
+
+- Organization.
+- Company.
+- Branch.
+- Department.
+- Cost Center.
+- Profit Center.
+- Chart of Accounts.
+- Customer.
+- Vendor.
+- Counterparty.
+- Bank.
+- Bank Account.
+- Cash Transaction.
+- Cash Receipt.
+- Cash Disbursement.
+- Customer Invoice.
+- Customer Receipt.
+- Customer Credit Note.
+- Supplier Invoice.
+- Supplier Payment.
+- Supplier Credit Note.
+- Inventory Item.
+- Inventory Movement.
+- Budget.
+- Budget Actual.
+- Revenue.
+- Operating Expense.
+- CAPEX.
+- Fixed Asset.
+- Loan.
+- Loan Drawdown.
+- Loan Repayment.
+- Deposit.
+- Investment.
+- FX Transaction.
+- FX Exposure.
+- Exchange Rate.
+- Interest Rate.
+- Tax Transaction.
+- Journal Input.
+- Opening Balance.
+- Financial Statement Input.
+- Bank Statement.
+- Intercompany Transaction.
+- Contract.
+- Supporting Document.
+- Other approved financial data.
+
+Input interface capabilities:
+
+- Guided input.
+- Dynamic forms.
+- Conditional fields.
+- Dependent dropdowns.
+- Multi-company selection subject to permissions.
+- Multi-currency input.
+- Attachment support.
+- Draft saving.
+- Input validation.
+- Preview.
+- Submit.
+- Resubmit.
+- Approval tracking.
+- Submission history.
+- Data lineage display.
+
+Do not expose all fields to every user. Forms must be generated based on the user's permission, domain, entity scope, and transaction type.
+
+## DI-02 — Bulk Import Center
+
+Support:
+
+- CSV.
+- XLSX.
+- XLS where safely supported.
+- Structured JSON.
+- Approved API payloads.
+- Bank statement formats.
+- Other supported document formats.
+
+Features:
+
+1. Download templates.
+2. Upload files.
+3. Detect file structure.
+4. Preview rows.
+5. Map columns.
+6. Save mapping templates.
+7. Validate records.
+8. Identify duplicates.
+9. Show row-level errors.
+10. Allow correction.
+11. Import valid rows.
+12. Quarantine invalid rows.
+13. Generate import reports.
+14. Track import history.
+15. Retry failed records safely.
+16. Export rejected rows.
+17. Support batch limits and asynchronous jobs for large files.
+
+A partial import must have explicitly defined atomicity rules.
+
+Never silently discard failed rows.
+
+## DI-03 — Document Intake
+
+Support:
+
+- Supplier invoices.
+- Customer invoices.
+- Purchase orders.
+- Sales orders.
+- Receipts.
+- Payment proof.
+- Bank statements.
+- Tax documents.
+- Contracts.
+- Loan agreements.
+- Asset documents.
+- Other financial evidence.
+
+Provide:
+
+- File validation.
+- MIME verification.
+- Secure storage.
+- Malware scanning integration where available.
+- SHA-256 document fingerprint.
+- OCR adapter.
+- Extracted-field review.
+- Document-to-transaction linking.
+- Document versioning.
+- Retention policy.
+- Access control.
+- Download audit trail.
+
+OCR and AI extraction must produce proposed values, never silently post financial transactions.
+
+## DI-04 — Integration Gateway
+
+Create a standard connector framework for:
+
+- ERP.
+- Accounting software.
+- Banks.
+- Payment providers.
+- Tax platforms.
+- Payroll.
+- Inventory.
+- CRM.
+- External data providers.
+
+Each connector must define:
+
+- Provider.
+- Tenant.
+- Company.
+- Authentication method.
+- Credential reference.
+- Data direction.
+- Supported entities.
+- Field mapping.
+- Sync frequency.
+- Last successful synchronization.
+- Error status.
+- Retry policy.
+- Rate limit.
+- Health status.
+- Audit history.
+
+Never expose secrets in frontend code, logs, or error responses.
+
+## DI-05 — Data Mapping Studio
+
+Provide:
+
+- Source-to-canonical mapping.
+- Source-to-COA mapping.
+- Source-to-cost-center mapping.
+- Source-to-company mapping.
+- Currency mapping.
+- Counterparty matching.
+- Transaction type mapping.
+- Tax code mapping.
+- Branch and department mapping.
+- Custom field mapping.
+
+Features:
+
+- Automatic mapping suggestions.
+- Manual mapping.
+- Mapping preview.
+- Mapping validation.
+- Mapping versioning.
+- Mapping approval.
+- Effective dates.
+- Reusable mapping profiles.
+- Mapping history.
+
+Never auto-approve a high-impact mapping without an authorized policy.
+
+## DI-06 — Central Validation Engine
+
+Create reusable validation services.
+
+Validation levels:
+
+A. File validation.
+B. Schema validation.
+C. Data type validation.
+D. Required field validation.
+E. Reference validation.
+F. Business rule validation.
+G. Financial validation.
+H. Period validation.
+I. Permission validation.
+J. Duplicate validation.
+K. Cross-module validation.
+L. Reconciliation validation.
+
+Each validation result must contain:
+
+- Rule ID.
+- Rule version.
+- Record ID.
+- Severity.
+- Error code.
+- Human-readable explanation.
+- Field reference.
+- Expected condition.
+- Actual value where safe.
+- Suggested correction.
+- Validation timestamp.
+
+Standard statuses:
+
+- RECEIVED
+- PARSING
+- MAPPED
+- VALIDATING
+- VALID
+- WARNING
+- INVALID
+- DUPLICATE
+- QUARANTINED
+- NEEDS_REVIEW
+- READY_FOR_APPROVAL
+- APPROVED
+- REJECTED
+- PROCESSING
+- POSTED
+- FAILED
+- CANCELLED
+- REVERSED
+
+Do not allow invalid records to flow into financial calculations.
+
+## DI-07 — Duplicate Detection and Idempotency
+
+Implement duplicate detection at multiple levels:
+
+- Source file.
+- Document fingerprint.
+- Invoice number.
+- Transaction reference.
+- Bank transaction reference.
+- External source ID.
+- Tenant and company.
+- Amount and date.
+- Counterparty.
+- Composite business key.
+
+Use idempotency keys for retry-safe processing.
+
+Distinguish:
+
+- Exact duplicate.
+- Probable duplicate.
+- Similar but legitimate transaction.
+- Repeated event.
+- Reprocessed import.
+- Corrected version.
+
+Do not reject legitimate recurring transactions merely because their amounts and descriptions match.
+
+## DI-08 — Data Quality Center
+
+Monitor:
+
+- Completeness.
+- Accuracy.
+- Validity.
+- Consistency.
+- Uniqueness.
+- Timeliness.
+- Referential integrity.
+- Reconciliation quality.
+
+Provide:
+
+- Data quality score.
+- Issues by domain.
+- Issues by company.
+- Issues by source.
+- Aging of unresolved issues.
+- Root-cause classification.
+- Remediation ownership.
+- Remediation SLA.
+- Trend analysis.
+
+## DI-09 — Approval and Review Queue
+
+Support:
+
+- Maker-checker.
+- Multi-level approvals.
+- Amount-based approval.
+- Entity-based approval.
+- Department-based approval.
+- Cost-center-based approval.
+- Risk-based escalation.
+- Delegation.
+- Rejection.
+- Return for correction.
+- Escalation.
+- Segregation of Duties.
+
+The same individual must not approve their own restricted transaction where SoD policy prohibits it.
+
+## DI-10 — Posting and Distribution Engine
+
+Once a record is validated and authorized:
+
+1. Identify its canonical entity.
+2. Resolve its domain owner.
+3. Execute the domain command.
+4. Persist the domain result.
+5. Publish the resulting event using a reliable mechanism.
+6. Notify downstream consumers.
+7. Record processing status.
+8. Preserve the original source reference.
+9. Record all errors and retries.
+
+The distribution engine must not create duplicate domain records.
+
+## DI-11 — Data Lineage and Audit Explorer
+
+Provide end-to-end traceability:
+
+Source document
+→ Import batch
+→ Source record
+→ Canonical record
+→ Approval
+→ Domain transaction
+→ Financial event
+→ Ledger posting
+→ Reconciliation
+→ Report
+→ KPI.
+
+Users with sufficient permissions must be able to navigate this chain.
+
+## DI-12 — Import Monitoring Center
+
+Monitor:
+
+- Import volume.
+- Successful rows.
+- Failed rows.
+- Rejected rows.
+- Duplicate rows.
+- Processing duration.
+- Retry count.
+- Integration health.
+- Data quality.
+- Pending approvals.
+- Dead-letter records.
+
+Provide operational dashboards and downloadable reports.
+
+---
+
+# 7. CANONICAL DATA MODEL
+
+Create a canonical data contract for every important business entity.
+
+At minimum, establish common metadata fields where applicable:
+
+- id
+- tenant_id
+- company_id
+- branch_id
+- department_id
+- cost_center_id
+- profit_center_id
+- source_system
+- source_record_id
+- source_batch_id
+- document_id
+- transaction_id
+- correlation_id
+- idempotency_key
+- version
+- status
+- created_by
+- created_at
+- updated_by
+- updated_at
+- approved_by
+- approved_at
+- posted_at
+
+Use appropriate domain-specific fields rather than forcing every entity to have identical financial attributes.
+
+Financial values must use exact decimal handling.
+
+Requirements:
+
+- Preserve Decimal.js conventions.
+- Never use JavaScript floating-point arithmetic for authoritative financial calculations.
+- Store monetary values using the established exact-decimal database conventions.
+- Always store currency codes.
+- Distinguish transaction currency, functional currency, and reporting currency.
+- Preserve original transaction values.
+- Record exchange-rate source and effective date.
+- Preserve rounding policy and calculation version.
+
+Create a canonical data dictionary containing:
+
+- Entity.
+- Field.
+- Description.
+- Data type.
+- Required/optional.
+- Validation rule.
+- Source.
+- Domain owner.
+- Sensitivity classification.
+- Retention policy.
+- Downstream consumers.
+
+---
+
+# 8. DOMAIN OWNERSHIP AND DATA GOVERNANCE
+
+Create a Domain Ownership Registry.
+
+Each domain must declare:
+
+- Domain code.
+- Domain name.
+- Authoritative tables.
+- Authoritative service.
+- Read interfaces.
+- Write commands.
+- Published events.
+- Consumed events.
+- Business owner.
+- Technical owner.
+- Access policy.
+- Data retention policy.
+
+Enforce these rules:
+
+1. Only the owning domain may modify authoritative records.
+2. Other domains must use approved read APIs, services, or events.
+3. Do not create uncontrolled direct cross-domain SQL writes.
+4. Do not duplicate financial master records.
+5. Use stable foreign keys and canonical identifiers.
+6. Track source and derived data separately.
+7. Preserve historical versions when required.
+8. Implement effective-date handling for reference data.
+9. Respect tenant and company isolation.
+10. Record sensitive data access.
+
+Create a Module Integration Registry containing all source-target relationships.
+
+---
+
+# 9. CROSS-MODULE EVENT ARCHITECTURE
+
+Implement a reliable event-driven communication layer.
+
+Standard event envelope:
+
+- event_id
+- event_type
+- event_version
+- tenant_id
+- company_id
+- aggregate_type
+- aggregate_id
+- source_domain
+- correlation_id
+- causation_id
+- idempotency_key
+- occurred_at
+- published_at
+- payload_reference
+- actor_id
+- schema_version
+
+Do not place unnecessary sensitive financial or personal data in event payloads.
+
+Use references where appropriate.
+
+Implement:
+
+- Transactional Outbox.
+- Event Dispatcher.
+- Consumer Registry.
+- Idempotent Consumers.
+- Retry Policy.
+- Dead-Letter Queue.
+- Event Replay Controls.
+- Event Versioning.
+- Event Monitoring.
+- Event Audit History.
+
+For the current SQLite runtime, choose a design compatible with the existing database and deployment constraints. A persistent outbox and worker may be implemented without prematurely introducing distributed infrastructure.
+
+For PostgreSQL production, define a compatible implementation.
+
+Do not create a split-brain database architecture.
+
+Events must be delivered at least once where the infrastructure provides that guarantee, and consumers must be idempotent.
+
+Do not claim exactly-once delivery without proving the end-to-end guarantees.
+
+---
+
+# 10. REQUIRED CROSS-MODULE BUSINESS WORKFLOWS
+
+Build an integration matrix and implement workflows in stages.
+
+## WF-01 — Purchase-to-Pay
+
+Input:
+- Supplier invoice.
+- Purchase order.
+- Goods/service receipt.
+- Tax document.
+
+Flow:
+Central Input
+→ Validation
+→ AP
+→ Budget Control
+→ Approval
+→ Payment Planning
+→ Treasury
+→ Payment Execution
+→ Bank Reconciliation
+→ Accounting
+→ Tax
+→ Cash Forecast
+→ Control Tower
+→ Executive Dashboard.
+
+## WF-02 — Order-to-Cash
+
+Input:
+- Sales invoice.
+- Customer contract.
+- Delivery evidence.
+
+Flow:
+Central Input
+→ Validation
+→ AR
+→ Revenue Process
+→ Tax
+→ Collection
+→ Bank Reconciliation
+→ Cash Management
+→ Accounting
+→ Working Capital
+→ Cash Forecast
+→ Control Tower
+→ Executive Dashboard.
+
+## WF-03 — Cash Management
+
+Input:
+- Cash receipt.
+- Cash disbursement.
+- Bank statement.
+
+Flow:
+Central Input
+→ Cash Transaction
+→ Approval
+→ Payment/Receipt Processing
+→ Bank Reconciliation
+→ Cash Position
+→ Cash Flow
+→ Accounting
+→ Forecast
+→ Control Tower.
+
+## WF-04 — Budget-to-Actual
+
+Flow:
+Budget Input
+→ Validation
+→ Approval
+→ Budget Version
+→ Actual Transactions
+→ Account and Cost Center Mapping
+→ Budget Consumption
+→ Variance Analysis
+→ Forecast Update
+→ Control Tower
+→ Executive Dashboard.
+
+Keep budget, actual, and forecast as separate data categories.
+
+## WF-05 — Debt and Treasury
+
+Input:
+- Loan agreement.
+- Drawdown.
+- Repayment.
+- Interest rate.
+- Covenant.
+
+Flow:
+Central Input
+→ Debt Management
+→ Schedule Engine
+→ Interest Calculation
+→ Liquidity Forecast
+→ Covenant Monitoring
+→ Risk Engine
+→ Accounting
+→ Control Tower
+→ Executive Dashboard.
+
+## WF-06 — FX Management
+
+Input:
+- FX exposure.
+- Exchange rate.
+- FX transaction.
+- Hedge details.
+
+Flow:
+Central Input
+→ FX Intelligence
+→ Exposure Aggregation
+→ Hedge Analysis
+→ Scenario and Sensitivity
+→ Accounting
+→ Cash Forecast
+→ Risk
+→ Executive Dashboard.
+
+## WF-07 — Bank Reconciliation
+
+Input:
+- Bank statement.
+
+Flow:
+Statement Intake
+→ Parsing
+→ Validation
+→ Duplicate Detection
+→ Matching Engine
+→ Ambiguity Review
+→ Reconciliation Approval
+→ Cash Position
+→ Accounting
+→ Audit Trail
+→ Control Tower.
+
+## WF-08 — Financial Close
+
+Flow:
+Operational Transactions
+→ Subledger Completion
+→ Reconciliation
+→ Journal Review
+→ Adjustments
+→ Period Close Checklist
+→ Period Lock
+→ Financial Statements
+→ Ratio Analysis
+→ Consolidation
+→ Management Reporting.
+
+## WF-09 — Intercompany
+
+Flow:
+Intercompany Transaction
+→ Counterparty Matching
+→ Due-To/Due-From Matching
+→ Confirmation
+→ Difference Resolution
+→ Elimination
+→ Consolidation
+→ Group Reporting.
+
+## WF-10 — Financial Exception Management
+
+Flow:
+Transaction or Data Quality Signal
+→ Rule Evaluation
+→ Exception Detection
+→ Classification
+→ Assignment
+→ Investigation
+→ Resolution
+→ Independent Verification
+→ Closure.
+
+Preserve the existing seven-stage Financial Control Tower exception lifecycle and its Segregation of Duties controls.
+
+---
+
+# 11. ACCOUNTING AND FINANCIAL INTEGRITY
+
+This transformation must preserve financial correctness.
+
+Implement a controlled accounting event and posting architecture.
+
+Requirements:
+
+1. Distinguish source transactions from accounting journals.
+2. Define accounting event types.
+3. Define journal generation rules.
+4. Version posting rules.
+5. Enforce balanced journals.
+6. Enforce valid fiscal periods.
+7. Respect period locks.
+8. Support reversal rather than destructive deletion of posted entries.
+9. Preserve original source references.
+10. Prevent duplicate journal posting.
+11. Record posting timestamps.
+12. Maintain subledger-to-GL reconciliation.
+13. Preserve audit history.
+14. Apply exact decimal arithmetic.
+15. Support appropriate PSAK/IFRS accounting policies.
+
+Do not automatically post a journal simply because a file has been imported.
+
+A transaction may be imported, validated, approved, recognized, posted, paid, and reconciled at different times.
+
+Define these business states explicitly.
+
+For financial statement inputs, preserve the distinction between user-entered statement data, operational ledger-derived balances, and externally imported financial statements.
+
+Do not combine these sources without explicit reconciliation and provenance.
+
+---
+
+# 12. CROSS-MODULE DATA SYNCHRONIZATION
+
+Build a dependency graph for all modules.
+
+For every module, identify:
+
+- Input entities.
+- Owned entities.
+- Read dependencies.
+- Write commands.
+- Published events.
+- Consumed events.
+- Derived calculations.
+- Dashboard dependencies.
+- Reporting dependencies.
+- Approval dependencies.
+- Exception rules.
+
+Create an automated integration coverage matrix.
+
+A module integration must be considered complete only if:
+
+1. Source data is identifiable.
+2. Data contract is defined.
+3. Ownership is defined.
+4. Validation is defined.
+5. Event or service communication exists.
+6. Consumer behavior is implemented.
+7. Duplicate handling is implemented.
+8. Failure handling is implemented.
+9. Audit trail exists.
+10. Integration tests pass.
+
+Do not mark two modules as integrated simply because they share a database.
+
+---
+
+# 13. FINANCIAL DATA LINEAGE
+
+Implement a Data Lineage Explorer.
+
+Users must be able to answer:
+
+- Where did this value originate?
+- Which source document supports it?
+- Which user submitted it?
+- Which validation rules were applied?
+- Which approval was granted?
+- Which module owns the transaction?
+- Which downstream modules consumed it?
+- Which financial formulas used it?
+- Which report contains it?
+- Which dashboard KPI depends on it?
+- Has it been corrected, reversed, or superseded?
+
+Create lineage for:
+
+- Cash.
+- AR.
+- AP.
+- Budget.
+- Actuals.
+- Forecast.
+- Loans.
+- FX.
+- Tax.
+- Journal.
+- Financial statements.
+- Consolidation.
+- Risk metrics.
+- Executive KPIs.
+
+---
+
+# 14. EXECUTIVE INTEGRATION DASHBOARD
+
+Create an Enterprise Integration Overview.
+
+Show:
+
+- Total source records.
+- Valid records.
+- Invalid records.
+- Pending approval.
+- Posted transactions.
+- Failed processes.
+- Duplicate records.
+- Reconciliation exceptions.
+- Cross-module processing status.
+- Event delivery failures.
+- Integration health.
+- Data quality score.
+- Unresolved data lineage issues.
+
+Provide filters:
+
+- Tenant.
+- Company.
+- Branch.
+- Department.
+- Domain.
+- Source system.
+- Transaction type.
+- Status.
+- Date range.
+- Currency.
+
+Every metric must have a drill-down path to the underlying records.
+
+Separate actual, forecast, and AI interpretation.
+
+---
+
+# 15. AI-ASSISTED INPUT AND FINANCIAL INTELLIGENCE
+
+Enhance the existing governed AI Treasury Copilot without compromising financial controls.
+
+Potential capabilities:
+
+- Document classification.
+- Invoice field extraction.
+- Import template recommendation.
+- COA mapping suggestion.
+- Counterparty matching suggestion.
+- Data quality explanation.
+- Duplicate investigation assistance.
+- Reconciliation recommendation.
+- Cross-module workflow explanation.
+- Financial anomaly explanation.
+- Executive summary.
+
+Rules:
+
+1. AI output is a recommendation, not an authoritative transaction.
+2. AI must never invent financial data.
+3. Every recommendation must reference source records.
+4. Confidence must be displayed.
+5. Low-confidence cases require human review.
+6. AI cannot bypass approval.
+7. AI cannot post a journal autonomously without a separately authorized, governed workflow.
+8. AI must not override tenant isolation or RBAC.
+9. Prompt injection from documents must be treated as untrusted input.
+10. Log model, prompt version, source references, and decision outcome.
+11. Provide deterministic fallback.
+12. Do not expose credentials.
+
+---
+
+# 16. USER EXPERIENCE AND DESIGN
+
+Preserve the CTMS Enterprise design system.
+
+The new interface must feel like a coherent enterprise financial platform.
+
+Create:
+
+1. Unified Input Dashboard.
+2. Input Workspace.
+3. Import Center.
+4. Document Intake.
+5. Mapping Studio.
+6. Validation Results.
+7. Duplicate Review.
+8. Approval Queue.
+9. Processing Monitor.
+10. Data Quality Dashboard.
+11. Data Lineage Explorer.
+12. Integration Registry.
+13. Workflow Explorer.
+14. Event Monitor.
+15. Cross-Module Integration Matrix.
+
+UX principles:
+
+- Clear navigation.
+- Minimal repetitive input.
+- Guided workflows.
+- Contextual help.
+- Consistent terminology.
+- Responsive layout.
+- Keyboard accessibility.
+- Accessible tables and charts.
+- Clear financial number formatting.
+- Clear error explanations.
+- Visible transaction status.
+- Drill-down navigation.
+- Avoid unnecessary modal chains.
+- Do not introduce decorative UI that reduces information density.
+
+Maintain established brand colors, typography, tokens, primitives, and accessibility rules.
+
+Do not redesign unrelated screens without a demonstrated need.
+
+---
+
+# 17. SECURITY, RBAC, AND GOVERNANCE
+
+Preserve existing 15-role RBAC and all applicable dynamic permission overrides.
+
+Enforce:
+
+- Tenant isolation.
+- Company scope.
+- Domain permissions.
+- Input permissions.
+- Import permissions.
+- Approval permissions.
+- Posting permissions.
+- Export permissions.
+- Document access permissions.
+- Data lineage permissions.
+- Integration administration permissions.
+
+Implement:
+
+- Maker-checker.
+- Segregation of Duties.
+- Immutable audit events.
+- Secure attachment storage.
+- Secret redaction.
+- Input sanitization.
+- Rate limiting.
+- Secure error handling.
+- CSRF protection where applicable.
+- API authorization.
+- RLS for PostgreSQL.
+- Equivalent application-level isolation for SQLite.
+
+Every new table must be assessed for tenant isolation and authorization.
+
+Never assume a frontend permission check is sufficient.
+
+Never expose sensitive data through cross-module search or event payloads.
+
+---
+
+# 18. DATABASE AND MIGRATION STRATEGY
+
+Preserve the existing dual-dialect architecture and authoritative database rules.
+
+Every schema change must have a documented migration strategy for:
+
+- SQLite.
+- Supabase PostgreSQL.
+
+For each new entity:
+
+1. Define ownership.
+2. Define primary key.
+3. Define tenant scope.
+4. Define company scope where relevant.
+5. Define foreign keys.
+6. Define unique constraints.
+7. Define indexes.
+8. Define retention requirements.
+9. Define audit requirements.
+10. Define RLS policies where applicable.
+11. Define rollback or forward-recovery strategy.
+12. Define migration parity tests.
+
+Do not create bidirectional database synchronization.
+
+Do not drop or rename production columns without a safe migration plan.
+
+Prefer expand-migrate-contract:
+
+- Expand schema.
+- Support old and new paths temporarily.
+- Backfill and validate.
+- Migrate consumers.
+- Remove obsolete paths only after proof and approval.
+
+Do not modify existing financial data destructively.
+
+---
+
+# 19. API DESIGN
+
+Create consistent API contracts.
+
+Suggested endpoint groups:
+
+/api/data-input/*
+/api/data-intake/*
+/api/data-mapping/*
+/api/data-validation/*
+/api/data-quality/*
+/api/data-lineage/*
+/api/integration-hub/*
+/api/workflow/*
+/api/events/*
+/api/module-integration/*
+/api/domain-registry/*
+
+These are proposed namespaces, not mandatory names. Reuse existing APIs where appropriate.
+
+For every endpoint define:
+
+- Method.
+- Path.
+- Request schema.
+- Response schema.
+- Authentication.
+- Authorization.
+- Tenant scope.
+- Validation.
+- Error codes.
+- Idempotency behavior.
+- Audit behavior.
+- Rate limits.
+- Pagination.
+- Versioning.
+
+Do not duplicate existing endpoint functionality under new names without a migration reason.
+
+Use backward-compatible changes where possible.
+
+---
+
+# 20. TESTING STRATEGY
+
+Create automated tests for:
+
+## Central Input
+- Manual entry.
+- Bulk import.
+- Invalid files.
+- Invalid rows.
+- Missing fields.
+- Mapping failures.
+- Duplicate documents.
+- Duplicate transactions.
+- Partial import.
+- Retry.
+- Resubmission.
+
+## Cross-Module Integration
+- AR to Cash Forecast.
+- AP to Cash Forecast.
+- AP to Payment.
+- Payment to Bank Reconciliation.
+- Bank Reconciliation to Cash Position.
+- Cash to Accounting.
+- Budget to Actual.
+- Actual to Forecast.
+- Debt to Liquidity.
+- FX to Risk.
+- Tax to Accounting.
+- Intercompany to Consolidation.
+- Exception to Control Tower.
+
+## Data Integrity
+- Idempotency.
+- Concurrent submissions.
+- Transaction rollback.
+- Event retry.
+- Dead-letter handling.
+- Version conflict.
+- Referential integrity.
+- Tenant isolation.
+- Company isolation.
+- Duplicate journal prevention.
+
+## Financial Integrity
+- Decimal precision.
+- Debit-credit balance.
+- Currency conversion.
+- Period locks.
+- Reversal.
+- Reconciliation.
+- Forecast separation.
+- Formula registry.
+- Financial report consistency.
+
+## Security
+- Unauthorized input.
+- Cross-tenant access.
+- Cross-company access.
+- Unauthorized approval.
+- Self-approval restrictions.
+- Sensitive document access.
+- Secret redaction.
+- RLS policy tests.
+
+Create:
+
+- Unit tests.
+- Integration tests.
+- API contract tests.
+- Database migration tests.
+- End-to-end tests.
+- Regression tests.
+- Golden financial tests.
+
+Do not claim tests passed unless they were actually executed.
+
+---
+
+# 21. IMPLEMENTATION ROADMAP
+
+Do not implement the entire transformation in one uncontrolled change.
+
+Execute in waves.
+
+## WAVE 0 — CURRENT-STATE DISCOVERY
+
+Deliver:
+
+- Actual input path inventory.
+- Existing module integration matrix.
+- Domain ownership assessment.
+- Database schema assessment.
+- API dependency map.
+- Workflow dependency map.
+- Existing data duplication analysis.
+- Existing data lineage assessment.
+- Risk register.
+- Implementation plan.
+
+No destructive changes.
+
+## WAVE 1 — DATA FOUNDATION
+
+Implement:
+
+- Canonical data contracts.
+- Domain ownership registry.
+- Source registry.
+- Transaction identity.
+- Correlation ID.
+- Idempotency.
+- Data dictionary.
+- Data lineage foundation.
+- Central validation contracts.
+
+Acceptance:
+
+All new input records can be traced to a source and an authoritative domain.
+
+## WAVE 2 — CENTRAL INPUT HUB
+
+Implement:
+
+- Unified Input Workspace.
+- Bulk Import Center.
+- Mapping Studio.
+- Validation Engine.
+- Duplicate Detection.
+- Data Quality Center.
+- Import Monitoring.
+
+Acceptance:
+
+All selected priority domains can enter through the centralized intake architecture.
+
+## WAVE 3 — CROSS-MODULE INTEGRATION
+
+Implement:
+
+- Transactional Outbox.
+- Event Dispatcher.
+- Event Registry.
+- Consumer Registry.
+- Retry and dead-letter handling.
+- Module Integration Matrix.
+- Workflow Orchestration.
+
+Start with:
+
+1. AP.
+2. AR.
+3. Cash.
+4. Bank Reconciliation.
+5. Budget.
+6. Treasury.
+7. Forecast.
+8. Accounting.
+
+Acceptance:
+
+Priority workflows operate end-to-end without duplicate financial records.
+
+## WAVE 4 — ENTERPRISE FINANCIAL WORKFLOWS
+
+Implement:
+
+- Purchase-to-Pay.
+- Order-to-Cash.
+- Cash Management.
+- Budget-to-Actual.
+- Debt-to-Liquidity.
+- FX-to-Risk.
+- Bank Reconciliation.
+- Financial Close.
+- Intercompany Consolidation.
+
+Acceptance:
+
+Business events produce consistent downstream results with full traceability.
+
+## WAVE 5 — DATA INTELLIGENCE
+
+Implement:
+
+- Data Lineage Explorer.
+- Integration Dashboard.
+- Data Quality Analytics.
+- Cross-Module Search.
+- Exception Analytics.
+- Financial Data Mart.
+
+Acceptance:
+
+Every key financial KPI can be traced to validated source records and formulas.
+
+## WAVE 6 — AI AND AUTOMATION
+
+Implement:
+
+- AI Document Extraction.
+- Smart Mapping Suggestions.
+- AI Data Quality Assistant.
+- AI Reconciliation Recommendations.
+- Workflow Automation Builder.
+- AI Financial Copilot enhancements.
+
+Acceptance:
+
+AI remains governed, explainable, and subject to human authorization.
+
+## WAVE 7 — PRODUCTION READINESS
+
+Implement:
+
+- Migration verification.
+- Security assessment.
+- Performance tests.
+- Backup and recovery.
+- Monitoring.
+- Operational runbooks.
+- Connector sandbox tests.
+- Production provisioning checklist.
+
+Acceptance:
+
+No critical unresolved data integrity, authorization, financial correctness, or operational reliability issue.
+
+---
+
+# 22. PRIORITIZATION FRAMEWORK
+
+Score every feature from 1–5.
+
+Weights:
+
+- Financial data integrity: 25%.
+- Cross-module impact: 20%.
+- Risk reduction: 15%.
+- User productivity: 15%.
+- Security and governance: 10%.
+- Technical feasibility: 10%.
+- Operational cost: 5%.
+
+Prioritize:
+
+P0:
+- Data ownership.
+- Canonical transaction ID.
+- Validation.
+- Idempotency.
+- Data lineage foundation.
+- Central input coverage.
+- Database parity.
+
+P1:
+- Workflow engine.
+- Event architecture.
+- Mapping Studio.
+- Import monitoring.
+- Reconciliation integration.
+- Data quality dashboard.
+- Priority module connections.
+
+P2:
+- OCR.
+- AI mapping.
+- Predictive data quality.
+- Advanced automation.
+- Additional external connectors.
+
+Do not prioritize visual enhancements over financial integrity.
+
+---
+
+# 23. REQUIRED DELIVERABLES
+
+Produce these deliverables in the repository:
+
+1. CTMS_UNIFIED_DATA_HUB_AUDIT.md
+2. CTMS_INPUT_PATH_INVENTORY.md
+3. CTMS_CANONICAL_DATA_MODEL.md
+4. CTMS_DOMAIN_OWNERSHIP_MATRIX.md
+5. CTMS_MASTER_DATA_DICTIONARY.md
+6. CTMS_MODULE_INTEGRATION_MATRIX.md
+7. CTMS_CROSS_MODULE_WORKFLOW_CATALOG.md
+8. CTMS_EVENT_CATALOG.md
+9. CTMS_EVENT_ARCHITECTURE.md
+10. CTMS_DATA_LINEAGE_ARCHITECTURE.md
+11. CTMS_VALIDATION_RULE_CATALOG.md
+12. CTMS_IDEMPOTENCY_AND_DUPLICATE_POLICY.md
+13. CTMS_CENTRAL_INPUT_UX_SPECIFICATION.md
+14. CTMS_API_INTEGRATION_SPECIFICATION.md
+15. CTMS_DATABASE_MIGRATION_PLAN.md
+16. CTMS_SECURITY_AND_GOVERNANCE_ASSESSMENT.md
+17. CTMS_TEST_AND_ACCEPTANCE_PLAN.md
+18. CTMS_IMPLEMENTATION_ROADMAP.md
+19. CTMS_PRODUCTION_READINESS_CHECKLIST.md
+20. CTMS_FINAL_IMPLEMENTATION_REPORT.md
+
+Create architecture diagrams using Mermaid where appropriate.
+
+Include tables, examples, API contracts, data structures, workflow states, and acceptance criteria.
+
+---
+
+# 24. NON-NEGOTIABLE ENGINEERING RULES
+
+1. Inspect before implementing.
+2. Preserve all existing working functionality.
+3. Preserve the established design system.
+4. Preserve all financial formulas unless an evidenced defect requires a governed correction.
+5. Preserve RBAC and tenant isolation.
+6. Preserve audit history.
+7. Never delete real financial records.
+8. Never fabricate test results.
+9. Never claim live integration without a real connection test.
+10. Never use floating-point arithmetic for authoritative monetary calculations.
+11. Never allow duplicate journal posting.
+12. Never allow unauthorized cross-domain writes.
+13. Never allow invalid data into authoritative financial records.
+14. Never allow AI to bypass approvals.
+15. Never create uncontrolled SQLite/PostgreSQL synchronization.
+16. Never expose secrets.
+17. Never silently swallow failed imports.
+18. Never silently discard failed events.
+19. Never overwrite historical source data.
+20. Never break existing APIs without an explicit migration plan.
+21. Never assume shared database access means modules are integrated.
+22. Never mark an integration complete without end-to-end evidence.
+
+Maintain the repository's AGENTS.md instructions.
+
+---
+
+# 25. EXECUTION PROTOCOL
+
+Work in this order:
+
+STEP 1:
+Inspect the repository and report the actual current architecture.
+
+STEP 2:
+Map every existing input route, form, import path, API, database table, and external connector.
+
+STEP 3:
+Identify duplicated input pathways and conflicting domain ownership.
+
+STEP 4:
+Create the current-state and target-state integration matrices.
+
+STEP 5:
+Design the canonical data model and domain ownership contracts.
+
+STEP 6:
+Design the Central Data Input Hub expansion.
+
+STEP 7:
+Design the event, workflow, validation, and lineage architecture.
+
+STEP 8:
+Prepare a risk-ranked implementation plan.
+
+STEP 9:
+Implement only the first approved development wave.
+
+STEP 10:
+Run actual tests and report evidence.
+
+STEP 11:
+Continue in small, reviewable implementation increments.
+
+For each implementation wave, report:
+
+- Objective.
+- Existing code inspected.
+- Files changed.
+- Database changes.
+- API changes.
+- UI changes.
+- Security implications.
+- Financial implications.
+- Tests executed.
+- Test results.
+- Remaining risks.
+- Rollback or recovery plan.
+- Completion status.
+
+Use accurate status labels:
+
+- PLANNED
+- IN_PROGRESS
+- IMPLEMENTED
+- TESTED
+- VERIFIED
+- BLOCKED
+- NOT_VERIFIED
+
+Do not label a feature VERIFIED unless the acceptance criteria have been met with actual evidence.
+
+---
+
+# FINAL MISSION
+
+Transform CTMS from a collection of connected financial modules into a governed enterprise financial operating platform.
+
+The user must be able to enter or import business data through one centralized input ecosystem.
+
+The platform must then:
+
+1. Identify the data.
+2. Understand its source.
+3. Map it to a canonical structure.
+4. Validate it.
+5. Detect duplicates.
+6. Verify its business context.
+7. Obtain required approval.
+8. Route it to the authoritative domain.
+9. Process the business transaction.
+10. Publish controlled events.
+11. Update relevant downstream modules.
+12. Recalculate dependent financial metrics.
+13. Update forecasts and dashboards.
+14. Detect exceptions.
+15. Preserve complete data lineage.
+16. Maintain financial and audit integrity.
+
+The final experience must be:
+
+**INPUT ONCE — VALIDATE ONCE — PROCESS THROUGH THE RIGHT DOMAIN — CONNECT EVERY RELEVANT MODULE — TRACE EVERYTHING — REPORT CONSISTENTLY.**
+
+Build this transformation incrementally, safely, and with evidence-based engineering.
+
+Do not merely produce architecture documents. Implement the architecture in the existing repository through controlled, tested, backward-compatible changes.

@@ -1,19 +1,15 @@
-# CTMS Enterprise — Implementation Roadmap (Phases 0–6)
+# CTMS Enterprise — Master Implementation Roadmap (Phases 0–7)
 
-- **Last Verified Against Repository:** 2026-12-08
+**Terakhir Diperbarui:** 2026-12-08  
 
-| Phase | Scope | Status | Key Delivered / Planned Artifacts |
-| --- | --- | --- | --- |
-| **Phase 0** | Technical Due Diligence & Baseline Audit | **COMPLETED** | Real source scan, static sink scan, `CTMS_CURRENT_STATE_AUDIT.md` |
-| **Phase 1** | Core Ledger, Multi-Entity Org, RBAC & Approvals | **COMPLETED** | 15 roles, maker-checker, fiscal period locks, `Decimal.js` engine |
-| **Phase 2** | Treasury, AR/AP, Recon, Budget & 13-Week Forecast | **COMPLETED** | Loans, covenants, FX rates, hybrid forecasting, aging, statements |
-| **Phase 3** | Risk, Macro/Industry/Commodity & UWSAE Engine | **COMPLETED** | Stress tests, sensitivity matrix, UWSAE audit & verification engine |
-| **Phase 4** | 52 Master Modules, 18 Dashboards, 40 ECharts & PDF 1.4 | **COMPLETED** | Unified catalog, binary PDF export, Global Search, EYD V Rupiah |
-| **Phase 5** | Financial Control Tower (10 Panels) & AI Copilot | **COMPLETED** | Migrations `0019`/`0042`, 7-stage Exception SoD, 6 anomaly rules, 8 Copilot intents, 16 living master docs |
-| **Phase 6** | External Production Connectors (Credential-Gated) | **READY FOR PROVISIONING** | Cloud Supabase migration apply, `GEMINI_API_KEY`, Upstash Redis REST, SMTP alert dispatch, bank H2H/ERP adapters |
-
-## Prioritized Phase 6 Production Backlog
-1. **P1 — Cloud Database Provisioning:** Run `supabase/migrations/0001..0042` against target Supabase PostgreSQL project and verify `auth.uid()` JWT claims map cleanly to `public.current_user_tenant_ids()`.
-2. **P1 — Secrets & Rate Limiter:** Configure `GEMINI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in production secret manager.
-3. **P2 — Scheduled Notifications:** Provision `SMTP_*` credentials for overdue approval, covenant warning, and critical exception email digests.
-4. **P3 — Bank & ERP Connectors:** Onboard partner sandbox credentials for automated MT940/CAMT.053 pulls, ISO 20022 payment files, and ERP GL postings.
+| Fase | Ruang Lingkup Utama | Status | Verifikasi |
+| :--- | :--- | :---: | :--- |
+| **Phase 0** | Deep Technical Due Diligence, audit DB runtime (`11111`, `data/ctms.db`), audit dependensi & *doc drift* | **Verified** | `CTMS_INDEPENDENT_TECHNICAL_AUDIT.md` |
+| **Phase 1** | Multi-tenant Foundation, RBAC 15 peran, Auth/Session, `Decimal.js` core, 3 migrasi awal | **Verified** | Suite Phase 1 |
+| **Phase 2** | Treasury, AR/AP, Inventory, Working Capital, 19 Template Industri, FX Revaluation | **Verified** | Suite Phase 2 |
+| **Phase 3** | Forecasting Hybrid (13-Week & Monthly), Budgeting, Scenarios, 30 Laporan, Impor CSV/XLSX | **Verified** | Suite Phase 3 & 4 |
+| **Phase 4** | 52 Modul / 1.353 Submodul, 18 Dashboard Visual ECharts, 40 Grafik, Global Search, PDF 1.4, EYD V Rupiah | **Verified** | `masterModulesAndDashboards.test.ts` |
+| **Phase 5** | Module Inventory & System Audit (8 Phase / 66 Modul / 998 Submodul), UWSAE, 100% RLS | **Verified** | `moduleInventoryAudit.test.ts` |
+| **Phase 6** | Module 11 Financial Control Tower (10 panel + eksepsi 7-tahap SoD) & Module 10 Governed AI Copilot | **Verified** | `controlTowerAndCopilot.test.ts` |
+| **Phase 7** | **Financial Intelligence 2.0 Suite** (Formula Lab, Cash Pooling, Digital Twin, Decision Center, Schema Parity Checker, Integration Ops) + 16 Laporan Audit 2026 | **Verified** | `financialIntelligenceAndGolden.test.ts` (22/22 suite, 150/150 uji) |
+| **Phase 8 (Next)** | Aktivasi konektor eksternal *credential-gated* (Supabase Cloud cutover, Redis REST, SNAP BI H2H, ERP GL, SMTP) | **Credential-Gated** | Menunggu kredensial & kontrak partner |

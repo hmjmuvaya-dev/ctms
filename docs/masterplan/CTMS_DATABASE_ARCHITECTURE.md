@@ -98,3 +98,6 @@
 
 ## 6. Monetary Precision Policy
 All monetary columns are stored as exact decimal text strings (`*_decimal TEXT`) in SQLite and `NUMERIC` / exact text in PostgreSQL, parsed exclusively through `Decimal.js` (`src/lib/financial-engine/decimalUtils.ts`) to prevent IEEE-754 floating-point drift.
+
+---
+> **Sinkronisasi Metrik Terverifikasi (2026-12-08):** 155 file TS/TSX (125,702 LOC) · **12 file rute / 316 endpoint** · **20 migrasi SQLite** (217 tabel unik, 8 trigger) · **43 migrasi Supabase PG** (207 tabel unik, **100% RLS**, 167 explicit policies) · **203 tabel bersama (100% core parity)** · **31 formula** · **15 peran RBAC** · **22 suite Vitest / 150 uji lulus**. Lihat laporan terbaru di `CTMS_FINAL_COMPLETION_REPORT.md`.
